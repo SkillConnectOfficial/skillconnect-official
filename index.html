@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillConnect | Connecting Skills, Creating Futures</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="sc-svg-logo" aria-label="SkillConnect SC Logo">
+        <svg viewBox="0 0 140 95" width="76" height="52" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Navy S -->
+          <path d="M52 24 H27 C17 24 12 30 12 38 C12 46 17 51 27 51 H36 C42 51 44 54 44 58 C44 63 41 66 34 66 H14 L8 77 H36 C49 77 56 70 56 59 C56 49 50 43 38 43 H28 C23 43 21 41 21 38 C21 34 24 32 30 32 H47 Z" fill="#092c5c"/>
+          <!-- Center Rising Figure -->
+          <circle cx="66" cy="28" r="6.2" fill="#092c5c"/>
+          <path d="M47 41 Q63 39 78 21 Q71 45 50 64 Q60 47 56 43 Q51 41 47 41 Z" fill="#092c5c"/>
+          <path d="M44 79 Q66 74 75 43 Q69 66 44 79 Z" fill="#092c5c"/>
+          <!-- Orange 4-Point Star -->
+          <polygon points="84,4 86.8,13.2 96,16 86.8,18.8 84,28 81.2,18.8 72,16 81.2,13.2" fill="#f97316"/>
+          <!-- Right Bright Blue C -->
+          <path d="M124 35 C118 27 109 24 99 24 C83 24 73 35 73 51 C73 67 83 77 99 77 C110 77 118 73 124 65 L114 58 C110 63 105 66 99 66 C90 66 84 60 84 51 C84 41 90 35 99 35 C105 35 110 38 114 43 Z" fill="#0284c7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SkillConnect</h1>
+        <p>Connecting Skills, Creating Futures</p>
+      </div>
+    </div>
+
+    <div class="nav-right" id="navRight">
+      <span class="badge-secure">🔒 Private Access Portal</span>
+      <button class="btn btn-primary" onclick="openLoginModal()">Portal Login</button>
+    </div>
+  </header>
+
+  <!-- PUBLIC LANDING VIEW -->
+  <main id="publicView" class="container">
+    <section class="hero-card">
+      <span class="pill">SkillConnect Official • Live Mentorship</span>
+      <h2>Hands-On Coding, IoT & Robotics Live Classroom</h2>
+      <p>
+        Enrolled students access their dedicated live classroom, interactive labs, and course resources using their official 4-digit Register Number.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openLoginModal()">Student / Host Login</button>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Available Programs</h3>
+        <span class="muted">Curriculum & labs unlock after enrollment</span>
+      </div>
+      <div id="publicCourseGrid" class="course-grid"></div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="appWorkspace" class="container hidden"></main>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>SkillConnect Portal Login</h3>
+        <button class="icon-btn" onclick="closeLoginModal()">✕</button>
+      </div>
+      <div class="role-tabs">
+        <button id="tabStudent" class="role-tab active" onclick="switchLoginRole('student')">Student (4-Digit ID)</button>
+        <button id="tabHost" class="role-tab" onclick="switchLoginRole('host')">Host / Lead Instructor</button>
+      </div>
+
+      <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+        <label>4-Digit Student Register Number</label>
+        <input type="text" id="studentRegInput" maxlength="4" pattern="\d{4}" placeholder="e.g. 1001" required />
+        <p class="hint">Enter your official 4-digit Register Number.</p>
+        <button type="submit" class="btn btn-primary full-width">Enter Student Portal</button>
+      </form>
+
+      <form id="hostLoginForm" class="hidden" onsubmit="handleHostLogin(event)">
+        <label>Host Instructor Name</label>
+        <input type="text" id="hostNameInput" value="Keerthana K.M" required />
+        <label>Host Security Passkey</label>
+        <input type="password" id="hostPassInput" placeholder="Enter Host Passkey" required />
+        <p class="hint">Passkey: <code>SC-HOST-2026</code></p>
+        <button type="submit" class="btn btn-primary full-width">Unlock Host Control Center</button>
+      </form>
+      <div id="loginError" class="error-banner hidden"></div>
+    </div>
+  </div>
+
+  <!-- HOST-ONLY: CODE REVIEW MODAL -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 id="reviewModalTitle">Student Code & Output Review</h3>
+        <button class="icon-btn" onclick="closeReviewModal()">✕</button>
+      </div>
+      <div id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
