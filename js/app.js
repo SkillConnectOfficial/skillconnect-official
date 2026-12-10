@@ -4,6 +4,7 @@
 const SUPABASE_URL = "https://wmiyysavfzhymetobsmd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7vWcnLsDSyRHetjJixbCJA_qv7ss-rJ";
 const HOST_PASSKEY = "SC-HOST-2026";
+const STUDENTS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSh1PeR-ikDCZx4K3dpap2ZD4lriY39hijfinscZ7VVjv9CYjq2yit82WUGpX6Mk5Bk9dqxmengF8ST/pub?gid=0&single=true&output=csv";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -23,11 +24,45 @@ let state = {
   sidebarOpen: false
 };
 
+// =========================================================
+// GOOGLE SHEET LIVE HELPER
+// =========================================================
+async function fetchStudentsFromSheet() {
+  try {
+    const response = await fetch(`${STUDENTS_SHEET_CSV_URL}&t=${Date.now()}`);
+    if (!response.ok) return [];
+    const csvText = await response.text();
+    const lines = csvText.trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+
+    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+
+    return lines.slice(1).map(line => {
+      const values = line.split(",").map(v => v.trim());
+      const row = {};
+      headers.forEach((header, idx) => {
+        row[header] = values[idx] || "";
+      });
+
+      const regNo = row["register number"] || row["reg_no"] || "";
+      return {
+        reg_no: regNo,
+        name: row["name"] || `Student ${regNo}`,
+        enrolled_course_id: (row["enrolled course id"] || row["enrolled_course_id"] || "PY-101").toUpperCase(),
+        referral_code: row["referral code"] || row["referral_code"] || `SC${regNo}`
+      };
+    }).filter(s => s.reg_no !== "");
+  } catch (err) {
+    console.warn("Google Sheet fetch warning:", err);
+    return [];
+  }
+}
+
 // 1. PUBLIC LANDING VIEW (ONLY PUBLIC COURSE TITLES — NO SYLLABUS / LABS / STUDENTS)
 document.addEventListener("DOMContentLoaded", async () => {
   const { data: courses } = await db.from("courses").select("id, title, category, duration");
   const grid = document.getElementById("publicCourseGrid");
-  if (!courses || !grid) return;
+  if (!grid) return;
 
   const list = courses && courses.length > 0 ? courses : [
     { id: "PY-101", title: "Python Programming Lab", category: "Coding", duration: "6 Weeks" },
@@ -62,19 +97,43 @@ function switchLoginRole(role) {
   document.getElementById("loginError").classList.add("hidden");
 }
 
-// 3. STUDENT LOGIN (4-DIGIT ID ONLY)
+// 3. STUDENT LOGIN (LIVE GOOGLE SHEET + SUPABASE SYNC)
 async function handleStudentLogin(e) {
   e.preventDefault();
   const regNo = document.getElementById("studentRegInput").value.trim();
   const errBox = document.getElementById("loginError");
+  errBox.classList.add("hidden");
 
-  let { data: student } = await db
+  // Step A: Google Sheet ನಲ್ಲಿ ಲೈವ್ ಆಗಿ ಹುಡುಕುವುದು
+  const sheetStudents = await fetchStudentsFromSheet();
+  const sheetMatch = sheetStudents.find(s => s.reg_no === regNo);
+
+  // Step B: Supabase ನಲ್ಲಿ existing points/works ಚೆಕ್ ಮಾಡುವುದು
+  let { data: dbStudent } = await db
     .from("students")
     .select("*")
     .eq("reg_no", regNo)
-    .single();
+    .maybeSingle();
 
-  if (!student && regNo === "1001") {
+  let student = null;
+
+  if (sheetMatch) {
+    // Google Sheet ನಲ್ಲಿ ಕೋಡ್ ಸಿಕ್ಕರೆ ಅದರ ವಿವರ + Supabase points ಮರ್ಜ್ ಮಾಡುವುದು
+    student = {
+      reg_no: sheetMatch.reg_no,
+      name: sheetMatch.name,
+      enrolled_course_id: sheetMatch.enrolled_course_id,
+      referral_code: sheetMatch.referral_code,
+      points: dbStudent ? (dbStudent.points || 0) : 0,
+      works_completed: dbStudent ? (dbStudent.works_completed || 0) : 0,
+      referrals_count: dbStudent ? (dbStudent.referrals_count || 0) : 0
+    };
+
+    // Supabase students ಟೇಬಲ್‌ಗೂ ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಸೇವ್/ಅಪ್‌ಡೇಟ್ ಮಾಡುವುದು
+    await db.from("students").upsert(student, { onConflict: "reg_no" });
+  } else if (dbStudent) {
+    student = dbStudent;
+  } else if (regNo === "1001") {
     student = {
       reg_no: "1001",
       name: "Student 1001",
@@ -96,13 +155,20 @@ async function handleStudentLogin(e) {
     .from("courses")
     .select("*")
     .eq("id", student.enrolled_course_id)
-    .single();
+    .maybeSingle();
 
   if (!course) {
+    const courseFallbackMap = {
+      "PY-101": { title: "Python Programming Lab", allowed_lab: "python" },
+      "SC-101": { title: "Scratch Visual Coding", allowed_lab: "scratch" },
+      "IOT-201": { title: "IoT & Sensor Lab", allowed_lab: "iot" },
+      "ROB-301": { title: "Robotics Simulation Lab", allowed_lab: "robotics" }
+    };
+    const fb = courseFallbackMap[student.enrolled_course_id] || courseFallbackMap["PY-101"];
     course = {
       id: student.enrolled_course_id || "PY-101",
-      title: "Python Programming Lab",
-      allowed_lab: "python",
+      title: fb.title,
+      allowed_lab: fb.allowed_lab,
       syllabus_summary: "Hands-on coding & live lab practice."
     };
   }
@@ -319,7 +385,7 @@ async function loadStudentSubmissions() {
 
 async function loadStudentLibrary() {
   const { data: items } = await db.from("library_items").select("*").eq("course_id", state.course.id);
-  const { data: live } = await db.from("live_sessions").select("*").eq("room_id", state.activeRoomId).single();
+  const { data: live } = await db.from("live_sessions").select("*").eq("room_id", state.activeRoomId).maybeSingle();
 
   let recordingHtml = "";
   if (live && live.recording_url && live.recording_expires_at) {
@@ -362,7 +428,7 @@ async function requestLiveEntry() {
       .eq("reg_no", state.student.reg_no)
       .order("requested_at", { ascending: false })
       .limit(1)
-      .single();
+      .maybeSingle();
 
     if (data && data.status === "admitted") {
       clearInterval(poll);
@@ -472,8 +538,13 @@ async function renderHostWorkspace() {
 
     <div id="hostTabStudents" class="hidden">
       <div class="card">
-        <h3>Joined / Enrolled Students</h3>
-        <p class="muted" style="margin-bottom:10px;">View all students currently enrolled in SkillConnect, their Register IDs, courses, and progress.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h3>Joined / Enrolled Students (Live Google Sheet + Database)</h3>
+            <p class="muted">Add a row in your Google Sheet and click Refresh to see new students immediately.</p>
+          </div>
+          <button class="btn btn-outline" onclick="loadJoinedStudentsTable()">↻ Refresh Sheet</button>
+        </div>
         <div id="joinedStudentsTable">Loading joined students...</div>
       </div>
     </div>
@@ -527,6 +598,7 @@ function showHostTab(tab, btn) {
     recordings: "hostTabRecordings"
   };
   document.getElementById(map[tab]).classList.remove("hidden");
+  if (tab === "students") loadJoinedStudentsTable();
 }
 
 function selectHostLab(lab, btn) {
@@ -739,18 +811,35 @@ function closeReviewModal() {
 }
 
 async function loadJoinedStudentsTable() {
-  const { data } = await db.from("students").select("*").order("reg_no", { ascending: true });
   const el = document.getElementById("joinedStudentsTable");
   if (!el) return;
 
-  if (!data || data.length === 0) {
-    el.innerHTML = `<p class="muted">No joined students found in database yet.</p>`;
+  const [sheetStudents, { data: dbStudents }] = await Promise.all([
+    fetchStudentsFromSheet(),
+    db.from("students").select("*").order("reg_no", { ascending: true })
+  ]);
+
+  const mergedMap = new Map();
+  (dbStudents || []).forEach(s => mergedMap.set(s.reg_no, s));
+  sheetStudents.forEach(s => {
+    const existing = mergedMap.get(s.reg_no);
+    mergedMap.set(s.reg_no, {
+      ...s,
+      points: existing ? (existing.points || 0) : 0,
+      works_completed: existing ? (existing.works_completed || 0) : 0
+    });
+  });
+
+  const allStudents = Array.from(mergedMap.values()).sort((a, b) => a.reg_no.localeCompare(b.reg_no));
+
+  if (allStudents.length === 0) {
+    el.innerHTML = `<p class="muted">No joined students found in Google Sheet or database yet.</p>`;
     return;
   }
 
   el.innerHTML = `<table>
-    <tr><th>4-Digit ID</th><th>Student Name</th><th>Enrolled Course</th><th>Points</th><th>Works Done</th></tr>
-    ${data.map(s => `<tr><td><strong>#${s.reg_no}</strong></td><td>${s.name}</td><td>${s.enrolled_course_id}</td><td>${s.points} pts</td><td>${s.works_completed}</td></tr>`).join("")}
+    <tr><th>4-Digit ID</th><th>Student Name</th><th>Enrolled Course</th><th>Referral Code</th><th>Points</th><th>Works Done</th></tr>
+    ${allStudents.map(s => `<tr><td><strong>#${s.reg_no}</strong></td><td>${s.name}</td><td>${s.enrolled_course_id}</td><td><code>${s.referral_code || "-"}</code></td><td>${s.points} pts</td><td>${s.works_completed}</td></tr>`).join("")}
   </table>`;
 }
 
