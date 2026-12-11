@@ -3,175 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillConnect — Connecting Skills, Creating Futures</title>
-
-  <!-- In-website Live Video/Screen Share (PeerJS) & Python Compiler (Pyodide) -->
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-    #mainTabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-    #mainTabs button { padding: 8px 14px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    #mainTabs button.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
-    .tab-panel { padding: 20px; max-width: 1120px; margin: auto; }
-    .batch-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #ffffff; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; }
-    .batch-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    #liveClockBadge { display: inline-block; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px; }
-    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .controls-row button, .action-btn { padding: 9px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; font-weight: 600; }
-    #videoStage { position: relative; background: #0b2545; color: #ffffff; min-height: 290px; padding: 16px; border-radius: 12px; margin-top: 12px; }
-    .stage-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .spotlight-pill { background: #dc2626; color: #ffffff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    #hostPlaceholder { text-align: center; padding: 36px 12px; }
-    .avatar-circle { width: 56px; height: 56px; border-radius: 50%; background: #334155; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
-    video { width: 100%; max-height: 360px; border-radius: 8px; margin-top: 10px; background: #000000; }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; margin-top: 12px; }
-    th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
-    th { background: #f1f5f9; }
-    .rec-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-  </style>
+  <title>SkillConnect | Connecting Skills, Creating Futures</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header>
-    <div>
-      <strong style="font-size: 20px; color: #1d4ed8;">SkillConnect</strong>
-      <div style="font-size: 12px; color: #475569;">Connecting Skills, Creating Futures</div>
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="sc-svg-logo" aria-label="SkillConnect SC Logo">
+        <svg viewBox="0 0 140 95" width="76" height="52" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Navy S -->
+          <path d="M52 24 H27 C17 24 12 30 12 38 C12 46 17 51 27 51 H36 C42 51 44 54 44 58 C44 63 41 66 34 66 H14 L8 77 H36 C49 77 56 70 56 59 C56 49 50 43 38 43 H28 C23 43 21 41 21 38 C21 34 24 32 30 32 H47 Z" fill="#092c5c"/>
+          <!-- Center Rising Figure -->
+          <circle cx="66" cy="28" r="6.2" fill="#092c5c"/>
+          <path d="M47 41 Q63 39 78 21 Q71 45 50 64 Q60 47 56 43 Q51 41 47 41 Z" fill="#092c5c"/>
+          <path d="M44 79 Q66 74 75 43 Q69 66 44 79 Z" fill="#092c5c"/>
+          <!-- Orange 4-Point Star -->
+          <polygon points="84,4 86.8,13.2 96,16 86.8,18.8 84,28 81.2,18.8 72,16 81.2,13.2" fill="#f97316"/>
+          <!-- Right Bright Blue C -->
+          <path d="M124 35 C118 27 109 24 99 24 C83 24 73 35 73 51 C73 67 83 77 99 77 C110 77 118 73 124 65 L114 58 C110 63 105 66 99 66 C90 66 84 60 84 51 C84 41 90 35 99 35 C105 35 110 38 114 43 Z" fill="#0284c7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SkillConnect</h1>
+        <p>Connecting Skills, Creating Futures</p>
+      </div>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <span id="userBadge" style="font-weight: 600;">👑 Keerthana K.M (Host)</span>
-      <button type="button" id="exitPortalBtn" class="action-btn">Exit Portal</button>
+    <div class="nav-right" id="navRight">
+      <span class="badge-secure">🔒 Private Access Portal</span>
+      <button class="btn btn-primary" onclick="openLoginModal()">Portal Login</button>
     </div>
   </header>
 
-  <!-- Main Navigation Tabs -->
-  <nav id="mainTabs">
-    <button type="button" data-tab="studioSection" class="active">Live Classroom Studio</button>
-    <button type="button" data-tab="compilerSection">All Compilers &amp; Simulators</button>
-    <button type="button" data-tab="studentsSection">Joined Students</button>
-    <button type="button" data-tab="recordingsSection">Timed Recording Links</button>
-  </nav>
+  <!-- PUBLIC LANDING VIEW -->
+  <main id="publicView" class="container">
+    <section class="hero-card">
+      <span class="pill">SkillConnect Official • Live Mentorship</span>
+      <h2>Hands-On Coding, IoT & Robotics Live Classroom</h2>
+      <p>
+        Enrolled students access their dedicated live classroom, interactive labs, and course resources using their official 4-digit Register Number.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openLoginModal()">Student / Host Login</button>
+      </div>
+    </section>
 
-  <!-- 1. LIVE CLASSROOM STUDIO -->
-  <section id="studioSection" class="tab-panel">
-    <div class="batch-bar">
-      <div class="batch-left">
-        <label for="batchRoomSelect"><strong>Active Batch Room:</strong></label>
-        <select id="batchRoomSelect" style="padding: 6px 10px; border-radius: 6px;">
-          <option value="PE">Batch-PY-101 (Python) / Batch-PE</option>
-          <option value="PG">Batch-PG (Python Game Makers)</option>
-          <option value="PB">Batch-PB (Python Builders)</option>
-          <option value="SS">Batch-SS (Scratch Starters)</option>
-          <option value="SC">Batch-SC (Scratch Creators)</option>
-        </select>
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Available Programs</h3>
+        <span class="muted">Curriculum & labs unlock after enrollment</span>
+      </div>
+      <div id="publicCourseGrid" class="course-grid"></div>
+    </section>
+  </main>
 
-        <!-- Indian Time (IST) + AM/PM Badge right next to Batch (Visible to Host & Student) -->
-        <span id="liveClockBadge">📅 --/--/---- • ⏰ --:--:-- AM IST</span>
+  <!-- AUTHENTICATED WORKSPACE -->
+  <main id="appWorkspace" class="container hidden"></main>
 
-        <span id="roomLockStatus" style="font-size: 13px; color: #1d4ed8; font-weight: 600;"></span>
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>SkillConnect Portal Login</h3>
+        <button class="icon-btn" onclick="closeLoginModal()">✕</button>
+      </div>
+      <div class="role-tabs">
+        <button id="tabStudent" class="role-tab active" onclick="switchLoginRole('student')">Student (4-Digit ID)</button>
+        <button id="tabHost" class="role-tab" onclick="switchLoginRole('host')">Host / Lead Instructor</button>
       </div>
 
-      <div id="lobbyStatus">No students waiting in lobby</div>
-    </div>
+      <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+        <label>4-Digit Student Register Number</label>
+        <input type="text" id="studentRegInput" maxlength="4" pattern="\d{4}" placeholder="e.g. 1001" required />
+        <p class="hint">Enter your official 4-digit Register Number.</p>
+        <button type="submit" class="btn btn-primary full-width">Enter Student Portal</button>
+      </form>
 
-    <div id="videoStage">
-      <div class="stage-top">
-        <span id="spotlightBanner" class="spotlight-pill">● HOST SPOTLIGHT • Batch-PE</span>
-        <span>HD 1080p • Private Encrypted Room</span>
+      <form id="hostLoginForm" class="hidden" onsubmit="handleHostLogin(event)">
+        <label>Host Instructor Name</label>
+        <input type="text" id="hostNameInput" value="Keerthana K.M" required />
+        <label>Host Security Passkey</label>
+        <input type="password" id="hostPassInput" placeholder="Enter Host Passkey" required />
+        <p class="hint">Passkey: <code>SC-HOST-2026</code></p>
+        <button type="submit" class="btn btn-primary full-width">Unlock Host Control Center</button>
+      </form>
+      <div id="loginError" class="error-banner hidden"></div>
+    </div>
+  </div>
+
+  <!-- HOST-ONLY: CODE REVIEW MODAL -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 id="reviewModalTitle">Student Code & Output Review</h3>
+        <button class="icon-btn" onclick="closeReviewModal()">✕</button>
       </div>
-
-      <video id="hostLiveVideo" autoplay playsinline muted style="display: none;"></video>
-      <video id="studentLiveVideo" autoplay playsinline style="display: none;"></video>
-
-      <div id="hostPlaceholder">
-        <div class="avatar-circle">K</div>
-        <h3 style="margin: 4px 0;">Keerthana K.M • Lead Instructor</h3>
-        <p style="margin: 4px 0; color: #cbd5e1;">Click "Camera Off" to turn Camera On or "Share Screen" below</p>
-      </div>
+      <div id="reviewModalBody"></div>
     </div>
-
-    <div class="controls-row">
-      <button type="button" id="toggleMicBtn">🎤 Mic Off</button>
-      <button type="button" id="toggleCameraBtn">📷 Camera Off</button>
-      <button type="button" id="shareScreenBtn">🖥️ Share Screen</button>
-      <button type="button" id="recordSessionBtn">● Record Session</button>
-      <button type="button" id="studentsCountBtn">👥 Students ( 0 )</button>
-    </div>
-
-    <!-- Student Join & Automatic Attendance Box -->
-    <div id="studentJoinPanel" style="margin-top: 18px; padding: 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;">
-      <h4 style="margin-top: 0;">Student Live Room Join &amp; Auto Attendance</h4>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <input type="text" id="studentRegInput" placeholder="Register Number (e.g. REG001)" style="padding: 8px;" />
-        <input type="text" id="studentNameInput" placeholder="Student Name (e.g. Student A)" style="padding: 8px;" />
-        <input type="text" id="studentCourseIdInput" placeholder="Enrolled Course ID (e.g. PE001, PG001, SS001)" style="padding: 8px;" />
-        <button type="button" id="joinLiveClassBtn" class="action-btn" style="background: #1d4ed8; color: #ffffff; border-color: #1d4ed8;">
-          Join Live Class &amp; Mark Attendance
-        </button>
-      </div>
-      <p id="studentAuthMessage" style="margin-bottom: 0; font-weight: 600;"></p>
-    </div>
-  </section>
-
-  <!-- 2. ALL COMPILERS & SIMULATORS -->
-  <section id="compilerSection" class="tab-panel" style="display: none;">
-    <h3>In-Website Python &amp; Scratch Lab</h3>
-    <div class="controls-row" style="margin-bottom: 12px;">
-      <button type="button" id="modePythonBtn" class="action-btn">Python Compiler (Pyodide)</button>
-      <button type="button" id="modeScratchBtn" class="action-btn">Scratch Simulator</button>
-    </div>
-
-    <div id="pythonCompilerBox">
-      <textarea id="pythonCodeInput" rows="8" style="width: 100%; padding: 10px; font-family: monospace; border-radius: 8px;">print("Hello from SkillConnect Python Lab!")
-for n in range(1, 4):
-    print("Count:", n)</textarea>
-      <div class="controls-row">
-        <button type="button" id="runPythonBtn" class="action-btn" style="background: #15803d; color: #ffffff;">▶ Run Python Code</button>
-      </div>
-      <pre id="compilerOutput" style="background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; margin-top: 10px;">Output will appear here...</pre>
-    </div>
-
-    <div id="scratchSimulatorBox" style="display: none;">
-      <p>Scratch Stage Simulator (Course-Isolated Lab)</p>
-      <canvas id="scratchCanvas" width="520" height="260" style="border: 1px solid #94a3b8; border-radius: 8px; background: #ffffff;"></canvas>
-      <div class="controls-row">
-        <button type="button" id="scratchMoveBtn" class="action-btn">Move Sprite (+25)</button>
-        <button type="button" id="scratchResetBtn" class="action-btn">Reset Sprite</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. JOINED STUDENTS (SHEET 1) -->
-  <section id="studentsSection" class="tab-panel" style="display: none;">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h3 style="margin: 0;">Joined / Enrolled Students (Live Google Sheet + Database)</h3>
-      <button type="button" id="refreshSheetBtn" class="action-btn">↻ Refresh Sheet</button>
-    </div>
-    <table id="studentsTable">
-      <thead>
-        <tr>
-          <th>4-Digit ID</th>
-          <th>Student Name</th>
-          <th>Enrolled Course</th>
-          <th>Referral Code</th>
-          <th>Points</th>
-          <th>Works Done</th>
-        </tr>
-      </thead>
-      <tbody id="studentsTableBody"></tbody>
-    </table>
-  </section>
-
-  <!-- 4. TIMED RECORDING LINKS (SHEET 3) -->
-  <section id="recordingsSection" class="tab-panel" style="display: none;">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h3 style="margin: 0;">Timed Recording Links</h3>
-      <button type="button" id="refreshRecordingsBtn" class="action-btn">↻ Refresh Recordings</button>
-    </div>
-    <div id="recordingsList" style="margin-top: 12px;"></div>
-  </section>
+  </div>
 
   <script src="js/app.js"></script>
 </body>
