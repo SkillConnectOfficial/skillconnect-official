@@ -375,6 +375,11 @@ function enterWorkspace(initialCode) {
     btn.style.display = isHost ? "inline-block" : "none";
   });
 
+  // Hide Record Session button for Student
+  document.querySelectorAll(".host-only-ctrl").forEach((btn) => {
+    btn.style.display = isHost ? "inline-block" : "none";
+  });
+
   closeLiveLabSplit();
   closeExpandedAssignment();
 
@@ -394,11 +399,12 @@ function enterWorkspace(initialCode) {
     document.getElementById("wsCoursesSub").textContent = "Manage live classes, assignments, labs, and attendance.";
   }
 
-  configureLabAccessByRole();
   populateDropdowns(initialCode);
   renderEnrolledCourseCards();
   updateLiveRoomDisplay(initialCode);
+  renderAssignmentsForCourse(initialCode);
   renderBesideAssignmentLab(initialCode);
+  switchMainLab(COURSE_CATALOG[initialCode]?.labType || "python");
   renderAttendanceSheet();
   renderSubmissionsTable();
 
@@ -406,54 +412,22 @@ function enterWorkspace(initialCode) {
   activateWorkspaceTab("enrolledCoursesTab");
 }
 
-function configureLabAccessByRole() {
-  const isHost = appState.role === "host";
-  const labDropdown = document.getElementById("labModeDropdown");
-
-  if (isHost) {
-    if (labDropdown) {
-      labDropdown.style.display = "inline-block";
-      labDropdown.value = "python";
-    }
-    document.getElementById("tabPythonBtn").style.display = "inline-block";
-    document.getElementById("tabScratchBtn").style.display = "inline-block";
-    document.getElementById("tabIotBtn").style.display = "inline-block";
-    document.getElementById("tabRoboticsBtn").style.display = "inline-block";
-    document.getElementById("labAccessHeading").textContent = "Course Lab (Host — All Labs)";
-    switchMainLab("python");
-  } else {
-    if (labDropdown) labDropdown.style.display = "none";
-    const hasPython = appState.allowedCodes.some((c) => COURSE_CATALOG[c]?.labType === "python");
-    const hasScratch = appState.allowedCodes.some((c) => COURSE_CATALOG[c]?.labType === "scratch");
-
-    document.getElementById("tabPythonBtn").style.display = hasPython ? "inline-block" : "none";
-    document.getElementById("tabScratchBtn").style.display = hasScratch ? "inline-block" : "none";
-    document.getElementById("tabIotBtn").style.display = "none";
-    document.getElementById("tabRoboticsBtn").style.display = "none";
-
-    const firstLab = hasPython ? "python" : "scratch";
-    document.getElementById("labAccessHeading").textContent =
-      `Enrolled Course Lab (${hasPython && hasScratch ? "Python & Scratch" : firstLab.toUpperCase()})`;
-    switchMainLab(firstLab);
-  }
-}
-
 function switchMainLab(mode) {
+  const labDropdown = document.getElementById("labModeDropdown");
+  if (labDropdown && labDropdown.value !== mode) {
+    labDropdown.value = mode;
+  }
+
+  document.getElementById("labAccessHeading").textContent =
+    appState.role === "host"
+      ? `Course Lab — ${LAB_LABELS[mode] || mode}`
+      : `Course Lab`;
+
   const allowed = isLabAllowedForUser(mode);
   const noAccessEl = document.getElementById("labNoAccessBox");
   const pyBox = document.getElementById("mainPythonLab");
   const scBox = document.getElementById("mainScratchLab");
   const extraBox = document.getElementById("hostExtraLabNote");
-  const labDropdown = document.getElementById("labModeDropdown");
-
-  if (labDropdown && appState.role === "host") {
-    labDropdown.value = mode;
-  }
-
-  document.getElementById("tabPythonBtn").classList.toggle("active-btn", mode === "python");
-  document.getElementById("tabScratchBtn").classList.toggle("active-btn", mode === "scratch");
-  document.getElementById("tabIotBtn").classList.toggle("active-btn", mode === "iot");
-  document.getElementById("tabRoboticsBtn").classList.toggle("active-btn", mode === "robotics");
 
   pyBox.style.display = "none";
   scBox.style.display = "none";
@@ -626,12 +600,13 @@ function closeLiveLabSplit() {
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
-function openSelectedCourseAssignments() {
-  const code = document.getElementById("assignmentCourseDropdown")?.value || appState.allowedCodes[0] || "PE";
-  const meta = COURSE_CATALOG[code] || COURSE_CATALOG.PE;
+/* Automatically shows Assignment 1, 2 when a course is selected (no separate Open button needed) */
+function renderAssignmentsForCourse(code) {
+  const clean = COURSE_CATALOG[code] ? code : appState.allowedCodes[0] || "PE";
+  const meta = COURSE_CATALOG[clean] || COURSE_CATALOG.PE;
 
   closeExpandedAssignment();
-  renderBesideAssignmentLab(code);
+  renderBesideAssignmentLab(clean);
 
   const hintEl = document.getElementById("assignmentSelectHint");
   if (hintEl) {
@@ -644,7 +619,7 @@ function openSelectedCourseAssignments() {
   listContainer.innerHTML = meta.assignments
     .map(
       (a, idx) => `
-      <button type="button" class="assign-item-pill" onclick="openSingleAssignment('${code}', ${idx})">
+      <button type="button" class="assign-item-pill" onclick="openSingleAssignment('${clean}', ${idx})">
         <span>📝 ${a.label}</span>
         <span>Open →</span>
       </button>
@@ -835,11 +810,13 @@ function activateWorkspaceTab(tabId) {
   });
 
   if (tabId === "assignmentsTab") {
-    renderBesideAssignmentLab(document.getElementById("assignmentCourseDropdown")?.value || appState.allowedCodes[0]);
+    const curAssignCourse = document.getElementById("assignmentCourseDropdown")?.value || appState.allowedCodes[0];
+    renderAssignmentsForCourse(curAssignCourse);
     renderSubmissionsTable();
   }
   if (tabId === "labTab") {
-    drawCanvasSprite("scratchCanvas");
+    const curLabMode = document.getElementById("labModeDropdown")?.value || "python";
+    switchMainLab(curLabMode);
   }
   if (tabId === "attendanceTab") {
     renderAttendanceSheet();
@@ -1034,7 +1011,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closeSplitLabBtn")?.addEventListener("click", closeLiveLabSplit);
   document.getElementById("fullscreenVideoBtn")?.addEventListener("click", toggleFullScreenStage);
 
-  document.getElementById("openCourseAssignmentsBtn")?.addEventListener("click", openSelectedCourseAssignments);
+  document.getElementById("assignmentCourseDropdown")?.addEventListener("change", (e) => {
+    renderAssignmentsForCourse(e.target.value);
+  });
   document.getElementById("closeExpandedAssignBtn")?.addEventListener("click", closeExpandedAssignment);
   document.getElementById("besideLabCourseSelect")?.addEventListener("change", (e) => {
     renderBesideAssignmentLab(e.target.value);
@@ -1130,12 +1109,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("labModeDropdown")?.addEventListener("change", (e) => {
-    if (appState.role === "host") switchMainLab(e.target.value);
+    switchMainLab(e.target.value);
   });
-  document.getElementById("tabPythonBtn")?.addEventListener("click", () => switchMainLab("python"));
-  document.getElementById("tabScratchBtn")?.addEventListener("click", () => switchMainLab("scratch"));
-  document.getElementById("tabIotBtn")?.addEventListener("click", () => switchMainLab("iot"));
-  document.getElementById("tabRoboticsBtn")?.addEventListener("click", () => switchMainLab("robotics"));
 
   document.getElementById("runPythonBtn")?.addEventListener("click", () => {
     executePython(document.getElementById("pythonCodeInput")?.value || "", "pythonOutput");
