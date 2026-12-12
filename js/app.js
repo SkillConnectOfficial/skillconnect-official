@@ -127,19 +127,6 @@ function saveStoredAttendance(list) {
   localStorage.setItem("skillconnect_attendance", JSON.stringify(list));
 }
 
-function getStoredRecordings() {
-  try {
-    return JSON.parse(localStorage.getItem("skillconnect_recordings") || "[]");
-  } catch (_) {
-    return [];
-  }
-}
-
-function saveStoredRecordings(list) {
-  localStorage.setItem("skillconnect_recordings", JSON.stringify(list));
-}
-
-/* Attendance: Auto-prepare student ID & name; P if joined live class, Ab if not */
 function syncStudentAttendance(student, joinedLiveClass) {
   if (!student) return;
   const today = getTodayDateStr();
@@ -204,7 +191,6 @@ function renderAttendanceSheet() {
     .join("");
 }
 
-/* Navigation & Back Arrow */
 function showMainView(viewId, pushHistory = true) {
   if (pushHistory && appState.currentView && appState.currentView !== viewId) {
     appState.viewHistory.push(appState.currentView);
@@ -217,10 +203,6 @@ function showMainView(viewId, pushHistory = true) {
   document.querySelectorAll("#publicNavMenu .nav-link-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === viewId);
   });
-
-  if (viewId === "dashboardView") {
-    renderPublicRecordings();
-  }
 }
 
 function handleGlobalBack() {
@@ -316,7 +298,6 @@ function handleStudentLogin() {
   appState.student = verified;
   appState.allowedCodes = allowedCodes.length ? allowedCodes : ["PE"];
 
-  // Student logged in (not yet joined live class -> Ab until they join live class)
   syncStudentAttendance(appState.student, false);
   enterWorkspace(initialCode);
 }
@@ -382,6 +363,14 @@ function enterWorkspace(initialCode) {
   const subBox = document.getElementById("studentSubmissionBox");
   const isHost = appState.role === "host";
 
+  const firstTabBtn = document.getElementById("firstCourseTabBtn");
+  if (firstTabBtn) {
+    firstTabBtn.textContent = isHost ? "Courses" : "Enrolled Courses";
+  }
+
+  document.getElementById("liveCourseSelectLabel").textContent = isHost ? "Course:" : "Enrolled Course:";
+  document.getElementById("assignCourseSelectLabel").textContent = isHost ? "Course:" : "Enrolled Course:";
+
   document.querySelectorAll(".host-only-tab").forEach((btn) => {
     btn.style.display = isHost ? "inline-block" : "none";
   });
@@ -401,8 +390,8 @@ function enterWorkspace(initialCode) {
     studentChip.style.display = "none";
     statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
     subBox.style.display = "none";
-    document.getElementById("wsCoursesHeading").textContent = "All Course Batches (Host View)";
-    document.getElementById("wsCoursesSub").textContent = "Manage live classes, assignments, labs, attendance, and recordings.";
+    document.getElementById("wsCoursesHeading").textContent = "All Courses (Host View)";
+    document.getElementById("wsCoursesSub").textContent = "Manage live classes, assignments, labs, and attendance.";
   }
 
   configureLabAccessByRole();
@@ -411,7 +400,6 @@ function enterWorkspace(initialCode) {
   updateLiveRoomDisplay(initialCode);
   renderBesideAssignmentLab(initialCode);
   renderAttendanceSheet();
-  renderRecordingsTable();
   renderSubmissionsTable();
 
   showMainView("workspaceView");
@@ -535,7 +523,7 @@ function renderEnrolledCourseCards() {
         <div class="card">
           <span class="card-badge">${meta.room}</span>
           <h3>${meta.name}</h3>
-          <p><strong>Enrolled ID:</strong> ${matchedIds || meta.code}</p>
+          <p><strong>${appState.role === "host" ? "Course Code:" : "Enrolled ID:"}</strong> ${matchedIds || meta.code}</p>
           <p><strong>Course Lab:</strong> ${LAB_LABELS[meta.labType]}</p>
           <button type="button" class="ctrl-btn" onclick="goToCourseLive('${code}')">Open Live Class →</button>
         </div>
@@ -584,7 +572,6 @@ function openSelectedCourseLiveClass() {
   updateLiveRoomDisplay(selCode);
 
   if (appState.role === "student" && appState.student) {
-    // Joining Live Class marks attendance P
     syncStudentAttendance(appState.student, true);
     connectStudentPeer(selCode);
   }
@@ -639,7 +626,6 @@ function closeLiveLabSplit() {
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
-/* Assignments: Select Enrolled Course -> Open -> Assignment 1, 2 buttons -> Click to expand full card */
 function openSelectedCourseAssignments() {
   const code = document.getElementById("assignmentCourseDropdown")?.value || appState.allowedCodes[0] || "PE";
   const meta = COURSE_CATALOG[code] || COURSE_CATALOG.PE;
@@ -840,125 +826,6 @@ function renderSubmissionsTable() {
     .join("");
 }
 
-/* Recording Details: Generate link after live class + Host saves Link Name & Active Days (editable) */
-function addOrSaveRecordingLink({ linkName, driveUrl, days }) {
-  const cleanName = String(linkName || "").trim();
-  const cleanUrl = String(driveUrl || "").trim();
-  const activeDays = Math.max(1, parseInt(days, 10) || 1);
-  if (!cleanName || !cleanUrl) return;
-
-  const now = Date.now();
-  const expiresAt = now + activeDays * 24 * 60 * 60 * 1000;
-
-  const list = getStoredRecordings();
-  list.unshift({
-    id: now,
-    linkName: cleanName,
-    driveUrl: cleanUrl,
-    activeDays,
-    createdAt: now,
-    expiresAt
-  });
-  saveStoredRecordings(list);
-  renderRecordingsTable();
-  renderPublicRecordings();
-}
-
-window.updateRecordingDays = function (recId) {
-  if (appState.role !== "host") return;
-  const input = document.getElementById(`days-edit-${recId}`);
-  const newDays = Math.max(1, parseInt(input?.value, 10) || 1);
-
-  const updated = getStoredRecordings().map((item) => {
-    if (item.id === recId) {
-      const base = item.createdAt || Date.now();
-      return {
-        ...item,
-        activeDays: newDays,
-        expiresAt: base + newDays * 24 * 60 * 60 * 1000
-      };
-    }
-    return item;
-  });
-  saveStoredRecordings(updated);
-  renderRecordingsTable();
-  renderPublicRecordings();
-};
-
-function renderRecordingsTable() {
-  const tbody = document.getElementById("recordingsTableBody");
-  if (!tbody) return;
-  const list = getStoredRecordings();
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="4">No recorded class links yet. End a live class or activate a link above.</td></tr>`;
-    return;
-  }
-
-  const now = Date.now();
-  tbody.innerHTML = list
-    .map((r) => {
-      const isActive = now <= r.expiresAt;
-      const expiryDate = new Date(r.expiresAt).toLocaleDateString("en-GB", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-
-      return `
-        <tr>
-          <td><strong>${r.linkName}</strong></td>
-          <td>
-            ${
-              isActive
-                ? `<a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" style="color:#0b4a8b; font-weight:600;">▶ Open Recorded Session</a>`
-                : `<span style="color:#94a3b8;">Link Expired</span>`
-            }
-          </td>
-          <td>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <input type="number" id="days-edit-${r.id}" min="1" max="365" value="${r.activeDays}" style="width:72px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:4px;" />
-              <button type="button" class="ctrl-btn" onclick="updateRecordingDays(${r.id})">Change Days</button>
-            </div>
-            <small style="color:#64748b;">Valid till: ${expiryDate}</small>
-          </td>
-          <td>
-            <span style="font-weight:700; color:${isActive ? "#15803d" : "#dc2626"};">
-              ${isActive ? "Active" : "Expired"}
-            </span>
-          </td>
-        </tr>
-      `;
-    })
-    .join("");
-}
-
-function renderPublicRecordings() {
-  const box = document.getElementById("publicRecordingsList");
-  if (!box) return;
-  const now = Date.now();
-  const activeOnes = getStoredRecordings().filter((r) => now <= r.expiresAt);
-
-  if (!activeOnes.length) {
-    box.innerHTML = `<span style="font-size:13px; color:#64748b;">No active recorded links right now.</span>`;
-    return;
-  }
-
-  box.innerHTML = activeOnes
-    .map(
-      (r) => `
-      <div style="padding:8px 0; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong>${r.linkName}</strong>
-        <a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" class="ctrl-btn active-btn" style="text-decoration:none;">
-          ▶ Watch Recorded Session (${r.activeDays}d)
-        </a>
-      </div>
-    `
-    )
-    .join("");
-}
-
 function activateWorkspaceTab(tabId) {
   document.querySelectorAll("#workspaceTabs .ws-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.wstab === tabId);
@@ -976,9 +843,6 @@ function activateWorkspaceTab(tabId) {
   }
   if (tabId === "attendanceTab") {
     renderAttendanceSheet();
-  }
-  if (tabId === "recordingTab") {
-    renderRecordingsTable();
   }
 }
 
@@ -1120,7 +984,6 @@ function startIstClock() {
 
 document.addEventListener("DOMContentLoaded", () => {
   startIstClock();
-  renderPublicRecordings();
   setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
   setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
 
@@ -1180,7 +1043,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("notebookPhotoInput")?.addEventListener("change", handleNotebookPhotoChange);
   document.getElementById("submitAssignmentBtn")?.addEventListener("click", handleAssignmentSubmit);
 
-  // Camera On (Green) / Off (Red)
   document.getElementById("toggleCameraBtn")?.addEventListener("click", async () => {
     if (!appState.cameraEnabled) {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
@@ -1196,7 +1058,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Mic On (Green) / Off (Red)
   document.getElementById("toggleMicBtn")?.addEventListener("click", async () => {
     if (!appState.localStream) {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1222,7 +1083,6 @@ document.addEventListener("DOMContentLoaded", () => {
     e.target.classList.toggle("active-btn", appState.recordingActive);
   });
 
-  // Ending live class automatically generates a recording link in Recording Details
   document.getElementById("endLiveClassBtn")?.addEventListener("click", () => {
     if (appState.localStream) {
       appState.localStream.getTracks().forEach((t) => t.stop());
@@ -1233,47 +1093,18 @@ document.addEventListener("DOMContentLoaded", () => {
     appState.recordingActive = false;
     setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
     setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
-    document.getElementById("recordSessionBtn").textContent = "● Record Session";
-    document.getElementById("recordSessionBtn").classList.remove("active-btn");
+    const recBtn = document.getElementById("recordSessionBtn");
+    if (recBtn) {
+      recBtn.textContent = "● Record Session";
+      recBtn.classList.remove("active-btn");
+    }
 
     const v = document.getElementById("hostLiveVideo");
     const ph = document.getElementById("stagePlaceholder");
     if (v) v.style.display = "none";
     if (ph) ph.style.display = "block";
-
-    if (appState.role === "host") {
-      const meta = COURSE_CATALOG[appState.activeCode] || COURSE_CATALOG.PE;
-      const defaultName = `${meta.name} (${meta.room}) — ${getTodayDateStr()}`;
-      const generatedDriveLink = `https://drive.google.com/drive/folders/SkillConnect-${meta.room}-${Date.now()}`;
-      addOrSaveRecordingLink({ linkName: defaultName, driveUrl: generatedDriveLink, days: 7 });
-      document.getElementById("recLinkNameInput").value = defaultName;
-      document.getElementById("recDriveUrlInput").value = generatedDriveLink;
-      activateWorkspaceTab("recordingTab");
-    }
   });
 
-  // Recording Details controls
-  document.getElementById("recActiveDaysPreset")?.addEventListener("change", (e) => {
-    document.getElementById("recCustomDaysInput").value = e.target.value;
-  });
-
-  document.getElementById("activateRecordingLinkBtn")?.addEventListener("click", () => {
-    const name = document.getElementById("recLinkNameInput")?.value || "";
-    const url = document.getElementById("recDriveUrlInput")?.value || "";
-    const days = document.getElementById("recCustomDaysInput")?.value || "7";
-    const statusEl = document.getElementById("recStatusMsg");
-
-    if (!name.trim() || !url.trim()) {
-      statusEl.style.color = "#b91c1c";
-      statusEl.textContent = "Please enter both Link Name and Google Drive video link.";
-      return;
-    }
-    addOrSaveRecordingLink({ linkName: name, driveUrl: url, days });
-    statusEl.style.color = "#15803d";
-    statusEl.textContent = `Activated "${name.trim()}" for ${days} day(s).`;
-  });
-
-  // Lab controls
   document.getElementById("runSplitPythonBtn")?.addEventListener("click", () => {
     executePython(document.getElementById("splitPythonInput")?.value || "", "splitPythonOutput");
   });

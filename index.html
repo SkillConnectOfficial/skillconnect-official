@@ -521,7 +521,6 @@
       border-color: #0b4a8b;
     }
 
-    /* Mic & Camera Red (Off) / Green (On) */
     .media-off-btn {
       background: #dc2626 !important;
       color: #ffffff !important;
@@ -637,15 +636,6 @@
           <p>Visual block coding, interactive storytelling, and creative game design.</p>
         </div>
       </div>
-
-      <!-- Active Timed Recording Links visible on Dashboard for enrolled playback -->
-      <div class="card" style="margin-top: 18px;">
-        <h3 style="margin: 0 0 6px;">Active Recorded Class Links</h3>
-        <p style="margin: 0 0 10px; font-size: 13px; color: #64748b;">
-          Click an active class link below to open the recorded session.
-        </p>
-        <div id="publicRecordingsList"></div>
-      </div>
     </section>
 
     <!-- COURSES OFFERED -->
@@ -759,12 +749,11 @@
     <section id="workspaceView" class="page-view" style="display: none;">
       <div class="workspace-bar">
         <div class="workspace-tabs" id="workspaceTabs">
-          <button type="button" class="ws-tab active" data-wstab="enrolledCoursesTab">Enrolled Courses</button>
+          <button type="button" class="ws-tab active" data-wstab="enrolledCoursesTab" id="firstCourseTabBtn">Enrolled Courses</button>
           <button type="button" class="ws-tab" data-wstab="liveClassTab">Live Class</button>
           <button type="button" class="ws-tab" data-wstab="assignmentsTab">Assignments</button>
           <button type="button" class="ws-tab" data-wstab="labTab">Lab</button>
           <button type="button" class="ws-tab host-only-tab" data-wstab="attendanceTab" style="display: none;">Attendance Sheet</button>
-          <button type="button" class="ws-tab host-only-tab" data-wstab="recordingTab" style="display: none;">Recording Details</button>
         </div>
 
         <div class="profile-chip" id="studentProfileChip" style="display: none;">
@@ -772,7 +761,7 @@
         </div>
       </div>
 
-      <!-- 1. ENROLLED COURSES -->
+      <!-- 1. COURSES / ENROLLED COURSES -->
       <div id="enrolledCoursesTab" class="ws-panel">
         <div class="card">
           <h3 style="margin: 0;" id="wsCoursesHeading">Enrolled Courses</h3>
@@ -792,7 +781,7 @@
           </div>
 
           <div class="live-selector-bar">
-            <label for="liveCourseDropdown"><strong>Enrolled Course:</strong></label>
+            <label for="liveCourseDropdown"><strong id="liveCourseSelectLabel">Enrolled Course:</strong></label>
             <select id="liveCourseDropdown" class="course-select"></select>
             <button type="button" id="openSelectedLiveBtn" class="ctrl-btn active-btn">▶ Open Live Class</button>
 
@@ -879,13 +868,13 @@ for i in range(1, 4):
         </div>
       </div>
 
-      <!-- 3. ASSIGNMENTS (Select Enrolled Course -> Open -> Assignment 1, 2 -> Click to expand) -->
+      <!-- 3. ASSIGNMENTS -->
       <div id="assignmentsTab" class="ws-panel" style="display: none;">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <h3 style="margin: 0;">Course Assignments</h3>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <label for="assignmentCourseDropdown"><strong>Enrolled Course:</strong></label>
+              <label for="assignmentCourseDropdown"><strong id="assignCourseSelectLabel">Enrolled Course:</strong></label>
               <select id="assignmentCourseDropdown" class="course-select"></select>
               <button type="button" id="openCourseAssignmentsBtn" class="ctrl-btn active-btn">Open</button>
             </div>
@@ -894,13 +883,11 @@ for i in range(1, 4):
           <div class="assignments-lab-grid">
             <div>
               <p id="assignmentSelectHint" style="font-size: 13px; color: #475569; margin-top: 6px;">
-                Select an enrolled course above and click <strong>Open</strong> to view Assignment 1, 2...
+                Select a course above and click <strong>Open</strong> to view Assignment 1, 2...
               </p>
 
-              <!-- Compact Assignment 1, Assignment 2 buttons -->
               <div id="assignmentButtonsList" style="margin-top: 10px;"></div>
 
-              <!-- Expanded Assignment Details + Notebook Upload (Opens only when Assignment 1 / 2 is clicked) -->
               <div id="expandedAssignmentDetailCard" class="submit-box" style="display: none;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <strong id="expandedAssignTitle" style="color: #0b4a8b;">Assignment 1</strong>
@@ -921,7 +908,6 @@ for i in range(1, 4):
                 </div>
               </div>
 
-              <!-- Submitted Responses Table -->
               <div style="margin-top: 18px;">
                 <h4 style="margin: 0 0 8px;">Submitted Responses</h4>
                 <table>
@@ -939,10 +925,9 @@ for i in range(1, 4):
               </div>
             </div>
 
-            <!-- Right: Enrolled Course Lab Space -->
             <div class="card" style="background: #f8fafc;">
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-                <strong>Enrolled Course Lab</strong>
+                <strong>Course Lab</strong>
                 <select id="besideLabCourseSelect" class="course-select"></select>
               </div>
 
@@ -972,7 +957,7 @@ for x in range(1, 4):
         </div>
       </div>
 
-      <!-- 4. LAB TAB (No Attendance here for Student; Host gets Lab dropdown) -->
+      <!-- 4. LAB TAB -->
       <div id="labTab" class="ws-panel" style="display: none;">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
@@ -1044,76 +1029,6 @@ for i in range(1, 4):
               </tr>
             </thead>
             <tbody id="attendanceTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 6. RECORDING DETAILS TAB (Host Only, right after Attendance Sheet tab) -->
-      <div id="recordingTab" class="ws-panel" style="display: none;">
-        <div class="card" style="max-width: 680px;">
-          <h3 style="margin: 0 0 4px;">Set Timed Access Link for Recorded Class</h3>
-          <p style="margin: 0 0 14px; font-size: 13px; color: #64748b;">
-            Save the recorded class link under your chosen Link Name and manage how many days it stays active.
-          </p>
-
-          <label for="recLinkNameInput"><strong>Link Name</strong></label>
-          <input
-            type="text"
-            id="recLinkNameInput"
-            class="field-input"
-            placeholder="e.g. Python Loops & Functions - Day 1"
-            autocomplete="off"
-          />
-
-          <label for="recDriveUrlInput"><strong>Recorded Video Link (Google Drive)</strong></label>
-          <input
-            type="url"
-            id="recDriveUrlInput"
-            class="field-input"
-            placeholder="https://drive.google.com/..."
-            autocomplete="off"
-          />
-
-          <label for="recActiveDaysInput"><strong>Link Active Duration (Days)</strong></label>
-          <div style="display: flex; gap: 10px; margin-top: 6px; margin-bottom: 14px;">
-            <select id="recActiveDaysPreset" class="course-select" style="flex: 1;">
-              <option value="1">1 Day</option>
-              <option value="2">2 Days</option>
-              <option value="3">3 Days</option>
-              <option value="7" selected>7 Days</option>
-              <option value="15">15 Days</option>
-              <option value="30">30 Days</option>
-            </select>
-            <input
-              type="number"
-              id="recCustomDaysInput"
-              min="1"
-              max="365"
-              value="7"
-              class="course-select"
-              style="width: 110px;"
-              title="Custom number of active days"
-            />
-          </div>
-
-          <button type="button" id="activateRecordingLinkBtn" class="submit-btn">
-            Activate Timed Replay Link
-          </button>
-          <p id="recStatusMsg" style="font-size: 13px; font-weight: 600; margin-top: 8px; min-height: 16px;"></p>
-        </div>
-
-        <div class="card" style="margin-top: 16px;">
-          <h3 style="margin: 0 0 8px;">Generated &amp; Saved Recording Links</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Link Name</th>
-                <th>Drive / Replay Link</th>
-                <th>Active Days (Editable)</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="recordingsTableBody"></tbody>
           </table>
         </div>
       </div>
