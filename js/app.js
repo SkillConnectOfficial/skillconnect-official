@@ -374,9 +374,14 @@ function isLabAllowedForUser(labType) {
 }
 
 function enterWorkspace(initialCode) {
-  document.getElementById("publicNavMenu").style.display = "none";
-  document.getElementById("topLoginBtn").style.display = "none";
-  document.getElementById("exitPortalBtn").style.display = "inline-block";
+  showMainView("workspaceView");
+
+  const pubNav = document.getElementById("publicNavMenu");
+  const topLogin = document.getElementById("topLoginBtn");
+  const exitBtn = document.getElementById("exitPortalBtn");
+  if (pubNav) pubNav.style.display = "none";
+  if (topLogin) topLogin.style.display = "none";
+  if (exitBtn) exitBtn.style.display = "inline-block";
 
   const studentChip = document.getElementById("studentProfileChip");
   const statusPill = document.getElementById("portalStatusPill");
@@ -388,8 +393,10 @@ function enterWorkspace(initialCode) {
     firstTabBtn.textContent = isHost ? "Courses" : "Enrolled Courses";
   }
 
-  document.getElementById("liveCourseSelectLabel").textContent = isHost ? "Course:" : "Enrolled Course:";
-  document.getElementById("assignCourseSelectLabel").textContent = isHost ? "Course:" : "Course:";
+  const liveLbl = document.getElementById("liveCourseSelectLabel");
+  const assignLbl = document.getElementById("assignCourseSelectLabel");
+  if (liveLbl) liveLbl.textContent = isHost ? "Course:" : "Enrolled Course:";
+  if (assignLbl) assignLbl.textContent = isHost ? "Course:" : "Course:";
 
   document.querySelectorAll(".host-only-tab").forEach((btn) => {
     btn.style.display = isHost ? "inline-block" : "none";
@@ -403,17 +410,19 @@ function enterWorkspace(initialCode) {
   closeExpandedAssignment();
 
   if (!isHost && appState.student) {
-    studentChip.style.display = "inline-flex";
-    studentChip.textContent = `👤 ${appState.student.studentName} (${appState.student.allIds.join(", ")})`;
-    statusPill.textContent = `🎓 Student • ${appState.student.regNo}`;
-    subBox.style.display = "block";
+    if (studentChip) {
+      studentChip.style.display = "inline-flex";
+      studentChip.textContent = `👤 ${appState.student.studentName} (${appState.student.allIds.join(", ")})`;
+    }
+    if (statusPill) statusPill.textContent = `🎓 Student • ${appState.student.regNo}`;
+    if (subBox) subBox.style.display = "block";
     document.getElementById("wsCoursesHeading").textContent = "Your Enrolled Courses";
     document.getElementById("wsCoursesSub").textContent =
       `Enrolled IDs: ${appState.student.allIds.join(", ")} — only your enrolled courses are shown.`;
   } else {
-    studentChip.style.display = "none";
-    statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
-    subBox.style.display = "none";
+    if (studentChip) studentChip.style.display = "none";
+    if (statusPill) statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
+    if (subBox) subBox.style.display = "none";
     document.getElementById("wsCoursesHeading").textContent = "All Courses (Host View)";
     document.getElementById("wsCoursesSub").textContent = "Manage live classes, assignments, labs, attendance, and recordings.";
   }
@@ -428,7 +437,6 @@ function enterWorkspace(initialCode) {
   renderRecordingsTable();
   renderSubmissionsTable();
 
-  showMainView("workspaceView");
   activateWorkspaceTab("enrolledCoursesTab");
 }
 
