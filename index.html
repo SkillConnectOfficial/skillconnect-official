@@ -3,106 +3,1122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillConnect | Connecting Skills, Creating Futures</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>SkillConnect — Connecting Skills, Creating Futures</title>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 19px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .back-arrow-btn:hover {
+      background: #e2e8f0;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .brand-logo-img {
+      height: 68px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      display: block;
+    }
+    .sc-logo-fallback {
+      height: 68px;
+      padding: 0 12px;
+      background: transparent;
+      color: #0b4a8b;
+      font-weight: 800;
+      font-size: 26px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .public-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-link-btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .nav-link-btn.active {
+      background: #0b4a8b;
+      color: #ffffff;
+      border-color: #0b4a8b;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .portal-pill {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .login-cta-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #0b4a8b;
+      background: #0b4a8b;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .exit-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(90deg, #073363 0%, #0d549c 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 30px 28px;
+      margin-bottom: 18px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-banner h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+    .hero-banner p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 660px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hero-login-btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid #1d4ed8;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #0b4a8b;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .login-wrapper {
+      max-width: 450px;
+      margin: 24px auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .role-tab {
+      padding: 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: #0f172a;
+    }
+    .role-tab.active {
+      background: #0b4a8b;
+      color: #ffffff;
+    }
+    .field-input, .course-select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .field-input {
+      width: 100%;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #0b4a8b;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .workspace-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .workspace-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ws-tab {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .ws-tab.active {
+      background: #0b4a8b;
+      color: #ffffff;
+      border-color: #0b4a8b;
+    }
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .live-selector-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .live-stage-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    .live-stage-container.split-active {
+      grid-template-columns: 40% 60%;
+    }
+    @media (max-width: 900px) {
+      .live-stage-container.split-active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spotlight-stage {
+      position: relative;
+      background: #092442;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 18px 20px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .spotlight-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      padding: 24px;
+    }
+    .live-pill {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .fullscreen-icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stage-center {
+      text-align: center;
+      padding: 36px 10px;
+    }
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #334155;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #000000;
+    }
+    .spotlight-stage:fullscreen video {
+      max-height: 78vh;
+    }
+
+    .lab-split-pane {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 310px;
+    }
+
+    .no-access-box {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .att-p {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .att-ab {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .assignments-lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .assignments-lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .assign-item-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .assign-item-pill:hover, .assign-item-pill.selected-assign {
+      border-color: #0b4a8b;
+      background: #eff6ff;
+      color: #0b4a8b;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ctrl-btn {
+      padding: 8px 14px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .ctrl-btn.active-btn {
+      background: #0b4a8b;
+      color: #ffffff;
+      border-color: #0b4a8b;
+    }
+
+    /* Mic & Camera Red (Off) / Green (On) */
+    .media-off-btn {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+    .media-on-btn {
+      background: #15803d !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+    }
+
+    .submit-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .preview-thumb {
+      max-width: 220px;
+      max-height: 160px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      margin-top: 8px;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 13px;
+    }
+    th { background: #f8fafc; }
+  </style>
 </head>
 <body>
-  <!-- TOP NAVBAR -->
   <header class="topbar">
-    <div class="brand">
-      <div class="sc-svg-logo" aria-label="SkillConnect SC Logo">
-        <svg viewBox="0 0 140 95" width="76" height="52" xmlns="http://www.w3.org/2000/svg">
-          <!-- Left Navy S -->
-          <path d="M52 24 H27 C17 24 12 30 12 38 C12 46 17 51 27 51 H36 C42 51 44 54 44 58 C44 63 41 66 34 66 H14 L8 77 H36 C49 77 56 70 56 59 C56 49 50 43 38 43 H28 C23 43 21 41 21 38 C21 34 24 32 30 32 H47 Z" fill="#092c5c"/>
-          <!-- Center Rising Figure -->
-          <circle cx="66" cy="28" r="6.2" fill="#092c5c"/>
-          <path d="M47 41 Q63 39 78 21 Q71 45 50 64 Q60 47 56 43 Q51 41 47 41 Z" fill="#092c5c"/>
-          <path d="M44 79 Q66 74 75 43 Q69 66 44 79 Z" fill="#092c5c"/>
-          <!-- Orange 4-Point Star -->
-          <polygon points="84,4 86.8,13.2 96,16 86.8,18.8 84,28 81.2,18.8 72,16 81.2,13.2" fill="#f97316"/>
-          <!-- Right Bright Blue C -->
-          <path d="M124 35 C118 27 109 24 99 24 C83 24 73 35 73 51 C73 67 83 77 99 77 C110 77 118 73 124 65 L114 58 C110 63 105 66 99 66 C90 66 84 60 84 51 C84 41 90 35 99 35 C105 35 110 38 114 43 Z" fill="#0284c7"/>
-        </svg>
-      </div>
-      <div>
-        <h1>SkillConnect</h1>
-        <p>Connecting Skills, Creating Futures</p>
+    <div class="brand-cluster">
+      <button type="button" id="globalBackBtn" class="back-arrow-btn" title="Back to previous page">←</button>
+      <div class="brand-left" id="brandHomeBtn">
+        <img
+          src="logo.png"
+          alt="SkillConnect Logo"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; document.getElementById('scLogoFallback').style.display='flex';"
+        />
+        <div id="scLogoFallback" class="sc-logo-fallback">S/C</div>
+        <div>
+          <h1 class="brand-title">SkillConnect</h1>
+          <div class="brand-sub">Connecting Skills, Creating Futures</div>
+        </div>
       </div>
     </div>
 
-    <div class="nav-right" id="navRight">
-      <span class="badge-secure">🔒 Private Access Portal</span>
-      <button class="btn btn-primary" onclick="openLoginModal()">Portal Login</button>
+    <nav class="public-nav" id="publicNavMenu">
+      <button type="button" class="nav-link-btn active" data-view="dashboardView">Dashboard</button>
+      <button type="button" class="nav-link-btn" data-view="coursesView">Courses Offered</button>
+      <button type="button" class="nav-link-btn" data-view="storesView">Stores</button>
+      <button type="button" class="nav-link-btn" data-view="loginView">Login</button>
+    </nav>
+
+    <div class="header-actions">
+      <span id="portalStatusPill" class="portal-pill">🔒 Private Access Portal</span>
+      <button type="button" id="topLoginBtn" class="login-cta-btn">Portal Login</button>
+      <button type="button" id="exitPortalBtn" class="exit-btn">Exit Portal</button>
     </div>
   </header>
 
-  <!-- PUBLIC LANDING VIEW -->
-  <main id="publicView" class="container">
-    <section class="hero-card">
-      <span class="pill">SkillConnect Official • Live Mentorship</span>
-      <h2>Hands-On Coding, IoT & Robotics Live Classroom</h2>
-      <p>
-        Enrolled students access their dedicated live classroom, interactive labs, and course resources using their official 4-digit Register Number.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" onclick="openLoginModal()">Student / Host Login</button>
+  <main class="container">
+    <!-- PUBLIC DASHBOARD -->
+    <section id="dashboardView" class="page-view">
+      <div class="hero-banner">
+        <span class="hero-tag">SkillConnect Official • Live Mentorship</span>
+        <h1>Hands-On Coding, IoT &amp; Robotics Live Classroom</h1>
+        <p>
+          Enrolled students access their dedicated live classroom, interactive labs, and course
+          resources using their official Enrolled Course ID or Register Number.
+        </p>
+        <button type="button" id="heroLoginBtn" class="hero-login-btn">Student / Host Login</button>
+      </div>
+
+      <div class="section-head">
+        <h2 style="margin: 0; font-size: 18px;">Available Programs</h2>
+        <span style="font-size: 13px; color: #64748b;">Curriculum &amp; labs unlock after enrollment</span>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-badge">PE • Batch-PE</span>
+          <h3>Python Explorers</h3>
+          <p>Core Python logic, loops, functions, and interactive problem-solving projects.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">PG • Batch-PG</span>
+          <h3>Python Game Makers</h3>
+          <p>Build 2D games, animations, and event-driven applications in Python.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">PB • Batch-PB</span>
+          <h3>Python Builders</h3>
+          <p>Real-world Python automation, data structures, and applied mini-projects.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">SS &amp; SC • Scratch</span>
+          <h3>Scratch Starters &amp; Creators</h3>
+          <p>Visual block coding, interactive storytelling, and creative game design.</p>
+        </div>
+      </div>
+
+      <!-- Active Timed Recording Links visible on Dashboard for enrolled playback -->
+      <div class="card" style="margin-top: 18px;">
+        <h3 style="margin: 0 0 6px;">Active Recorded Class Links</h3>
+        <p style="margin: 0 0 10px; font-size: 13px; color: #64748b;">
+          Click an active class link below to open the recorded session.
+        </p>
+        <div id="publicRecordingsList"></div>
       </div>
     </section>
 
-    <section class="section-block">
+    <!-- COURSES OFFERED -->
+    <section id="coursesView" class="page-view" style="display: none;">
       <div class="section-head">
-        <h3>Available Programs</h3>
-        <span class="muted">Curriculum & labs unlock after enrollment</span>
+        <h2 style="margin: 0;">Courses Offered</h2>
+        <button type="button" class="login-cta-btn" id="coursesEnrollLoginBtn">Login to Access Course</button>
       </div>
-      <div id="publicCourseGrid" class="course-grid"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-badge">Python Track</span>
+          <h3>Python Explorers (PE)</h3>
+          <p>Beginner-friendly structured coding foundation with live instructor guidance.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">Python Track</span>
+          <h3>Python Game Makers (PG)</h3>
+          <p>Interactive game logic, scoring engines, and graphics programming.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">Python Track</span>
+          <h3>Python Builders (PB)</h3>
+          <p>Intermediate problem solving, file handling, and project architecture.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">Scratch Track</span>
+          <h3>Scratch Starters (SS) &amp; Creators (SC)</h3>
+          <p>Sprite animation, logic blocks, and creative game building.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORES -->
+    <section id="storesView" class="page-view" style="display: none;">
+      <div class="section-head">
+        <h2 style="margin: 0;">SkillConnect Kits &amp; Learning Store</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-badge">Starter Kit</span>
+          <h3>Arduino &amp; Sensor Robotics Kit</h3>
+          <p>Includes microcontroller board, breadboard, jumper wires, ultrasonic &amp; DHT sensors.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">IoT Kit</span>
+          <h3>ESP32 Smart IoT Builder Kit</h3>
+          <p>Wi-Fi + Bluetooth microcontroller kit for cloud-connected IoT prototypes.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">Workbook</span>
+          <h3>Python &amp; Scratch Practice Workbook</h3>
+          <p>Step-by-step exercises, logic puzzles, and project blueprints.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="page-view" style="display: none;">
+      <div class="login-wrapper">
+        <h2 style="margin-top: 0; margin-bottom: 6px; text-align: center;">SkillConnect Portal Login</h2>
+        <p style="margin-top: 0; margin-bottom: 16px; text-align: center; font-size: 13px; color: #64748b;">
+          Choose Student Login or Host Login below
+        </p>
+
+        <div class="role-switcher">
+          <button type="button" id="chooseStudentBtn" class="role-tab active">🎓 Student Login</button>
+          <button type="button" id="chooseHostBtn" class="role-tab">👑 Host Login</button>
+        </div>
+
+        <div id="studentLoginPanel">
+          <label for="studentCourseIdInput"><strong>Enrolled Course ID / Register Number</strong></label>
+          <input
+            type="text"
+            id="studentCourseIdInput"
+            class="field-input"
+            placeholder="e.g. PE001 or PE001, SS001"
+            autocomplete="off"
+          />
+          <button type="button" id="studentLoginSubmitBtn" class="submit-btn">
+            Verify &amp; Open Student Workspace
+          </button>
+        </div>
+
+        <div id="hostLoginPanel" style="display: none;">
+          <label for="hostNameInput"><strong>Host Name</strong></label>
+          <input
+            type="text"
+            id="hostNameInput"
+            class="field-input"
+            placeholder="Enter Host Name (e.g. Gemini)"
+            autocomplete="off"
+          />
+
+          <label for="hostPasscodeInput"><strong>Host Passcode</strong></label>
+          <input
+            type="password"
+            id="hostPasscodeInput"
+            class="field-input"
+            placeholder="Enter Host Passcode"
+          />
+          <button type="button" id="hostLoginSubmitBtn" class="submit-btn">
+            Enter Host Classroom Studio
+          </button>
+        </div>
+
+        <p id="loginStatusMsg" style="font-size: 13px; font-weight: 600; margin-top: 12px; min-height: 18px;"></p>
+      </div>
+    </section>
+
+    <!-- WORKSPACE VIEW -->
+    <section id="workspaceView" class="page-view" style="display: none;">
+      <div class="workspace-bar">
+        <div class="workspace-tabs" id="workspaceTabs">
+          <button type="button" class="ws-tab active" data-wstab="enrolledCoursesTab">Enrolled Courses</button>
+          <button type="button" class="ws-tab" data-wstab="liveClassTab">Live Class</button>
+          <button type="button" class="ws-tab" data-wstab="assignmentsTab">Assignments</button>
+          <button type="button" class="ws-tab" data-wstab="labTab">Lab</button>
+          <button type="button" class="ws-tab host-only-tab" data-wstab="attendanceTab" style="display: none;">Attendance Sheet</button>
+          <button type="button" class="ws-tab host-only-tab" data-wstab="recordingTab" style="display: none;">Recording Details</button>
+        </div>
+
+        <div class="profile-chip" id="studentProfileChip" style="display: none;">
+          <span>👤 Student</span>
+        </div>
+      </div>
+
+      <!-- 1. ENROLLED COURSES -->
+      <div id="enrolledCoursesTab" class="ws-panel">
+        <div class="card">
+          <h3 style="margin: 0;" id="wsCoursesHeading">Enrolled Courses</h3>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;" id="wsCoursesSub">
+            Details of courses you are enrolled in.
+          </p>
+          <div id="enrolledCourseCards" class="cards-grid" style="margin-top: 16px;"></div>
+        </div>
+      </div>
+
+      <!-- 2. LIVE CLASS -->
+      <div id="liveClassTab" class="ws-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <strong id="liveRoomTitle">Active Classroom: Batch-PE</strong>
+            <span id="liveClockBadge" class="clock-pill">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
+          </div>
+
+          <div class="live-selector-bar">
+            <label for="liveCourseDropdown"><strong>Enrolled Course:</strong></label>
+            <select id="liveCourseDropdown" class="course-select"></select>
+            <button type="button" id="openSelectedLiveBtn" class="ctrl-btn active-btn">▶ Open Live Class</button>
+
+            <label for="liveLabDropdown" style="margin-left: 6px;"><strong>Lab:</strong></label>
+            <select id="liveLabDropdown" class="course-select">
+              <option value="python">Python Compiler</option>
+              <option value="scratch">Scratch Simulator</option>
+              <option value="iot">IoT / Arduino Simulator</option>
+              <option value="robotics">Robotics Simulator</option>
+            </select>
+            <button type="button" id="liveLabBtn" class="ctrl-btn">Lab</button>
+
+            <span id="activeCourseLinkBadge" style="font-size: 12px; font-weight: 600; color: #0b4a8b;"></span>
+          </div>
+
+          <div id="liveStageContainer" class="live-stage-container">
+            <div>
+              <div class="spotlight-stage" id="liveVideoStageBox">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span id="spotlightBadge" class="live-pill">● LIVE CLASS • READY</span>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="liveCourseCodeTag" style="font-size: 12px; color: #cbd5e1;">Room</span>
+                    <button type="button" id="fullscreenVideoBtn" class="fullscreen-icon-btn" title="Full Screen">⛶ Full Screen</button>
+                  </div>
+                </div>
+
+                <video id="hostLiveVideo" autoplay playsinline muted style="display: none;"></video>
+                <video id="studentLiveVideo" autoplay playsinline style="display: none;"></video>
+
+                <div id="stagePlaceholder" class="stage-center">
+                  <div class="avatar-circle" id="stageAvatar">G</div>
+                  <h3 id="stageInstructorName" style="margin: 0 0 6px; font-size: 17px;">Live Classroom</h3>
+                  <p id="stageHintText" style="margin: 0; font-size: 13px; color: #cbd5e1;">
+                    Click "Lab" to split 40:60 or click "Full Screen" to expand video.
+                  </p>
+                </div>
+
+                <div></div>
+              </div>
+
+              <div class="controls-row">
+                <button type="button" id="toggleMicBtn" class="ctrl-btn media-off-btn">🎤 Mic Off</button>
+                <button type="button" id="toggleCameraBtn" class="ctrl-btn media-off-btn">📷 Camera Off</button>
+                <button type="button" id="shareScreenBtn" class="ctrl-btn">🖥️ Share Screen</button>
+                <button type="button" id="recordSessionBtn" class="ctrl-btn">● Record Session</button>
+                <button type="button" id="endLiveClassBtn" class="ctrl-btn">⏹ End Live Class</button>
+              </div>
+            </div>
+
+            <div id="liveSplitLabPane" class="lab-split-pane">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <strong id="splitLabTitle">Live Lab</strong>
+                <button type="button" id="closeSplitLabBtn" class="ctrl-btn">✕ Close Lab</button>
+              </div>
+
+              <div id="splitNoAccessBox" class="no-access-box" style="display: none;">
+                You have no access
+              </div>
+
+              <div id="splitPythonArea" style="display: none;">
+                <textarea id="splitPythonInput" rows="7" style="width: 100%; padding: 9px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1;">print("Python Lab in Live Class")
+for i in range(1, 4):
+    print("Run:", i)</textarea>
+                <div class="controls-row">
+                  <button type="button" id="runSplitPythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run Python</button>
+                </div>
+                <pre id="splitPythonOutput" style="background: #092442; color: #e2e8f0; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 12px;">Output will appear here...</pre>
+              </div>
+
+              <div id="splitScratchArea" style="display: none;">
+                <canvas id="splitScratchCanvas" width="460" height="200" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
+                <div class="controls-row">
+                  <button type="button" id="splitScratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
+                  <button type="button" id="splitScratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+                </div>
+              </div>
+
+              <div id="splitExtraArea" style="display: none;" class="card">
+                <h4 id="splitExtraTitle" style="margin: 0 0 6px;">Simulator</h4>
+                <p id="splitExtraDesc" style="margin: 0; font-size: 13px; color: #475569;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ASSIGNMENTS (Select Enrolled Course -> Open -> Assignment 1, 2 -> Click to expand) -->
+      <div id="assignmentsTab" class="ws-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h3 style="margin: 0;">Course Assignments</h3>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="assignmentCourseDropdown"><strong>Enrolled Course:</strong></label>
+              <select id="assignmentCourseDropdown" class="course-select"></select>
+              <button type="button" id="openCourseAssignmentsBtn" class="ctrl-btn active-btn">Open</button>
+            </div>
+          </div>
+
+          <div class="assignments-lab-grid">
+            <div>
+              <p id="assignmentSelectHint" style="font-size: 13px; color: #475569; margin-top: 6px;">
+                Select an enrolled course above and click <strong>Open</strong> to view Assignment 1, 2...
+              </p>
+
+              <!-- Compact Assignment 1, Assignment 2 buttons -->
+              <div id="assignmentButtonsList" style="margin-top: 10px;"></div>
+
+              <!-- Expanded Assignment Details + Notebook Upload (Opens only when Assignment 1 / 2 is clicked) -->
+              <div id="expandedAssignmentDetailCard" class="submit-box" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong id="expandedAssignTitle" style="color: #0b4a8b;">Assignment 1</strong>
+                  <button type="button" id="closeExpandedAssignBtn" class="ctrl-btn">✕ Close</button>
+                </div>
+                <p id="expandedAssignQuestion" style="margin: 8px 0 12px; font-size: 14px; color: #0f172a;"></p>
+
+                <div id="studentSubmissionBox">
+                  <label for="notebookPhotoInput" style="font-size: 13px; font-weight: 600;">Upload Notebook Photo / Image:</label>
+                  <input type="file" id="notebookPhotoInput" accept="image/*" class="field-input" />
+                  <img id="notebookPhotoPreview" class="preview-thumb" alt="Notebook preview" />
+
+                  <label for="assignmentNotesInput" style="font-size: 13px; font-weight: 600;">Answer / Notes (Optional):</label>
+                  <textarea id="assignmentNotesInput" rows="3" class="field-input" placeholder="Write your answer or notes..."></textarea>
+
+                  <button type="button" id="submitAssignmentBtn" class="submit-btn">Submit Assignment to Host</button>
+                  <p id="assignmentSubmitMsg" style="font-size: 13px; font-weight: 600; margin-top: 8px; min-height: 16px;"></p>
+                </div>
+              </div>
+
+              <!-- Submitted Responses Table -->
+              <div style="margin-top: 18px;">
+                <h4 style="margin: 0 0 8px;">Submitted Responses</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Course</th>
+                      <th>Assignment</th>
+                      <th>Notebook / Notes</th>
+                      <th>Host Response</th>
+                    </tr>
+                  </thead>
+                  <tbody id="submissionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Enrolled Course Lab Space -->
+            <div class="card" style="background: #f8fafc;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <strong>Enrolled Course Lab</strong>
+                <select id="besideLabCourseSelect" class="course-select"></select>
+              </div>
+
+              <div id="besideNoAccessBox" class="no-access-box" style="display: none;">
+                You have no access
+              </div>
+
+              <div id="besidePythonLab" style="display: none;">
+                <textarea id="besidePythonInput" rows="7" style="width: 100%; padding: 9px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;">print("Assignment Practice Lab")
+for x in range(1, 4):
+    print("Value:", x)</textarea>
+                <div class="controls-row">
+                  <button type="button" id="runBesidePythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run Python</button>
+                </div>
+                <pre id="besidePythonOutput" style="background: #092442; color: #e2e8f0; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 12px;">Output will appear here...</pre>
+              </div>
+
+              <div id="besideScratchLab" style="display: none;">
+                <canvas id="besideScratchCanvas" width="400" height="190" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
+                <div class="controls-row">
+                  <button type="button" id="besideScratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
+                  <button type="button" id="besideScratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. LAB TAB (No Attendance here for Student; Host gets Lab dropdown) -->
+      <div id="labTab" class="ws-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+            <h3 style="margin: 0;" id="labAccessHeading">Course Lab</h3>
+
+            <div class="controls-row" style="margin-top: 0;">
+              <select id="labModeDropdown" class="course-select" style="display: none;">
+                <option value="python">Python Compiler</option>
+                <option value="scratch">Scratch Simulator</option>
+                <option value="iot">IoT / Arduino Simulator</option>
+                <option value="robotics">Robotics Simulator</option>
+              </select>
+
+              <button type="button" id="tabPythonBtn" class="ctrl-btn">Python Compiler</button>
+              <button type="button" id="tabScratchBtn" class="ctrl-btn">Scratch Simulator</button>
+              <button type="button" id="tabIotBtn" class="ctrl-btn">IoT / Arduino Simulator</button>
+              <button type="button" id="tabRoboticsBtn" class="ctrl-btn">Robotics Simulator</button>
+            </div>
+          </div>
+
+          <div id="labNoAccessBox" class="no-access-box" style="display: none;">
+            You have no access
+          </div>
+
+          <div id="mainPythonLab">
+            <textarea id="pythonCodeInput" rows="8" style="width: 100%; padding: 10px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1;">print("Hello SkillConnect!")
+for i in range(1, 4):
+    print("Step:", i)</textarea>
+            <div class="controls-row">
+              <button type="button" id="runPythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run in Simulator / Compiler</button>
+            </div>
+            <pre id="pythonOutput" style="background: #092442; color: #e2e8f0; padding: 12px; border-radius: 6px; margin-top: 10px;">Ready to run Python Compiler...</pre>
+          </div>
+
+          <div id="mainScratchLab" style="display: none;">
+            <canvas id="scratchCanvas" width="520" height="240" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
+            <div class="controls-row">
+              <button type="button" id="scratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
+              <button type="button" id="scratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+            </div>
+          </div>
+
+          <div id="hostExtraLabNote" style="display: none; margin-top: 12px;" class="card">
+            <h4 id="extraLabTitle" style="margin: 0 0 6px;">Simulator Ready</h4>
+            <p id="extraLabDesc" style="margin: 0; font-size: 13px; color: #475569;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ATTENDANCE SHEET TAB (Host Only, right after Lab tab) -->
+      <div id="attendanceTab" class="ws-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="margin: 0;">Attendance Sheet</h3>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">
+                Student ID and Name load automatically. Joining Live Class marks <strong>P</strong> (black); otherwise <strong>Ab</strong> (red).
+              </p>
+            </div>
+            <span id="attendanceDateBadge" class="clock-pill"></span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th id="attendanceDateColTh">Date</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6. RECORDING DETAILS TAB (Host Only, right after Attendance Sheet tab) -->
+      <div id="recordingTab" class="ws-panel" style="display: none;">
+        <div class="card" style="max-width: 680px;">
+          <h3 style="margin: 0 0 4px;">Set Timed Access Link for Recorded Class</h3>
+          <p style="margin: 0 0 14px; font-size: 13px; color: #64748b;">
+            Save the recorded class link under your chosen Link Name and manage how many days it stays active.
+          </p>
+
+          <label for="recLinkNameInput"><strong>Link Name</strong></label>
+          <input
+            type="text"
+            id="recLinkNameInput"
+            class="field-input"
+            placeholder="e.g. Python Loops & Functions - Day 1"
+            autocomplete="off"
+          />
+
+          <label for="recDriveUrlInput"><strong>Recorded Video Link (Google Drive)</strong></label>
+          <input
+            type="url"
+            id="recDriveUrlInput"
+            class="field-input"
+            placeholder="https://drive.google.com/..."
+            autocomplete="off"
+          />
+
+          <label for="recActiveDaysInput"><strong>Link Active Duration (Days)</strong></label>
+          <div style="display: flex; gap: 10px; margin-top: 6px; margin-bottom: 14px;">
+            <select id="recActiveDaysPreset" class="course-select" style="flex: 1;">
+              <option value="1">1 Day</option>
+              <option value="2">2 Days</option>
+              <option value="3">3 Days</option>
+              <option value="7" selected>7 Days</option>
+              <option value="15">15 Days</option>
+              <option value="30">30 Days</option>
+            </select>
+            <input
+              type="number"
+              id="recCustomDaysInput"
+              min="1"
+              max="365"
+              value="7"
+              class="course-select"
+              style="width: 110px;"
+              title="Custom number of active days"
+            />
+          </div>
+
+          <button type="button" id="activateRecordingLinkBtn" class="submit-btn">
+            Activate Timed Replay Link
+          </button>
+          <p id="recStatusMsg" style="font-size: 13px; font-weight: 600; margin-top: 8px; min-height: 16px;"></p>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3 style="margin: 0 0 8px;">Generated &amp; Saved Recording Links</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Link Name</th>
+                <th>Drive / Replay Link</th>
+                <th>Active Days (Editable)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recordingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
-
-  <!-- AUTHENTICATED WORKSPACE -->
-  <main id="appWorkspace" class="container hidden"></main>
-
-  <!-- LOGIN MODAL -->
-  <div id="loginModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>SkillConnect Portal Login</h3>
-        <button class="icon-btn" onclick="closeLoginModal()">✕</button>
-      </div>
-      <div class="role-tabs">
-        <button id="tabStudent" class="role-tab active" onclick="switchLoginRole('student')">Student (4-Digit ID)</button>
-        <button id="tabHost" class="role-tab" onclick="switchLoginRole('host')">Host / Lead Instructor</button>
-      </div>
-
-      <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
-        <label>4-Digit Student Register Number</label>
-        <input type="text" id="studentRegInput" maxlength="4" pattern="\d{4}" placeholder="e.g. 1001" required />
-        <p class="hint">Enter your official 4-digit Register Number.</p>
-        <button type="submit" class="btn btn-primary full-width">Enter Student Portal</button>
-      </form>
-
-      <form id="hostLoginForm" class="hidden" onsubmit="handleHostLogin(event)">
-        <label>Host Instructor Name</label>
-        <input type="text" id="hostNameInput" value="Keerthana K.M" required />
-        <label>Host Security Passkey</label>
-        <input type="password" id="hostPassInput" placeholder="Enter Host Passkey" required />
-        <p class="hint">Passkey: <code>SC-HOST-2026</code></p>
-        <button type="submit" class="btn btn-primary full-width">Unlock Host Control Center</button>
-      </form>
-      <div id="loginError" class="error-banner hidden"></div>
-    </div>
-  </div>
-
-  <!-- HOST-ONLY: CODE REVIEW MODAL -->
-  <div id="reviewModal" class="modal-backdrop hidden">
-    <div class="modal-card modal-lg">
-      <div class="modal-head">
-        <h3 id="reviewModalTitle">Student Code & Output Review</h3>
-        <button class="icon-btn" onclick="closeReviewModal()">✕</button>
-      </div>
-      <div id="reviewModalBody"></div>
-    </div>
-  </div>
 
   <script src="js/app.js"></script>
 </body>
