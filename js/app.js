@@ -238,8 +238,10 @@ function switchLoginRoleTab(role) {
   const isStudent = role === "student";
   document.getElementById("chooseStudentBtn")?.classList.toggle("active", isStudent);
   document.getElementById("chooseHostBtn")?.classList.toggle("active", !isStudent);
-  document.getElementById("studentLoginPanel").style.display = isStudent ? "block" : "none";
-  document.getElementById("hostLoginPanel").style.display = isStudent ? "none" : "block";
+  const sPanel = document.getElementById("studentLoginPanel");
+  const hPanel = document.getElementById("hostLoginPanel");
+  if (sPanel) sPanel.style.display = isStudent ? "block" : "none";
+  if (hPanel) hPanel.style.display = isStudent ? "none" : "block";
   const msg = document.getElementById("loginStatusMsg");
   if (msg) msg.textContent = "";
 }
@@ -290,15 +292,19 @@ function handleStudentLogin() {
   const msgEl = document.getElementById("loginStatusMsg");
 
   if (!rawId) {
-    msgEl.style.color = "#b91c1c";
-    msgEl.textContent = "Please enter your Enrolled Course ID or Register Number.";
+    if (msgEl) {
+      msgEl.style.color = "#b91c1c";
+      msgEl.textContent = "Please enter your Enrolled Course ID or Register Number.";
+    }
     return;
   }
 
   const verified = resolveStudentFromInput(rawId);
   if (!verified) {
-    msgEl.style.color = "#b91c1c";
-    msgEl.textContent = `ID "${rawId}" not recognized.`;
+    if (msgEl) {
+      msgEl.style.color = "#b91c1c";
+      msgEl.textContent = `ID "${rawId}" not recognized.`;
+    }
     return;
   }
 
@@ -320,8 +326,10 @@ function handleHostLogin() {
   const msgEl = document.getElementById("loginStatusMsg");
 
   if (pass !== HOST_PASSCODE) {
-    msgEl.style.color = "#b91c1c";
-    msgEl.textContent = "Invalid Host Passcode.";
+    if (msgEl) {
+      msgEl.style.color = "#b91c1c";
+      msgEl.textContent = "Invalid Host Passcode.";
+    }
     return;
   }
 
@@ -1093,7 +1101,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("globalBackBtn")?.addEventListener("click", handleGlobalBack);
 
   document.querySelectorAll("#publicNavMenu .nav-link-btn").forEach((btn) => {
-    btn.addEventListener("click", () => showMainView(btn.dataset.view));
+    btn.addEventListener("click", () => {
+      const targetView = btn.dataset.view;
+      if (targetView === "loginView") switchLoginRoleTab("student");
+      showMainView(targetView);
+    });
   });
 
   document.getElementById("brandHomeBtn")?.addEventListener("click", () => {
