@@ -4,190 +4,183 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkillConnect — Connecting Skills, Creating Futures</title>
-
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
-      background: #f1f5f9;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
       color: #0f172a;
     }
 
     .topbar {
+      background: #092442;
+      color: #ffffff;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 14px;
-      padding: 12px 24px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
     }
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .back-arrow-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 19px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
       font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .back-arrow-btn:hover {
-      background: #e2e8f0;
     }
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
     }
     .brand-logo-img {
-      height: 68px;
-      width: auto;
-      max-width: 112px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 4px;
     }
     .sc-logo-fallback {
-      height: 68px;
-      padding: 0 12px;
-      background: transparent;
-      color: #0b4a8b;
-      font-weight: 800;
-      font-size: 26px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #0b4a8b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
       display: none;
       align-items: center;
       justify-content: center;
     }
     .brand-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0f172a;
       margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
     }
     .brand-sub {
       font-size: 12px;
-      color: #64748b;
+      color: #cbd5e1;
+      margin-top: 2px;
     }
 
     .public-nav {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .nav-link-btn {
-      padding: 8px 14px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 600;
-      font-size: 13px;
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
       border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .nav-link-btn.active {
-      background: #0b4a8b;
+    .nav-link-btn.active, .nav-link-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border-color: #0b4a8b;
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .portal-pill {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
     }
     .login-cta-btn {
-      padding: 8px 14px;
+      background: #ffffff;
+      color: #092442;
+      border: none;
       border-radius: 6px;
-      border: 1px solid #0b4a8b;
-      background: #0b4a8b;
-      color: #ffffff;
-      font-weight: 600;
+      padding: 8px 14px;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
     .exit-btn {
-      padding: 8px 14px;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
       border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 600;
+      padding: 8px 14px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       display: none;
     }
 
     .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 18px 24px 36px;
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
     }
 
     .hero-banner {
-      background: linear-gradient(90deg, #073363 0%, #0d549c 100%);
+      background: linear-gradient(120deg, #092442 0%, #0b4a8b 100%);
       color: #ffffff;
       border-radius: 12px;
-      padding: 30px 28px;
-      margin-bottom: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
     }
     .hero-tag {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       margin-bottom: 10px;
     }
     .hero-banner h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
+      margin: 0 0 10px;
+      font-size: 26px;
     }
     .hero-banner p {
       margin: 0 0 18px;
-      color: #e2e8f0;
-      max-width: 660px;
+      max-width: 720px;
       font-size: 14px;
       line-height: 1.5;
+      color: #e2e8f0;
     }
     .hero-login-btn {
-      padding: 9px 16px;
+      background: #ffffff;
+      color: #092442;
+      border: none;
       border-radius: 6px;
-      border: 1px solid #1d4ed8;
-      background: #1d4ed8;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 13px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -196,26 +189,28 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 18px;
     }
     .card-badge {
       display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: #0b4a8b;
       margin-bottom: 8px;
     }
     .card h3 {
@@ -343,6 +338,27 @@
       color: #0f172a;
     }
 
+    .recording-reminder-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .recording-reminder-banner.recording-on {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
     .live-selector-bar {
       display: flex;
       align-items: center;
@@ -461,6 +477,10 @@
     }
     .att-ab {
       color: #dc2626;
+      font-weight: 700;
+    }
+    .att-live {
+      color: #0b4a8b;
       font-weight: 700;
     }
 
@@ -616,22 +636,22 @@
 
       <div class="cards-grid">
         <div class="card">
-          <span class="card-badge">PE • Batch-PE</span>
+          <span class="card-badge">PE • Python Track</span>
           <h3>Python Explorers</h3>
           <p>Core Python logic, loops, functions, and interactive problem-solving projects.</p>
         </div>
         <div class="card">
-          <span class="card-badge">PG • Batch-PG</span>
+          <span class="card-badge">PG • Python Track</span>
           <h3>Python Game Makers</h3>
           <p>Build 2D games, animations, and event-driven applications in Python.</p>
         </div>
         <div class="card">
-          <span class="card-badge">PB • Batch-PB</span>
+          <span class="card-badge">PB • Python Track</span>
           <h3>Python Builders</h3>
           <p>Real-world Python automation, data structures, and applied mini-projects.</p>
         </div>
         <div class="card">
-          <span class="card-badge">SS &amp; SC • Scratch</span>
+          <span class="card-badge">SS &amp; SC • Scratch Track</span>
           <h3>Scratch Starters &amp; Creators</h3>
           <p>Visual block coding, interactive storytelling, and creative game design.</p>
         </div>
@@ -711,7 +731,7 @@
             type="text"
             id="studentCourseIdInput"
             class="field-input"
-            placeholder="e.g. PE001 or PE001, SS001"
+            placeholder="e.g. PE001 or PE006"
             autocomplete="off"
           />
           <button type="button" id="studentLoginSubmitBtn" class="submit-btn">
@@ -777,8 +797,14 @@
       <div id="liveClassTab" class="ws-panel" style="display: none;">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <strong id="liveRoomTitle">Active Classroom: Batch-PE</strong>
+            <strong id="liveRoomTitle">Active Classroom: Python Explorers</strong>
             <span id="liveClockBadge" class="clock-pill">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
+          </div>
+
+          <!-- Host-Only Recording Reminder Banner -->
+          <div id="hostRecordingReminder" class="recording-reminder-banner">
+            <span id="recordingReminderText">⚠️ Reminder: Recording has not started yet. Start recording before teaching.</span>
+            <button type="button" id="bannerStartRecBtn" class="ctrl-btn active-btn">● Start Recording Now</button>
           </div>
 
           <div class="live-selector-bar">
@@ -830,6 +856,7 @@
                 <button type="button" id="recordSessionBtn" class="ctrl-btn host-only-ctrl">● Record Session</button>
                 <button type="button" id="endLiveClassBtn" class="ctrl-btn">⏹ End Live Class</button>
               </div>
+              <p id="liveUploadStatusMsg" style="font-size: 13px; font-weight: 600; color: #0b4a8b; margin-top: 8px; min-height: 16px;"></p>
             </div>
 
             <div id="liveSplitLabPane" class="lab-split-pane">
@@ -1024,7 +1051,7 @@ for i in range(1, 4):
             <div>
               <h3 style="margin: 0;">Attendance Sheet</h3>
               <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">
-                Student ID and Name load automatically. Joining Live Class marks <strong>P</strong> (black); otherwise <strong>Ab</strong> (red).
+                Tracks Join Time, Leave Time, and active stay against Recording Duration (±10 min buffer). Click status to toggle <strong>P</strong> / <strong>Ab</strong>.
               </p>
             </div>
             <span id="attendanceDateBadge" class="clock-pill"></span>
@@ -1035,7 +1062,11 @@ for i in range(1, 4):
               <tr>
                 <th>Student ID</th>
                 <th>Name</th>
-                <th id="attendanceDateColTh">Date</th>
+                <th>Batch (Host)</th>
+                <th>Join Time (IST)</th>
+                <th>Leave Time (IST)</th>
+                <th>Stay / Rec (mins)</th>
+                <th id="attendanceDateColTh">Status</th>
               </tr>
             </thead>
             <tbody id="attendanceTableBody"></tbody>
@@ -1048,7 +1079,7 @@ for i in range(1, 4):
         <div class="card" style="max-width: 680px;">
           <h3 style="margin: 0 0 4px;">Set Timed Access Link for Recorded Class</h3>
           <p style="margin: 0 0 14px; font-size: 13px; color: #64748b;">
-            Save the recorded class link under your chosen Link Name and manage how many days it stays active.
+            Save or manage recorded session links and active day durations below (Drive auto-upload will be added later).
           </p>
 
           <label for="recLinkNameInput"><strong>Link Name</strong></label>

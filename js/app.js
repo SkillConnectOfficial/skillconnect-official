@@ -4,9 +4,7 @@ const COURSE_CATALOG = {
   PE: {
     code: "PE",
     name: "Python Explorers",
-    room: "Batch-PE",
     labType: "python",
-    classLink: "#room-batch-pe",
     assignments: [
       { id: "PE-A1", label: "Assignment 1", question: "Write a Python loop to print multiplication tables from 2 to 10." },
       { id: "PE-A2", label: "Assignment 2", question: "Write a Python program to check whether a number is even or odd." }
@@ -15,9 +13,7 @@ const COURSE_CATALOG = {
   PG: {
     code: "PG",
     name: "Python Game Makers",
-    room: "Batch-PG",
     labType: "python",
-    classLink: "#room-batch-pg",
     assignments: [
       { id: "PG-A1", label: "Assignment 1", question: "Create a score counter variable and update it in a game loop." },
       { id: "PG-A2", label: "Assignment 2", question: "Build a 3-question interactive quiz game in Python." }
@@ -26,9 +22,7 @@ const COURSE_CATALOG = {
   PB: {
     code: "PB",
     name: "Python Builders",
-    room: "Batch-PB",
     labType: "python",
-    classLink: "#room-batch-pb",
     assignments: [
       { id: "PB-A1", label: "Assignment 1", question: "Store 5 subject marks in a Python list and print the average." },
       { id: "PB-A2", label: "Assignment 2", question: "Write a Python function that reverses a given word." }
@@ -37,9 +31,7 @@ const COURSE_CATALOG = {
   SS: {
     code: "SS",
     name: "Scratch Starters",
-    room: "Batch-SS",
     labType: "scratch",
-    classLink: "#room-batch-ss",
     assignments: [
       { id: "SS-A1", label: "Assignment 1", question: "Move the sprite across the stage and reset its position." },
       { id: "SS-A2", label: "Assignment 2", question: "Create a step-by-step sprite movement sequence in Scratch Lab." }
@@ -48,9 +40,7 @@ const COURSE_CATALOG = {
   SC: {
     code: "SC",
     name: "Scratch Creators",
-    room: "Batch-SC",
     labType: "scratch",
-    classLink: "#room-batch-sc",
     assignments: [
       { id: "SC-A1", label: "Assignment 1", question: "Animate sprite motion smoothly across the canvas." },
       { id: "SC-A2", label: "Assignment 2", question: "Design a sprite boundary reset interaction." }
@@ -58,12 +48,30 @@ const COURSE_CATALOG = {
   }
 };
 
+// Host-only 5-student batches per course (students never see batch labels)
+const BATCH_CATALOG = [
+  { batchId: "PE-B1", courseCode: "PE", label: "PE - Batch 1 (5 Students)", roomSlug: "pe-b1" },
+  { batchId: "PE-B2", courseCode: "PE", label: "PE - Batch 2 (5 Students)", roomSlug: "pe-b2" },
+  { batchId: "PG-B1", courseCode: "PG", label: "PG - Batch 1 (5 Students)", roomSlug: "pg-b1" },
+  { batchId: "PG-B2", courseCode: "PG", label: "PG - Batch 2 (5 Students)", roomSlug: "pg-b2" },
+  { batchId: "PB-B1", courseCode: "PB", label: "PB - Batch 1 (5 Students)", roomSlug: "pb-b1" },
+  { batchId: "SS-B1", courseCode: "SS", label: "SS - Batch 1 (5 Students)", roomSlug: "ss-b1" },
+  { batchId: "SC-B1", courseCode: "SC", label: "SC - Batch 1 (5 Students)", roomSlug: "sc-b1" }
+];
+
+// Each batch holds up to 5 students
 const STUDENT_ROSTER = [
-  { id: "PE001", regNo: "1", name: "Student A", enrolledIds: ["PE001"] },
-  { id: "PG001", regNo: "2", name: "Student B", enrolledIds: ["PG001"] },
-  { id: "PB001", regNo: "3", name: "Student C", enrolledIds: ["PB001"] },
-  { id: "SS001", regNo: "4", name: "Student D", enrolledIds: ["SS001"] },
-  { id: "SC001", regNo: "5", name: "Student E", enrolledIds: ["SC001"] }
+  { id: "PE001", regNo: "1", name: "Student A1", batchId: "PE-B1", enrolledIds: ["PE001"] },
+  { id: "PE002", regNo: "2", name: "Student A2", batchId: "PE-B1", enrolledIds: ["PE002"] },
+  { id: "PE003", regNo: "3", name: "Student A3", batchId: "PE-B1", enrolledIds: ["PE003"] },
+  { id: "PE004", regNo: "4", name: "Student A4", batchId: "PE-B1", enrolledIds: ["PE004"] },
+  { id: "PE005", regNo: "5", name: "Student A5", batchId: "PE-B1", enrolledIds: ["PE005"] },
+  { id: "PE006", regNo: "6", name: "Student B1", batchId: "PE-B2", enrolledIds: ["PE006"] },
+  { id: "PE007", regNo: "7", name: "Student B2", batchId: "PE-B2", enrolledIds: ["PE007"] },
+  { id: "PG001", regNo: "8", name: "Student C1", batchId: "PG-B1", enrolledIds: ["PG001"] },
+  { id: "PB001", regNo: "9", name: "Student D1", batchId: "PB-B1", enrolledIds: ["PB001"] },
+  { id: "SS001", regNo: "10", name: "Student E1", batchId: "SS-B1", enrolledIds: ["SS001"] },
+  { id: "SC001", regNo: "11", name: "Student F1", batchId: "SC-B1", enrolledIds: ["SC001"] }
 ];
 
 const LAB_LABELS = {
@@ -79,6 +87,7 @@ const appState = {
   hostName: "Gemini",
   allowedCodes: [],
   activeCode: "PE",
+  activeBatchId: "PE-B1",
   currentView: "dashboardView",
   viewHistory: [],
   splitOpen: false,
@@ -88,6 +97,13 @@ const appState = {
   micEnabled: false,
   cameraEnabled: false,
   recordingActive: false,
+  mediaRecorder: null,
+  recordedChunks: [],
+  recordingStartMs: null,
+  recordingEndMs: null,
+  hostLiveStartMs: null,
+  inLiveClass: false,
+  heartbeatTimer: null,
   spriteX: 60,
   uploadedImageDataUrl: ""
 };
@@ -101,6 +117,29 @@ function getTodayDateStr() {
     month: "short",
     year: "numeric"
   }).format(new Date());
+}
+
+function formatIstTimeOnly(tsMs) {
+  if (!tsMs) return "--";
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  }).format(new Date(tsMs));
+}
+
+function getBatchMeta(batchId) {
+  return BATCH_CATALOG.find((b) => b.batchId === batchId) || BATCH_CATALOG[0];
+}
+
+function inferBatchForCodeAndNumber(code, idStr) {
+  const numMatch = String(idStr || "").match(/(\d+)$/);
+  const num = numMatch ? parseInt(numMatch[1], 10) : 1;
+  const batchNumber = Math.max(1, Math.ceil(num / 5));
+  const candidateId = `${code}-B${batchNumber}`;
+  return BATCH_CATALOG.find((b) => b.batchId === candidateId) || BATCH_CATALOG.find((b) => b.courseCode === code) || BATCH_CATALOG[0];
 }
 
 function getStoredSubmissions() {
@@ -139,32 +178,152 @@ function saveStoredRecordings(list) {
   localStorage.setItem("skillconnect_recordings", JSON.stringify(list));
 }
 
-function syncStudentAttendance(student, joinedLiveClass) {
+function getBatchRecordingMeta(batchId) {
+  try {
+    const map = JSON.parse(localStorage.getItem("skillconnect_batch_rec_meta") || "{}");
+    return map[batchId] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveBatchRecordingMeta(batchId, metaObj) {
+  try {
+    const map = JSON.parse(localStorage.getItem("skillconnect_batch_rec_meta") || "{}");
+    map[batchId] = metaObj;
+    localStorage.setItem("skillconnect_batch_rec_meta", JSON.stringify(map));
+  } catch (_) {}
+}
+
+// Attendance tracking with Join Time, Leave Time, and ±10 min recording rule
+function recordStudentJoinLive(student) {
   if (!student) return;
   const today = getTodayDateStr();
+  const now = Date.now();
   const list = getStoredAttendance();
   const idx = list.findIndex((r) => r.studentId === student.regNo && r.date === today);
 
   if (idx >= 0) {
-    if (joinedLiveClass) {
-      list[idx].status = "P";
-    }
+    if (!list[idx].joinMs) list[idx].joinMs = now;
+    list[idx].lastPingMs = now;
+    list[idx].leaveMs = null;
+    list[idx].inLive = true;
   } else {
     list.unshift({
       studentId: student.regNo,
       studentName: student.studentName,
+      batchId: student.batchId,
       date: today,
-      status: joinedLiveClass ? "P" : "Ab"
+      joinMs: now,
+      lastPingMs: now,
+      leaveMs: null,
+      accumulatedMs: 0,
+      inLive: true,
+      manualStatus: null
     });
   }
   saveStoredAttendance(list);
+}
+
+function pingStudentPresence(student) {
+  if (!student || !appState.inLiveClass) return;
+  const today = getTodayDateStr();
+  const now = Date.now();
+  const list = getStoredAttendance();
+  const idx = list.findIndex((r) => r.studentId === student.regNo && r.date === today);
+  if (idx >= 0 && list[idx].inLive) {
+    const delta = Math.max(0, now - (list[idx].lastPingMs || now));
+    list[idx].accumulatedMs = (list[idx].accumulatedMs || 0) + delta;
+    list[idx].lastPingMs = now;
+    saveStoredAttendance(list);
+  }
+}
+
+function recordStudentLeaveLive(student) {
+  if (!student) return;
+  const today = getTodayDateStr();
+  const now = Date.now();
+  const list = getStoredAttendance();
+  const idx = list.findIndex((r) => r.studentId === student.regNo && r.date === today);
+  if (idx >= 0 && list[idx].inLive) {
+    const delta = Math.max(0, now - (list[idx].lastPingMs || now));
+    list[idx].accumulatedMs = (list[idx].accumulatedMs || 0) + delta;
+    list[idx].lastPingMs = now;
+    list[idx].leaveMs = now;
+    list[idx].inLive = false;
+    saveStoredAttendance(list);
+  }
+}
+
+function ensureStudentLoginRow(student) {
+  if (!student) return;
+  const today = getTodayDateStr();
+  const list = getStoredAttendance();
+  const exists = list.some((r) => r.studentId === student.regNo && r.date === today);
+  if (!exists) {
+    list.unshift({
+      studentId: student.regNo,
+      studentName: student.studentName,
+      batchId: student.batchId,
+      date: today,
+      joinMs: null,
+      lastPingMs: null,
+      leaveMs: null,
+      accumulatedMs: 0,
+      inLive: false,
+      manualStatus: null
+    });
+    saveStoredAttendance(list);
+  }
+}
+
+function evaluateAttendanceRow(row) {
+  if (row.manualStatus === "P" || row.manualStatus === "Ab") {
+    return { status: row.manualStatus, stayMins: Math.round((row.accumulatedMs || 0) / 60000), recMins: "--" };
+  }
+  if (!row.joinMs) {
+    return { status: "Ab", stayMins: 0, recMins: "--" };
+  }
+
+  const now = Date.now();
+  const liveExtra = row.inLive && row.lastPingMs ? Math.max(0, now - row.lastPingMs) : 0;
+  const totalStayMs = (row.accumulatedMs || 0) + liveExtra;
+  const stayMins = Math.round(totalStayMs / 60000);
+
+  const recMeta = getBatchRecordingMeta(row.batchId);
+  let benchmarkMs = 0;
+  if (recMeta && recMeta.startMs) {
+    const endPoint = recMeta.endMs || now;
+    benchmarkMs = Math.max(0, endPoint - recMeta.startMs);
+  } else if (appState.hostLiveStartMs) {
+    benchmarkMs = Math.max(0, now - appState.hostLiveStartMs);
+  }
+
+  const recMins = benchmarkMs > 0 ? Math.round(benchmarkMs / 60000) : stayMins;
+
+  if (row.inLive) {
+    return { status: "In Class", stayMins, recMins };
+  }
+
+  // ±10 minutes buffer against recorded session duration
+  const graceMs = 10 * 60 * 1000;
+  const requiredStayMs = Math.max(0, benchmarkMs - graceMs);
+  const isPresent = totalStayMs >= requiredStayMs;
+
+  return {
+    status: isPresent ? "P" : "Ab",
+    stayMins,
+    recMins
+  };
 }
 
 window.toggleAttendanceStatus = function (studentId, dateStr) {
   if (appState.role !== "host") return;
   const updated = getStoredAttendance().map((row) => {
     if (row.studentId === studentId && row.date === dateStr) {
-      return { ...row, status: row.status === "P" ? "Ab" : "P" };
+      const currentEval = evaluateAttendanceRow(row).status;
+      const nextStatus = currentEval === "P" ? "Ab" : "P";
+      return { ...row, manualStatus: nextStatus };
     }
     return row;
   });
@@ -175,28 +334,37 @@ window.toggleAttendanceStatus = function (studentId, dateStr) {
 function renderAttendanceSheet() {
   const tbody = document.getElementById("attendanceTableBody");
   const dateBadge = document.getElementById("attendanceDateBadge");
-  const dateColTh = document.getElementById("attendanceDateColTh");
   const today = getTodayDateStr();
 
   if (dateBadge) dateBadge.textContent = `📅 ${today}`;
-  if (dateColTh) dateColTh.textContent = today;
   if (!tbody) return;
 
   const list = getStoredAttendance();
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="3">No student attendance records yet.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7">No student attendance records yet.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = list
     .map((r) => {
-      const isAb = r.status === "Ab";
-      const cls = isAb ? "att-ab" : "att-p";
+      const evaluated = evaluateAttendanceRow(r);
+      const cls =
+        evaluated.status === "Ab"
+          ? "att-ab"
+          : evaluated.status === "In Class"
+          ? "att-live"
+          : "att-p";
+      const leaveDisplay = r.inLive ? "In Live Class" : formatIstTimeOnly(r.leaveMs);
+
       return `
         <tr>
           <td>${r.studentId}</td>
           <td>${r.studentName}</td>
-          <td class="${cls}" style="cursor:pointer;" title="Click to toggle P / Ab" onclick="toggleAttendanceStatus('${r.studentId}', '${r.date}')">${r.status}</td>
+          <td>${r.batchId || "--"}</td>
+          <td>${formatIstTimeOnly(r.joinMs)}</td>
+          <td>${leaveDisplay}</td>
+          <td>${evaluated.stayMins}m / ${evaluated.recMins}m</td>
+          <td class="${cls}" style="cursor:pointer;" title="Click to manually toggle P / Ab" onclick="toggleAttendanceStatus('${r.studentId}', '${r.date}')">${evaluated.status}</td>
         </tr>
       `;
     })
@@ -271,15 +439,18 @@ function resolveStudentFromInput(rawInput) {
     return {
       studentName: matchedRoster.name,
       regNo: matchedRoster.regNo,
+      batchId: matchedRoster.batchId,
       allIds: mergedIds
     };
   }
 
   const parsedCode = extractCourseCode(firstToken);
   if (parsedCode) {
+    const inferredBatch = inferBatchForCodeAndNumber(parsedCode, firstToken);
     return {
       studentName: "Student",
       regNo: firstToken,
+      batchId: inferredBatch.batchId,
       allIds: parts
     };
   }
@@ -315,9 +486,10 @@ function handleStudentLogin() {
   appState.role = "student";
   appState.student = verified;
   appState.allowedCodes = allowedCodes.length ? allowedCodes : ["PE"];
+  appState.activeBatchId = verified.batchId || inferBatchForCodeAndNumber(initialCode, firstId).batchId;
 
-  syncStudentAttendance(appState.student, false);
-  enterWorkspace(initialCode);
+  ensureStudentLoginRow(appState.student);
+  enterWorkspace(initialCode, appState.activeBatchId);
 }
 
 function handleHostLogin() {
@@ -337,10 +509,20 @@ function handleHostLogin() {
   appState.hostName = enteredName;
   appState.student = null;
   appState.allowedCodes = Object.keys(COURSE_CATALOG);
-  enterWorkspace("PE");
+  appState.activeBatchId = "PE-B1";
+  enterWorkspace("PE", "PE-B1");
 }
 
 function handleExitPortal() {
+  if (appState.role === "student" && appState.student && appState.inLiveClass) {
+    recordStudentLeaveLive(appState.student);
+  }
+  appState.inLiveClass = false;
+  if (appState.heartbeatTimer) {
+    clearInterval(appState.heartbeatTimer);
+    appState.heartbeatTimer = null;
+  }
+
   appState.role = null;
   appState.student = null;
   appState.allowedCodes = [];
@@ -373,7 +555,30 @@ function isLabAllowedForUser(labType) {
   return enrolledLabs.has(labType);
 }
 
-function enterWorkspace(initialCode) {
+function updateRecordingReminderBanner() {
+  const banner = document.getElementById("hostRecordingReminder");
+  const textEl = document.getElementById("recordingReminderText");
+  const btnEl = document.getElementById("bannerStartRecBtn");
+  if (!banner) return;
+
+  if (appState.role !== "host") {
+    banner.style.display = "none";
+    return;
+  }
+
+  banner.style.display = "flex";
+  if (appState.recordingActive) {
+    banner.classList.add("recording-on");
+    textEl.textContent = "● Recording is active (720p compact stream). Click 'End Live Class' when finished.";
+    btnEl.style.display = "none";
+  } else {
+    banner.classList.remove("recording-on");
+    textEl.textContent = "⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.";
+    btnEl.style.display = "inline-block";
+  }
+}
+
+function enterWorkspace(initialCode, initialBatchId) {
   showMainView("workspaceView");
 
   const pubNav = document.getElementById("publicNavMenu");
@@ -394,9 +599,7 @@ function enterWorkspace(initialCode) {
   }
 
   const liveLbl = document.getElementById("liveCourseSelectLabel");
-  const assignLbl = document.getElementById("assignCourseSelectLabel");
-  if (liveLbl) liveLbl.textContent = isHost ? "Course:" : "Enrolled Course:";
-  if (assignLbl) assignLbl.textContent = isHost ? "Course:" : "Course:";
+  if (liveLbl) liveLbl.textContent = isHost ? "Course & Batch:" : "Enrolled Course:";
 
   document.querySelectorAll(".host-only-tab").forEach((btn) => {
     btn.style.display = isHost ? "inline-block" : "none";
@@ -423,13 +626,14 @@ function enterWorkspace(initialCode) {
     if (studentChip) studentChip.style.display = "none";
     if (statusPill) statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
     if (subBox) subBox.style.display = "none";
-    document.getElementById("wsCoursesHeading").textContent = "All Courses (Host View)";
-    document.getElementById("wsCoursesSub").textContent = "Manage live classes, assignments, labs, attendance, and recordings.";
+    document.getElementById("wsCoursesHeading").textContent = "All Courses & 5-Student Batches (Host View)";
+    document.getElementById("wsCoursesSub").textContent = "Each batch runs in an isolated classroom so concurrent sessions never merge.";
   }
 
-  populateDropdowns(initialCode);
+  populateDropdowns(initialCode, initialBatchId);
   renderEnrolledCourseCards();
-  updateLiveRoomDisplay(initialCode);
+  updateLiveRoomDisplay(initialCode, initialBatchId);
+  updateRecordingReminderBanner();
   renderAssignmentsForCourse(initialCode);
   renderBesideAssignmentLab(COURSE_CATALOG[initialCode]?.labType || "python");
   switchMainLab(COURSE_CATALOG[initialCode]?.labType || "python");
@@ -477,26 +681,31 @@ function switchMainLab(mode) {
   }
 }
 
-function populateDropdowns(selectedCode) {
-  const enrolledOpts = appState.allowedCodes
-    .map((c) => `<option value="${c}">${COURSE_CATALOG[c].name} (${COURSE_CATALOG[c].room})</option>`)
-    .join("");
-
-  const allCourseOpts = Object.keys(COURSE_CATALOG)
-    .map((c) => `<option value="${c}">${COURSE_CATALOG[c].name} (${COURSE_CATALOG[c].room})</option>`)
-    .join("");
-
-  const active = appState.allowedCodes.includes(selectedCode) ? selectedCode : appState.allowedCodes[0];
-
+function populateDropdowns(selectedCode, selectedBatchId) {
   const liveCourseSel = document.getElementById("liveCourseDropdown");
   const assignCourseSel = document.getElementById("assignmentCourseDropdown");
 
+  const active = appState.allowedCodes.includes(selectedCode) ? selectedCode : appState.allowedCodes[0];
+
   if (liveCourseSel) {
-    liveCourseSel.innerHTML = enrolledOpts;
-    liveCourseSel.value = active;
+    if (appState.role === "host") {
+      liveCourseSel.innerHTML = BATCH_CATALOG.map(
+        (b) => `<option value="${b.batchId}">${b.label}</option>`
+      ).join("");
+      liveCourseSel.value = selectedBatchId || appState.activeBatchId || "PE-B1";
+    } else {
+      // Student sees only their course names (no batch labels)
+      liveCourseSel.innerHTML = appState.allowedCodes
+        .map((c) => `<option value="${c}">${COURSE_CATALOG[c].name}</option>`)
+        .join("");
+      liveCourseSel.value = active;
+    }
   }
+
   if (assignCourseSel) {
-    assignCourseSel.innerHTML = allCourseOpts;
+    assignCourseSel.innerHTML = Object.keys(COURSE_CATALOG)
+      .map((c) => `<option value="${c}">${COURSE_CATALOG[c].name}</option>`)
+      .join("");
     assignCourseSel.value = active;
   }
 
@@ -510,19 +719,36 @@ function renderEnrolledCourseCards() {
   const container = document.getElementById("enrolledCourseCards");
   if (!container) return;
 
+  if (appState.role === "host") {
+    container.innerHTML = BATCH_CATALOG.map((b) => {
+      const meta = COURSE_CATALOG[b.courseCode];
+      return `
+        <div class="card">
+          <span class="card-badge">${b.batchId} • Max 5 Students</span>
+          <h3>${meta.name}</h3>
+          <p><strong>Batch:</strong> ${b.label}</p>
+          <p><strong>Course Lab:</strong> ${LAB_LABELS[meta.labType]}</p>
+          <button type="button" class="ctrl-btn" onclick="goToBatchLive('${b.batchId}')">Open Batch Live Class →</button>
+        </div>
+      `;
+    }).join("");
+    return;
+  }
+
+  // Student view: clean course cards without batch clutter
   container.innerHTML = appState.allowedCodes
     .map((code) => {
       const meta = COURSE_CATALOG[code];
       const matchedIds =
-        appState.role === "student" && appState.student
+        appState.student
           ? appState.student.allIds.filter((id) => extractCourseCode(id) === code).join(", ")
           : meta.code;
 
       return `
         <div class="card">
-          <span class="card-badge">${meta.room}</span>
+          <span class="card-badge">${meta.code}</span>
           <h3>${meta.name}</h3>
-          <p><strong>${appState.role === "host" ? "Course Code:" : "Enrolled ID:"}</strong> ${matchedIds || meta.code}</p>
+          <p><strong>Enrolled ID:</strong> ${matchedIds || meta.code}</p>
           <p><strong>Course Lab:</strong> ${LAB_LABELS[meta.labType]}</p>
           <button type="button" class="ctrl-btn" onclick="goToCourseLive('${code}')">Open Live Class →</button>
         </div>
@@ -531,52 +757,83 @@ function renderEnrolledCourseCards() {
     .join("");
 }
 
-window.goToCourseLive = function (code) {
-  populateDropdowns(code);
+window.goToBatchLive = function (batchId) {
+  const bMeta = getBatchMeta(batchId);
+  populateDropdowns(bMeta.courseCode, bMeta.batchId);
   activateWorkspaceTab("liveClassTab");
   openSelectedCourseLiveClass();
 };
 
-function updateLiveRoomDisplay(code) {
-  const clean = COURSE_CATALOG[code] ? code : appState.allowedCodes[0] || "PE";
-  const meta = COURSE_CATALOG[clean];
-  appState.activeCode = clean;
+window.goToCourseLive = function (code) {
+  populateDropdowns(code, appState.activeBatchId);
+  activateWorkspaceTab("liveClassTab");
+  openSelectedCourseLiveClass();
+};
+
+function updateLiveRoomDisplay(code, batchId) {
+  const cleanCode = COURSE_CATALOG[code] ? code : appState.allowedCodes[0] || "PE";
+  const meta = COURSE_CATALOG[cleanCode];
+  const resolvedBatch =
+    appState.role === "host"
+      ? getBatchMeta(batchId || appState.activeBatchId)
+      : getBatchMeta(appState.student?.batchId || inferBatchForCodeAndNumber(cleanCode, appState.student?.regNo));
+
+  appState.activeCode = cleanCode;
+  appState.activeBatchId = resolvedBatch.batchId;
 
   const liveLabSel = document.getElementById("liveLabDropdown");
   if (liveLabSel) liveLabSel.value = meta.labType;
-
-  document.getElementById("liveRoomTitle").textContent = `Active Classroom: ${meta.name} (${meta.room})`;
-  document.getElementById("activeCourseLinkBadge").textContent = `Course Link: ${meta.classLink}`;
-  document.getElementById("spotlightBadge").textContent =
-    `● ${appState.role === "host" ? "HOST SPOTLIGHT" : "LIVE CLASS"} • ${meta.room}`;
-  document.getElementById("liveCourseCodeTag").textContent = `${meta.code} • ${meta.room}`;
 
   const avatarEl = document.getElementById("stageAvatar");
   const instEl = document.getElementById("stageInstructorName");
   const hintEl = document.getElementById("stageHintText");
 
   if (appState.role === "host") {
+    document.getElementById("liveRoomTitle").textContent = `Active Classroom: ${resolvedBatch.label}`;
+    document.getElementById("activeCourseLinkBadge").textContent = `Isolated Room: ${resolvedBatch.roomSlug}`;
+    document.getElementById("spotlightBadge").textContent = `● HOST SPOTLIGHT • ${resolvedBatch.batchId}`;
+    document.getElementById("liveCourseCodeTag").textContent = resolvedBatch.batchId;
     avatarEl.textContent = appState.hostName.charAt(0).toUpperCase() || "G";
-    instEl.textContent = `${appState.hostName} • Lead Instructor`;
-    hintEl.textContent = `Live classroom for ${meta.name} (${meta.room}). Click "Lab" to split 40:60.`;
+    instEl.textContent = `${appState.hostName} • ${resolvedBatch.label}`;
+    hintEl.textContent = `Isolated room for ${resolvedBatch.label}. Other batches will not merge here.`;
   } else {
+    document.getElementById("liveRoomTitle").textContent = `Active Classroom: ${meta.name}`;
+    document.getElementById("activeCourseLinkBadge").textContent = `Status: Connected to ${meta.name}`;
+    document.getElementById("spotlightBadge").textContent = `● LIVE CLASS • ${meta.name}`;
+    document.getElementById("liveCourseCodeTag").textContent = meta.code;
     avatarEl.textContent = meta.code;
     instEl.textContent = `${meta.name} Live Classroom`;
-    hintEl.textContent = `Joined ${meta.room}. Click "Lab" to open lab beside live class.`;
+    hintEl.textContent = `Joined ${meta.name}. Click "Lab" to open lab beside live class.`;
   }
 }
 
 function openSelectedCourseLiveClass() {
-  const selCode = document.getElementById("liveCourseDropdown")?.value || appState.allowedCodes[0] || "PE";
-  updateLiveRoomDisplay(selCode);
+  const selVal = document.getElementById("liveCourseDropdown")?.value;
 
-  if (appState.role === "student" && appState.student) {
-    syncStudentAttendance(appState.student, true);
-    connectStudentPeer(selCode);
+  if (appState.role === "host") {
+    const bMeta = getBatchMeta(selVal || appState.activeBatchId);
+    appState.hostLiveStartMs = Date.now();
+    updateLiveRoomDisplay(bMeta.courseCode, bMeta.batchId);
+    updateRecordingReminderBanner();
+  } else {
+    const courseCode = selVal || appState.allowedCodes[0] || "PE";
+    const matchedId = appState.student?.allIds.find((id) => extractCourseCode(id) === courseCode) || appState.student?.regNo;
+    const studentBatch = inferBatchForCodeAndNumber(courseCode, matchedId);
+    if (appState.student) appState.student.batchId = studentBatch.batchId;
+
+    updateLiveRoomDisplay(courseCode, studentBatch.batchId);
+
+    if (appState.student) {
+      appState.inLiveClass = true;
+      recordStudentJoinLive(appState.student);
+      if (appState.heartbeatTimer) clearInterval(appState.heartbeatTimer);
+      appState.heartbeatTimer = setInterval(() => pingStudentPresence(appState.student), 30000);
+      connectStudentPeer(studentBatch.roomSlug);
+    }
   }
 
   if (appState.splitOpen) {
-    openLiveLabSplit(document.getElementById("liveLabDropdown")?.value || COURSE_CATALOG[selCode]?.labType || "python");
+    openLiveLabSplit(document.getElementById("liveLabDropdown")?.value || COURSE_CATALOG[appState.activeCode]?.labType || "python");
   }
 }
 
@@ -648,7 +905,7 @@ function renderAssignmentsForCourse(code) {
 
   const hintEl = document.getElementById("assignmentSelectHint");
   if (hintEl) {
-    hintEl.innerHTML = `<strong>${meta.name} (${meta.room})</strong> — Click an assignment below to open full details:`;
+    hintEl.innerHTML = `<strong>${meta.name}</strong> — Click an assignment below to open full details:`;
   }
 
   const listContainer = document.getElementById("assignmentButtonsList");
@@ -849,6 +1106,81 @@ function renderSubmissionsTable() {
     .join("");
 }
 
+// Compact 720p Browser Recording (Auto-save to Drive deferred; downloads locally when stopped)
+function startCompactSessionRecording() {
+  if (appState.role !== "host" || appState.recordingActive) return;
+
+  appState.recordingActive = true;
+  appState.recordingStartMs = Date.now();
+  appState.recordingEndMs = null;
+  appState.recordedChunks = [];
+
+  saveBatchRecordingMeta(appState.activeBatchId, {
+    startMs: appState.recordingStartMs,
+    endMs: null
+  });
+
+  const recBtn = document.getElementById("recordSessionBtn");
+  if (recBtn) {
+    recBtn.textContent = "■ Recording...";
+    recBtn.classList.add("active-btn");
+  }
+  updateRecordingReminderBanner();
+
+  if (appState.localStream && typeof MediaRecorder !== "undefined") {
+    try {
+      const options = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
+        ? { mimeType: "video/webm;codecs=vp8,opus", videoBitsPerSecond: 1000000 }
+        : { videoBitsPerSecond: 1000000 };
+
+      const recorder = new MediaRecorder(appState.localStream, options);
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) appState.recordedChunks.push(e.data);
+      };
+      recorder.start(3000);
+      appState.mediaRecorder = recorder;
+    } catch (_) {
+      appState.mediaRecorder = null;
+    }
+  }
+}
+
+async function finalizeRecordingLocal(batchMeta, linkName) {
+  appState.recordingEndMs = Date.now();
+  saveBatchRecordingMeta(batchMeta.batchId, {
+    startMs: appState.recordingStartMs || appState.hostLiveStartMs || appState.recordingEndMs,
+    endMs: appState.recordingEndMs
+  });
+
+  const statusMsg = document.getElementById("liveUploadStatusMsg");
+
+  if (appState.mediaRecorder && appState.mediaRecorder.state !== "inactive") {
+    await new Promise((resolve) => {
+      appState.mediaRecorder.onstop = resolve;
+      appState.mediaRecorder.stop();
+    });
+  }
+
+  const blob =
+    appState.recordedChunks.length > 0
+      ? new Blob(appState.recordedChunks, { type: "video/webm" })
+      : null;
+
+  appState.recordedChunks = [];
+  appState.mediaRecorder = null;
+
+  if (blob) {
+    const tempUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = tempUrl;
+    a.download = `${linkName.replace(/[^a-zA-Z0-9_-]/g, "_")}.webm`;
+    a.click();
+    if (statusMsg) statusMsg.textContent = "Recording downloaded locally (Drive auto-save will be added later).";
+  }
+
+  return `https://drive.google.com/drive/folders/SkillConnect-${batchMeta.batchId}-${Date.now()}`;
+}
+
 function addOrSaveRecordingLink({ linkName, driveUrl, days }) {
   const cleanName = String(linkName || "").trim();
   const cleanUrl = String(driveUrl || "").trim();
@@ -941,6 +1273,11 @@ function renderRecordingsTable() {
 }
 
 function activateWorkspaceTab(tabId) {
+  if (appState.role === "student" && appState.inLiveClass && tabId !== "liveClassTab") {
+    recordStudentLeaveLive(appState.student);
+    appState.inLiveClass = false;
+  }
+
   document.querySelectorAll("#workspaceTabs .ws-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.wstab === tabId);
   });
@@ -948,6 +1285,9 @@ function activateWorkspaceTab(tabId) {
     panel.style.display = panel.id === tabId ? "block" : "none";
   });
 
+  if (tabId === "liveClassTab") {
+    updateRecordingReminderBanner();
+  }
   if (tabId === "assignmentsTab") {
     const curAssignCourse = document.getElementById("assignmentCourseDropdown")?.value || appState.allowedCodes[0];
     renderAssignmentsForCourse(curAssignCourse);
@@ -965,8 +1305,8 @@ function activateWorkspaceTab(tabId) {
   }
 }
 
-function getPeerRoomId(code) {
-  return `skillconnect-${String(code || "pe").toLowerCase()}-host`;
+function getPeerRoomId(roomSlug) {
+  return `skillconnect-${String(roomSlug || "pe-b1").toLowerCase()}-host`;
 }
 
 function attachHostStream(stream, isScreen = false) {
@@ -979,25 +1319,27 @@ function attachHostStream(stream, isScreen = false) {
   v.play().catch(() => {});
   ph.style.display = "none";
 
+  const bMeta = getBatchMeta(appState.activeBatchId);
+
   if (typeof Peer !== "undefined") {
     if (appState.peer) appState.peer.destroy();
-    const peer = new Peer(getPeerRoomId(appState.activeCode));
+    const peer = new Peer(getPeerRoomId(bMeta.roomSlug));
     appState.peer = peer;
     peer.on("call", (call) => call.answer(stream));
   }
 
   document.getElementById("spotlightBadge").textContent =
-    `● ${isScreen ? "SCREEN SHARE" : "HOST SPOTLIGHT"} • ${COURSE_CATALOG[appState.activeCode].room}`;
+    `● ${isScreen ? "SCREEN SHARE" : "HOST SPOTLIGHT"} • ${bMeta.batchId}`;
 }
 
-function connectStudentPeer(code) {
+function connectStudentPeer(roomSlug) {
   if (typeof Peer === "undefined") return;
   if (appState.peer) appState.peer.destroy();
   const peer = new Peer();
   appState.peer = peer;
 
   peer.on("open", () => {
-    const call = peer.call(getPeerRoomId(code), new MediaStream());
+    const call = peer.call(getPeerRoomId(roomSlug), new MediaStream());
     call.on("stream", (remoteStream) => {
       const sv = document.getElementById("studentLiveVideo");
       const ph = document.getElementById("stagePlaceholder");
@@ -1101,6 +1443,12 @@ function startIstClock() {
   setInterval(tick, 1000);
 }
 
+window.addEventListener("beforeunload", () => {
+  if (appState.role === "student" && appState.student && appState.inLiveClass) {
+    recordStudentLeaveLive(appState.student);
+  }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   startIstClock();
   setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
@@ -1170,12 +1518,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("toggleCameraBtn")?.addEventListener("click", async () => {
     if (!appState.cameraEnabled) {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { width: 1280, height: 720, frameRate: 20 },
+        audio: true
+      });
       appState.cameraEnabled = true;
       appState.micEnabled = true;
       attachHostStream(stream, false);
       setMediaButtonColor("toggleCameraBtn", true, "📷 Camera On", "📷 Camera Off");
       setMediaButtonColor("toggleMicBtn", true, "🎤 Mic On", "🎤 Mic Off");
+      updateRecordingReminderBanner();
     } else {
       appState.localStream?.getVideoTracks().forEach((t) => (t.enabled = false));
       appState.cameraEnabled = false;
@@ -1198,17 +1550,56 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("shareScreenBtn")?.addEventListener("click", async () => {
-    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { width: 1280, height: 720, frameRate: 20 },
+      audio: true
+    });
     attachHostStream(stream, true);
+    updateRecordingReminderBanner();
   });
 
-  document.getElementById("recordSessionBtn")?.addEventListener("click", (e) => {
-    appState.recordingActive = !appState.recordingActive;
-    e.target.textContent = appState.recordingActive ? "■ Recording..." : "● Record Session";
-    e.target.classList.toggle("active-btn", appState.recordingActive);
+  document.getElementById("bannerStartRecBtn")?.addEventListener("click", startCompactSessionRecording);
+
+  document.getElementById("recordSessionBtn")?.addEventListener("click", () => {
+    if (!appState.recordingActive) {
+      startCompactSessionRecording();
+    } else {
+      appState.recordingActive = false;
+      appState.recordingEndMs = Date.now();
+      const recBtn = document.getElementById("recordSessionBtn");
+      if (recBtn) {
+        recBtn.textContent = "● Record Session";
+        recBtn.classList.remove("active-btn");
+      }
+      updateRecordingReminderBanner();
+    }
   });
 
-  document.getElementById("endLiveClassBtn")?.addEventListener("click", () => {
+  document.getElementById("endLiveClassBtn")?.addEventListener("click", async () => {
+    if (appState.role === "student" && appState.student && appState.inLiveClass) {
+      recordStudentLeaveLive(appState.student);
+      appState.inLiveClass = false;
+      if (appState.heartbeatTimer) {
+        clearInterval(appState.heartbeatTimer);
+        appState.heartbeatTimer = null;
+      }
+      const sv = document.getElementById("studentLiveVideo");
+      const ph = document.getElementById("stagePlaceholder");
+      if (sv) sv.style.display = "none";
+      if (ph) ph.style.display = "block";
+      return;
+    }
+
+    const wasRecording = appState.recordingActive;
+    const bMeta = getBatchMeta(appState.activeBatchId);
+    const cMeta = COURSE_CATALOG[bMeta.courseCode] || COURSE_CATALOG.PE;
+    const defaultName = `${cMeta.name} (${bMeta.batchId}) — ${getTodayDateStr()}`;
+
+    let finalDriveLink = `https://drive.google.com/drive/folders/SkillConnect-${bMeta.batchId}-${Date.now()}`;
+    if (wasRecording) {
+      finalDriveLink = await finalizeRecordingLocal(bMeta, defaultName);
+    }
+
     if (appState.localStream) {
       appState.localStream.getTracks().forEach((t) => t.stop());
       appState.localStream = null;
@@ -1223,6 +1614,7 @@ document.addEventListener("DOMContentLoaded", () => {
       recBtn.textContent = "● Record Session";
       recBtn.classList.remove("active-btn");
     }
+    updateRecordingReminderBanner();
 
     const v = document.getElementById("hostLiveVideo");
     const ph = document.getElementById("stagePlaceholder");
@@ -1230,12 +1622,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ph) ph.style.display = "block";
 
     if (appState.role === "host") {
-      const meta = COURSE_CATALOG[appState.activeCode] || COURSE_CATALOG.PE;
-      const defaultName = `${meta.name} (${meta.room}) — ${getTodayDateStr()}`;
-      const generatedDriveLink = `https://drive.google.com/drive/folders/SkillConnect-${meta.room}-${Date.now()}`;
-      addOrSaveRecordingLink({ linkName: defaultName, driveUrl: generatedDriveLink, days: 7 });
+      addOrSaveRecordingLink({ linkName: defaultName, driveUrl: finalDriveLink, days: 7 });
       document.getElementById("recLinkNameInput").value = defaultName;
-      document.getElementById("recDriveUrlInput").value = generatedDriveLink;
+      document.getElementById("recDriveUrlInput").value = finalDriveLink;
       activateWorkspaceTab("recordingTab");
     }
   });
