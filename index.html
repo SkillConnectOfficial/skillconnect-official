@@ -4,943 +4,401 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkillConnect — Connecting Skills, Creating Futures</title>
+  <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f7fb;
-      color: #0f172a;
-    }
-
-    .topbar {
-      background: #092442;
-      color: #ffffff;
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .back-arrow-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .brand-logo-img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 4px;
-    }
-    .sc-logo-fallback {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: #0b4a8b;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 15px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .public-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .nav-link-btn {
-      background: transparent;
-      color: #e2e8f0;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .nav-link-btn.active, .nav-link-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .portal-pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-    .login-cta-btn {
-      background: #ffffff;
-      color: #092442;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .exit-btn {
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 24px auto;
-      padding: 0 20px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(120deg, #092442 0%, #0b4a8b 100%);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 22px;
-    }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .hero-banner h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
-    }
-    .hero-banner p {
-      margin: 0 0 18px;
-      max-width: 720px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .hero-login-btn {
-      background: #ffffff;
-      color: #092442;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .card-badge {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #075985;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      color: #0f172a;
-    }
-    .card p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.45;
-    }
-
-    .login-wrapper {
-      max-width: 450px;
-      margin: 24px auto;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 24px;
-    }
-    .role-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-    }
-    .role-tab {
-      padding: 8px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      background: transparent;
-      color: #0f172a;
-    }
-    .role-tab.active {
-      background: #0b4a8b;
-      color: #ffffff;
-    }
-    .field-input, .course-select {
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 14px;
-      background: #ffffff;
-      color: #0f172a;
-    }
-    .field-input {
-      width: 100%;
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
-    .submit-btn {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 6px;
-      background: #0b4a8b;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .workspace-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-    }
-    .workspace-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .ws-tab {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .ws-tab.active {
-      background: #0b4a8b;
-      color: #ffffff;
-      border-color: #0b4a8b;
-    }
-    .profile-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #0f172a;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .clock-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    .recording-reminder-banner {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-top: 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .recording-reminder-banner.recording-on {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #166534;
-    }
-
-    .live-selector-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-top: 12px;
-    }
-
-    .live-stage-container {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 14px;
-      align-items: start;
-    }
-    .live-stage-container.split-active {
-      grid-template-columns: 40% 60%;
-    }
-    @media (max-width: 900px) {
-      .live-stage-container.split-active {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .spotlight-stage {
-      position: relative;
-      background: #092442;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 18px 20px;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .spotlight-stage:fullscreen {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-      padding: 24px;
-    }
-    .live-pill {
-      background: #dc2626;
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .fullscreen-icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .stage-center {
-      text-align: center;
-      padding: 36px 10px;
-    }
-    .avatar-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #334155;
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-    video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      margin-top: 10px;
-      background: #000000;
-    }
-    .spotlight-stage:fullscreen video {
-      max-height: 78vh;
-    }
-
-    .lab-split-pane {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 16px;
-      min-height: 310px;
-    }
-
-    .no-access-box {
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      color: #b91c1c;
-      border-radius: 8px;
-      padding: 24px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 16px;
-      margin-top: 8px;
-    }
-
-    .att-p {
-      color: #0f172a;
-      font-weight: 700;
-    }
-    .att-ab {
-      color: #dc2626;
-      font-weight: 700;
-    }
-    .att-live {
-      color: #0b4a8b;
-      font-weight: 700;
-    }
-
-    .assignments-lab-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      margin-top: 14px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .assignments-lab-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .assign-item-pill {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-      color: #0f172a;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .assign-item-pill:hover, .assign-item-pill.selected-assign {
-      border-color: #0b4a8b;
-      background: #eff6ff;
-      color: #0b4a8b;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .ctrl-btn {
-      padding: 8px 14px;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .ctrl-btn.active-btn {
-      background: #0b4a8b;
-      color: #ffffff;
-      border-color: #0b4a8b;
-    }
-
-    .media-off-btn {
-      background: #dc2626 !important;
-      color: #ffffff !important;
-      border-color: #dc2626 !important;
-    }
-    .media-on-btn {
-      background: #15803d !important;
-      color: #ffffff !important;
-      border-color: #15803d !important;
-    }
-
-    .submit-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .preview-thumb {
-      max-width: 220px;
-      max-height: 160px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      margin-top: 8px;
-      display: none;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      background: #ffffff;
-    }
-    th, td {
-      border: 1px solid #e2e8f0;
-      padding: 8px 10px;
-      text-align: left;
-      font-size: 13px;
-    }
-    th { background: #f8fafc; }
-  </style>
 </head>
 <body>
+
+  <!-- TOPBAR -->
   <header class="topbar">
-    <div class="brand-cluster">
-      <button type="button" id="globalBackBtn" class="back-arrow-btn" title="Back to previous page">←</button>
-      <div class="brand-left" id="brandHomeBtn">
-        <img
-          src="logo.png"
-          alt="SkillConnect Logo"
-          class="brand-logo-img"
-          onerror="this.style.display='none'; document.getElementById('scLogoFallback').style.display='flex';"
-        />
-        <div id="scLogoFallback" class="sc-logo-fallback">S/C</div>
+    <div class="brand">
+      <button type="button" id="globalBackBtn" class="btn btn-outline" title="Back">←</button>
+      <div id="brandHomeBtn" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+        <div style="width:48px; height:48px; border-radius:11px; background:#ffffff; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <img
+            src="logo.png"
+            alt="SkillConnect Logo"
+            style="width:100%; height:100%; object-fit:contain; transform:scale(1.9); transform-origin:center;"
+          />
+        </div>
         <div>
-          <h1 class="brand-title">SkillConnect</h1>
-          <div class="brand-sub">Connecting Skills, Creating Futures</div>
+          <h1>SkillConnect</h1>
+          <p>Connecting Skills, Creating Futures</p>
         </div>
       </div>
     </div>
 
-    <nav class="public-nav" id="publicNavMenu">
-      <button type="button" class="nav-link-btn active" data-view="dashboardView">Dashboard</button>
-      <button type="button" class="nav-link-btn" data-view="coursesView">Courses Offered</button>
-      <button type="button" class="nav-link-btn" data-view="storesView">Stores</button>
-      <button type="button" class="nav-link-btn" data-view="loginView">Login</button>
+    <nav id="publicNavMenu" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary nav-link-btn" data-view="dashboardView">Dashboard</button>
+      <button type="button" class="btn btn-outline nav-link-btn" data-view="coursesView">Courses Offered</button>
+      <button type="button" class="btn btn-outline nav-link-btn" data-view="storesView">Stores</button>
+      <button type="button" class="btn btn-outline nav-link-btn" data-view="loginView">Login</button>
     </nav>
 
-    <div class="header-actions">
-      <span id="portalStatusPill" class="portal-pill">🔒 Private Access Portal</span>
-      <button type="button" id="topLoginBtn" class="login-cta-btn">Portal Login</button>
-      <button type="button" id="exitPortalBtn" class="exit-btn">Exit Portal</button>
+    <div class="nav-right">
+      <span id="portalStatusPill" class="badge-secure">🔒 Private Access Portal</span>
+      <button type="button" id="topLoginBtn" class="btn btn-primary">Portal Login</button>
+      <button type="button" id="exitPortalBtn" class="btn btn-danger hidden">Exit Portal</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- PUBLIC DASHBOARD -->
+
+    <!-- 1. PUBLIC DASHBOARD -->
     <section id="dashboardView" class="page-view">
-      <div class="hero-banner">
-        <span class="hero-tag">SkillConnect Official • Live Mentorship</span>
-        <h1>Hands-On Coding, IoT &amp; Robotics Live Classroom</h1>
-        <p>
-          Enrolled students access their dedicated live classroom, interactive labs, and course
-          resources using their official Enrolled Course ID or Register Number.
-        </p>
-        <button type="button" id="heroLoginBtn" class="hero-login-btn">Student / Host Login</button>
+      <div class="hero-card hero-bg-banner">
+        <img
+          src="hero-bg.png"
+          alt="SkillConnect students and mentor learning coding and robotics"
+          class="hero-bg-img"
+        />
+        <div class="hero-bg-content">
+          <span class="pill">SkillConnect Official • Live Mentorship</span>
+          <h2>Your coding journey starts here, with real hands-on skills.</h2>
+          <p>
+            Join live interactive Python &amp; Scratch batches, practice in split-screen
+            coding labs, explore robotics &amp; maker kits in our store, and never miss a live
+            session again.
+          </p>
+          <button type="button" id="heroLoginBtn" class="hero-login-cta">
+            Student / Host Login →
+          </button>
+        </div>
       </div>
 
       <div class="section-head">
-        <h2 style="margin: 0; font-size: 18px;">Available Programs</h2>
-        <span style="font-size: 13px; color: #64748b;">Curriculum &amp; labs unlock after enrollment</span>
+        <h3>Available Programs</h3>
+        <span class="muted">Curriculum &amp; labs unlock after enrollment</span>
       </div>
 
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">PE • Python Track</span>
-          <h3>Python Explorers</h3>
-          <p>Core Python logic, loops, functions, and interactive problem-solving projects.</p>
+      <div class="course-grid">
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">PE • Python Track</span>
+            <h4>Python Explorers</h4>
+            <p class="muted" style="margin-top:6px;">Core Python logic, loops, functions, and interactive problem-solving projects.</p>
+          </div>
+          <div class="batch-meta-chips">
+            <span class="meta-chip">Python Compiler</span>
+          </div>
         </div>
-        <div class="card">
-          <span class="card-badge">PG • Python Track</span>
-          <h3>Python Game Makers</h3>
-          <p>Build 2D games, animations, and event-driven applications in Python.</p>
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">PG • Python Track</span>
+            <h4>Python Game Makers</h4>
+            <p class="muted" style="margin-top:6px;">Build 2D games, animations, and event-driven applications in Python.</p>
+          </div>
+          <div class="batch-meta-chips">
+            <span class="meta-chip">Python Compiler</span>
+          </div>
         </div>
-        <div class="card">
-          <span class="card-badge">PB • Python Track</span>
-          <h3>Python Builders</h3>
-          <p>Real-world Python automation, data structures, and applied mini-projects.</p>
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">PB • Python Track</span>
+            <h4>Python Builders</h4>
+            <p class="muted" style="margin-top:6px;">Real-world Python automation, data structures, and applied mini-projects.</p>
+          </div>
+          <div class="batch-meta-chips">
+            <span class="meta-chip">Python Compiler</span>
+          </div>
         </div>
-        <div class="card">
-          <span class="card-badge">SS &amp; SC • Scratch Track</span>
-          <h3>Scratch Starters &amp; Creators</h3>
-          <p>Visual block coding, interactive storytelling, and creative game design.</p>
+        <div class="batch-card course-card--scratch">
+          <div>
+            <span class="course-tag scratch-tag">SS &amp; SC • Scratch Track</span>
+            <h4>Scratch Starters &amp; Creators</h4>
+            <p class="muted" style="margin-top:6px;">Visual block coding, interactive storytelling, and creative game design.</p>
+          </div>
+          <div class="batch-meta-chips">
+            <span class="meta-chip">Scratch Simulator</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- COURSES OFFERED -->
-    <section id="coursesView" class="page-view" style="display: none;">
+    <!-- 2. COURSES OFFERED -->
+    <section id="coursesView" class="page-view hidden">
       <div class="section-head">
-        <h2 style="margin: 0;">Courses Offered</h2>
-        <button type="button" class="login-cta-btn" id="coursesEnrollLoginBtn">Login to Access Course</button>
+        <h3>Courses Offered</h3>
+        <button type="button" class="btn btn-primary" id="coursesEnrollLoginBtn">Login to Access Course</button>
       </div>
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">Python Track</span>
-          <h3>Python Explorers (PE)</h3>
-          <p>Beginner-friendly structured coding foundation with live instructor guidance.</p>
+      <div class="course-grid">
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">Python Track</span>
+            <h4>Python Explorers (PE)</h4>
+            <p class="muted" style="margin-top:6px;">Beginner-friendly structured coding foundation with live instructor guidance.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
         </div>
-        <div class="card">
-          <span class="card-badge">Python Track</span>
-          <h3>Python Game Makers (PG)</h3>
-          <p>Interactive game logic, scoring engines, and graphics programming.</p>
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">Python Track</span>
+            <h4>Python Game Makers (PG)</h4>
+            <p class="muted" style="margin-top:6px;">Interactive game logic, scoring engines, and graphics programming.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
         </div>
-        <div class="card">
-          <span class="card-badge">Python Track</span>
-          <h3>Python Builders (PB)</h3>
-          <p>Intermediate problem solving, file handling, and project architecture.</p>
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">Python Track</span>
+            <h4>Python Builders (PB)</h4>
+            <p class="muted" style="margin-top:6px;">Intermediate problem solving, file handling, and project architecture.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
         </div>
-        <div class="card">
-          <span class="card-badge">Scratch Track</span>
-          <h3>Scratch Starters (SS) &amp; Creators (SC)</h3>
-          <p>Sprite animation, logic blocks, and creative game building.</p>
+        <div class="batch-card course-card--scratch">
+          <div>
+            <span class="course-tag scratch-tag">Scratch Track</span>
+            <h4>Scratch Starters (SS) &amp; Creators (SC)</h4>
+            <p class="muted" style="margin-top:6px;">Sprite animation, logic blocks, and creative game building.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Scratch Simulator</span></div>
         </div>
       </div>
     </section>
 
-    <!-- STORES -->
-    <section id="storesView" class="page-view" style="display: none;">
+    <!-- 3. STORES -->
+    <section id="storesView" class="page-view hidden">
       <div class="section-head">
-        <h2 style="margin: 0;">SkillConnect Kits &amp; Learning Store</h2>
+        <h3>SkillConnect Kits &amp; Learning Store</h3>
       </div>
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">Starter Kit</span>
-          <h3>Arduino &amp; Sensor Robotics Kit</h3>
-          <p>Includes microcontroller board, breadboard, jumper wires, ultrasonic &amp; DHT sensors.</p>
+      <div class="course-grid">
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">Starter Kit</span>
+            <h4>Arduino &amp; Sensor Robotics Kit</h4>
+            <p class="muted" style="margin-top:6px;">Includes microcontroller board, breadboard, jumper wires, ultrasonic &amp; DHT sensors.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Hardware Lab Kit</span></div>
         </div>
-        <div class="card">
-          <span class="card-badge">IoT Kit</span>
-          <h3>ESP32 Smart IoT Builder Kit</h3>
-          <p>Wi-Fi + Bluetooth microcontroller kit for cloud-connected IoT prototypes.</p>
+        <div class="batch-card">
+          <div>
+            <span class="course-tag">IoT Kit</span>
+            <h4>ESP32 Smart IoT Builder Kit</h4>
+            <p class="muted" style="margin-top:6px;">Wi-Fi + Bluetooth microcontroller kit for cloud-connected IoT prototypes.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Wi-Fi &amp; BLE</span></div>
         </div>
-        <div class="card">
-          <span class="card-badge">Workbook</span>
-          <h3>Python &amp; Scratch Practice Workbook</h3>
-          <p>Step-by-step exercises, logic puzzles, and project blueprints.</p>
+        <div class="batch-card course-card--scratch">
+          <div>
+            <span class="course-tag scratch-tag">Workbook</span>
+            <h4>Python &amp; Scratch Practice Workbook</h4>
+            <p class="muted" style="margin-top:6px;">Step-by-step exercises, logic puzzles, and project blueprints.</p>
+          </div>
+          <div class="batch-meta-chips"><span class="meta-chip">Guided Exercises</span></div>
         </div>
       </div>
     </section>
 
-    <!-- LOGIN VIEW -->
-    <section id="loginView" class="page-view" style="display: none;">
-      <div class="login-wrapper">
-        <h2 style="margin-top: 0; margin-bottom: 6px; text-align: center;">SkillConnect Portal Login</h2>
-        <p style="margin-top: 0; margin-bottom: 16px; text-align: center; font-size: 13px; color: #64748b;">
-          Choose Student Login or Host Login below
-        </p>
+    <!-- 4. CLEAN FOCUSED LOGIN VIEW -->
+    <section id="loginView" class="page-view hidden">
+      <div class="login-compact-card">
+        <div class="modal-head" style="margin-bottom:6px;">
+          <h3>SkillConnect Portal Login</h3>
+        </div>
+        <p class="hint" style="margin-bottom:16px;">Choose Student Login or Host Login below</p>
 
-        <div class="role-switcher">
+        <div class="role-tabs">
           <button type="button" id="chooseStudentBtn" class="role-tab active">🎓 Student Login</button>
           <button type="button" id="chooseHostBtn" class="role-tab">👑 Host Login</button>
         </div>
 
         <div id="studentLoginPanel">
-          <label for="studentCourseIdInput"><strong>Enrolled Course ID / Register Number</strong></label>
-          <input
-            type="text"
-            id="studentCourseIdInput"
-            class="field-input"
-            placeholder="e.g. PE001 or PE006"
-            autocomplete="off"
-          />
-          <button type="button" id="studentLoginSubmitBtn" class="submit-btn">
+          <label for="studentCourseIdInput">Enrolled Course ID / Register Number</label>
+          <input type="text" id="studentCourseIdInput" placeholder="e.g. PE001 or PE006" autocomplete="off" />
+          <button type="button" id="studentLoginSubmitBtn" class="btn btn-primary full-width">
             Verify &amp; Open Student Workspace
           </button>
         </div>
 
-        <div id="hostLoginPanel" style="display: none;">
-          <label for="hostNameInput"><strong>Host Name</strong></label>
-          <input
-            type="text"
-            id="hostNameInput"
-            class="field-input"
-            placeholder="Enter Host Name (e.g. Gemini)"
-            autocomplete="off"
-          />
-
-          <label for="hostPasscodeInput"><strong>Host Passcode</strong></label>
-          <input
-            type="password"
-            id="hostPasscodeInput"
-            class="field-input"
-            placeholder="Enter Host Passcode"
-          />
-          <button type="button" id="hostLoginSubmitBtn" class="submit-btn">
+        <div id="hostLoginPanel" class="hidden">
+          <label for="hostNameInput">Host Name</label>
+          <input type="text" id="hostNameInput" placeholder="Enter Host Name (e.g. Keerthana)" autocomplete="off" />
+          <label for="hostPasscodeInput">Host Passcode</label>
+          <input type="password" id="hostPasscodeInput" placeholder="Enter Host Passcode" />
+          <button type="button" id="hostLoginSubmitBtn" class="btn btn-primary full-width">
             Enter Host Classroom Studio
           </button>
         </div>
 
-        <p id="loginStatusMsg" style="font-size: 13px; font-weight: 600; margin-top: 12px; min-height: 18px;"></p>
+        <p id="loginStatusMsg" style="font-size:13px; font-weight:600; margin-top:12px; min-height:18px;"></p>
       </div>
     </section>
 
-    <!-- WORKSPACE VIEW -->
-    <section id="workspaceView" class="page-view" style="display: none;">
-      <div class="workspace-bar">
-        <div class="workspace-tabs" id="workspaceTabs">
-          <button type="button" class="ws-tab active" data-wstab="enrolledCoursesTab" id="firstCourseTabBtn">Enrolled Courses</button>
-          <button type="button" class="ws-tab" data-wstab="liveClassTab">Live Class</button>
-          <button type="button" class="ws-tab" data-wstab="assignmentsTab">Assignments</button>
-          <button type="button" class="ws-tab" data-wstab="labTab">Lab</button>
-          <button type="button" class="ws-tab host-only-tab" data-wstab="attendanceTab" style="display: none;">Attendance Sheet</button>
-          <button type="button" class="ws-tab host-only-tab" data-wstab="recordingTab" style="display: none;">Recording Details</button>
+    <!-- 5. WORKSPACE VIEW -->
+    <section id="workspaceView" class="page-view hidden">
+      <div class="workspace-topbar-row">
+        <div class="dash-tabs" id="workspaceTabs" style="margin-bottom:0;">
+          <button type="button" class="dash-tab active" data-wstab="enrolledCoursesTab" id="firstCourseTabBtn">Enrolled Courses</button>
+          <button type="button" class="dash-tab" data-wstab="liveClassTab">Live Class</button>
+          <button type="button" class="dash-tab" data-wstab="assignmentsTab">Assignments</button>
+          <button type="button" class="dash-tab" data-wstab="labTab">Lab</button>
+          <button type="button" class="dash-tab host-only-tab hidden" data-wstab="attendanceTab">Attendance Sheet</button>
+          <button type="button" class="dash-tab host-only-tab hidden" data-wstab="recordingTab">Recording Details</button>
         </div>
 
-        <div class="profile-chip" id="studentProfileChip" style="display: none;">
-          <span>👤 Student</span>
-        </div>
+        <span id="studentProfileChip" class="badge-secure hidden">👤 Student</span>
       </div>
 
-      <!-- 1. COURSES / ENROLLED COURSES -->
+      <!-- TAB 1: ENROLLED COURSES -->
       <div id="enrolledCoursesTab" class="ws-panel">
         <div class="card">
-          <h3 style="margin: 0;" id="wsCoursesHeading">Enrolled Courses</h3>
-          <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;" id="wsCoursesSub">
-            Details of courses you are enrolled in.
-          </p>
-          <div id="enrolledCourseCards" class="cards-grid" style="margin-top: 16px;"></div>
+          <div class="section-head" style="flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 id="wsCoursesHeading">Enrolled Courses</h3>
+              <p class="muted" id="wsCoursesSub" style="margin-top:4px;">Details of courses you are enrolled in.</p>
+            </div>
+            <div id="workspaceSummaryBadges" class="ws-summary-pills"></div>
+          </div>
+          <div id="enrolledCourseCards" class="course-grid" style="margin-top:16px;"></div>
         </div>
       </div>
 
-      <!-- 2. LIVE CLASS -->
-      <div id="liveClassTab" class="ws-panel" style="display: none;">
+      <!-- TAB 2: LIVE CLASS -->
+      <div id="liveClassTab" class="ws-panel hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <strong id="liveRoomTitle">Active Classroom: Python Explorers</strong>
-            <span id="liveClockBadge" class="clock-pill">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
+          <div class="section-head">
+            <strong id="liveRoomTitle" style="font-size:16px;">Active Classroom: Python Explorers</strong>
+            <span id="liveClockBadge" class="badge-secure">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
           </div>
 
-          <!-- Host-Only Recording Reminder Banner -->
-          <div id="hostRecordingReminder" class="recording-reminder-banner">
-            <span id="recordingReminderText">⚠️ Reminder: Recording has not started yet. Start recording before teaching.</span>
-            <button type="button" id="bannerStartRecBtn" class="ctrl-btn active-btn">● Start Recording Now</button>
+          <div id="hostRecordingReminder" class="recording-reminder hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span id="recordingReminderText">⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.</span>
+            <button type="button" id="bannerStartRecBtn" class="btn btn-primary">● Start Recording Now</button>
           </div>
 
-          <div class="live-selector-bar">
-            <label for="liveCourseDropdown"><strong id="liveCourseSelectLabel">Enrolled Course:</strong></label>
-            <select id="liveCourseDropdown" class="course-select"></select>
-            <button type="button" id="openSelectedLiveBtn" class="ctrl-btn active-btn">▶ Open Live Class</button>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:16px;">
+            <label for="liveCourseDropdown" id="liveCourseSelectLabel" style="margin:0;">Enrolled Course:</label>
+            <select id="liveCourseDropdown" style="width:auto; margin:0;"></select>
+            <button type="button" id="openSelectedLiveBtn" class="btn btn-primary">▶ Open Live Class</button>
 
-            <label for="liveLabDropdown" style="margin-left: 6px;"><strong>Lab:</strong></label>
-            <select id="liveLabDropdown" class="course-select">
+            <label for="liveLabDropdown" style="margin:0 0 0 6px;">Lab:</label>
+            <select id="liveLabDropdown" style="width:auto; margin:0;">
               <option value="python">Python Compiler</option>
               <option value="scratch">Scratch Simulator</option>
               <option value="iot">IoT / Arduino Simulator</option>
               <option value="robotics">Robotics Simulator</option>
             </select>
-            <button type="button" id="liveLabBtn" class="ctrl-btn">Lab</button>
+            <button type="button" id="liveLabBtn" class="btn btn-outline">Lab</button>
+            <button type="button" id="toggleParticipantsBtn" class="btn btn-outline">👥 Participants</button>
 
-            <span id="activeCourseLinkBadge" style="font-size: 12px; font-weight: 600; color: #0b4a8b;"></span>
+            <span id="activeCourseLinkBadge" style="font-size:12px; font-weight:600; color:var(--primary);"></span>
           </div>
 
-          <div id="liveStageContainer" class="live-stage-container">
-            <div>
-              <div class="spotlight-stage" id="liveVideoStageBox">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                  <span id="spotlightBadge" class="live-pill">● LIVE CLASS • READY</span>
-                  <div style="display: flex; align-items: center; gap: 10px;">
-                    <span id="liveCourseCodeTag" style="font-size: 12px; color: #cbd5e1;">Room</span>
-                    <button type="button" id="fullscreenVideoBtn" class="fullscreen-icon-btn" title="Full Screen">⛶ Full Screen</button>
-                  </div>
+          <div id="classroomShell" class="classroom-shell">
+            <div class="spotlight-stage" id="liveVideoStageBox">
+              <div class="stage-top">
+                <span id="spotlightBadge" class="live-pill">● LIVE CLASS • READY</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span id="liveCourseCodeTag" style="font-size:12px; color:#cbd5e1;">Room</span>
+                  <button type="button" id="fullscreenVideoBtn" class="ctrl-btn ctrl-neutral" style="padding:6px 12px;">⛶ Full Screen</button>
                 </div>
-
-                <video id="hostLiveVideo" autoplay playsinline muted style="display: none;"></video>
-                <video id="studentLiveVideo" autoplay playsinline style="display: none;"></video>
-
-                <div id="stagePlaceholder" class="stage-center">
-                  <div class="avatar-circle" id="stageAvatar">G</div>
-                  <h3 id="stageInstructorName" style="margin: 0 0 6px; font-size: 17px;">Live Classroom</h3>
-                  <p id="stageHintText" style="margin: 0; font-size: 13px; color: #cbd5e1;">
-                    Click "Lab" to split 40:60 or click "Full Screen" to expand video.
-                  </p>
-                </div>
-
-                <div></div>
               </div>
 
-              <div class="controls-row">
-                <button type="button" id="toggleMicBtn" class="ctrl-btn media-off-btn">🎤 Mic Off</button>
-                <button type="button" id="toggleCameraBtn" class="ctrl-btn media-off-btn">📷 Camera Off</button>
-                <button type="button" id="shareScreenBtn" class="ctrl-btn">🖥️ Share Screen</button>
-                <button type="button" id="recordSessionBtn" class="ctrl-btn host-only-ctrl">● Record Session</button>
-                <button type="button" id="endLiveClassBtn" class="ctrl-btn">⏹ End Live Class</button>
+              <video id="hostLiveVideo" autoplay playsinline muted class="hidden"></video>
+              <video id="studentLiveVideo" autoplay playsinline class="hidden"></video>
+
+              <div id="stagePlaceholder" class="stage-center">
+                <div class="avatar-circle" id="stageAvatar">K</div>
+                <h3 id="stageInstructorName" style="color:#f8fafc; margin-bottom:6px;">Live Classroom</h3>
+                <p id="stageHintText" style="color:#cbd5e1; font-size:13px;">
+                  Click "Lab" to practice beside live class or "Full Screen" to expand video.
+                </p>
               </div>
-              <p id="liveUploadStatusMsg" style="font-size: 13px; font-weight: 600; color: #0b4a8b; margin-top: 8px; min-height: 16px;"></p>
+
+              <div class="meet-controls">
+                <button type="button" id="toggleMicBtn" class="ctrl-btn ctrl-off">🎤 Mic Off</button>
+                <button type="button" id="toggleCameraBtn" class="ctrl-btn ctrl-off">📷 Camera Off</button>
+                <button type="button" id="shareScreenBtn" class="ctrl-btn ctrl-neutral">🖥️ Share Screen</button>
+                <button type="button" id="recordSessionBtn" class="ctrl-btn ctrl-neutral host-only-ctrl">● Record Session</button>
+                <button type="button" id="endLiveClassBtn" class="ctrl-btn ctrl-neutral">⏹ End Live Class</button>
+              </div>
             </div>
 
-            <div id="liveSplitLabPane" class="lab-split-pane">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <aside id="participantsDrawer" class="side-drawer hidden">
+              <div class="modal-head">
+                <h4>Batch Participants</h4>
+                <button type="button" id="closeDrawerBtn" class="icon-btn">✕</button>
+              </div>
+              <div id="participantsListContainer" style="overflow-y:auto; flex:1;"></div>
+            </aside>
+
+            <div id="liveSplitLabPane" class="card hidden">
+              <div class="modal-head">
                 <strong id="splitLabTitle">Live Lab</strong>
-                <button type="button" id="closeSplitLabBtn" class="ctrl-btn">✕ Close Lab</button>
+                <button type="button" id="closeSplitLabBtn" class="btn btn-outline">✕ Close Lab</button>
               </div>
 
-              <div id="splitNoAccessBox" class="no-access-box" style="display: none;">
-                You have no access to this
-              </div>
+              <div id="splitNoAccessBox" class="error-banner hidden">You have no access to this</div>
 
-              <div id="splitPythonArea" style="display: none;">
-                <textarea id="splitPythonInput" rows="7" style="width: 100%; padding: 9px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1;">print("Python Lab in Live Class")
+              <div id="splitPythonArea" class="hidden">
+                <textarea id="splitPythonInput" class="code-editor" rows="7">print("Python Lab in Live Class")
 for i in range(1, 4):
     print("Run:", i)</textarea>
-                <div class="controls-row">
-                  <button type="button" id="runSplitPythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run Python</button>
-                </div>
-                <pre id="splitPythonOutput" style="background: #092442; color: #e2e8f0; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 12px;">Output will appear here...</pre>
+                <button type="button" id="runSplitPythonBtn" class="btn btn-success">▶ Run Python</button>
+                <pre id="splitPythonOutput" class="console-out">Output will appear here...</pre>
               </div>
 
-              <div id="splitScratchArea" style="display: none;">
-                <canvas id="splitScratchCanvas" width="460" height="200" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
-                <div class="controls-row">
-                  <button type="button" id="splitScratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
-                  <button type="button" id="splitScratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+              <div id="splitScratchArea" class="hidden">
+                <canvas id="splitScratchCanvas" width="460" height="200" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                  <button type="button" id="splitScratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
+                  <button type="button" id="splitScratchResetBtn" class="btn btn-outline">Reset Sprite</button>
                 </div>
               </div>
 
-              <div id="splitExtraArea" style="display: none;" class="card">
-                <h4 id="splitExtraTitle" style="margin: 0 0 6px;">Simulator</h4>
-                <p id="splitExtraDesc" style="margin: 0; font-size: 13px; color: #475569;"></p>
+              <div id="splitExtraArea" class="hidden card">
+                <h4 id="splitExtraTitle">Simulator</h4>
+                <p id="splitExtraDesc" class="muted" style="margin-top:6px;"></p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. ASSIGNMENTS -->
-      <div id="assignmentsTab" class="ws-panel" style="display: none;">
+      <!-- TAB 3: ASSIGNMENTS -->
+      <div id="assignmentsTab" class="ws-panel hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <h3 style="margin: 0;">Course Assignments</h3>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <label for="assignmentCourseDropdown"><strong id="assignCourseSelectLabel">Course:</strong></label>
-              <select id="assignmentCourseDropdown" class="course-select"></select>
+          <div class="section-head">
+            <h3>Course Assignments</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="assignmentCourseDropdown" style="margin:0;">Course:</label>
+              <select id="assignmentCourseDropdown" style="width:auto; margin:0;"></select>
             </div>
           </div>
 
-          <div class="assignments-lab-grid">
+          <div class="course-grid" style="grid-template-columns: 1.15fr 0.85fr; align-items:start;">
             <div>
-              <div id="assignmentNoAccessBox" class="no-access-box" style="display: none;">
-                You have no access
-              </div>
+              <div id="assignmentNoAccessBox" class="error-banner hidden">You have no access</div>
 
               <div id="assignmentAllowedArea">
-                <p id="assignmentSelectHint" style="font-size: 13px; color: #475569; margin-top: 6px;"></p>
+                <p id="assignmentSelectHint" class="muted"></p>
+                <div id="assignmentButtonsList" style="margin-top:10px;"></div>
 
-                <div id="assignmentButtonsList" style="margin-top: 10px;"></div>
-
-                <div id="expandedAssignmentDetailCard" class="submit-box" style="display: none;">
-                  <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <strong id="expandedAssignTitle" style="color: #0b4a8b;">Assignment 1</strong>
-                    <button type="button" id="closeExpandedAssignBtn" class="ctrl-btn">✕ Close</button>
+                <div id="expandedAssignmentDetailCard" class="card hidden" style="margin-top:12px; background:#f8fafc;">
+                  <div class="modal-head">
+                    <strong id="expandedAssignTitle" style="color:var(--primary);">Assignment 1</strong>
+                    <button type="button" id="closeExpandedAssignBtn" class="btn btn-outline">✕ Close</button>
                   </div>
-                  <p id="expandedAssignQuestion" style="margin: 8px 0 12px; font-size: 14px; color: #0f172a;"></p>
+                  <p id="expandedAssignQuestion" style="margin-bottom:12px; font-size:14px;"></p>
 
                   <div id="studentSubmissionBox">
-                    <label for="notebookPhotoInput" style="font-size: 13px; font-weight: 600;">Upload Notebook Photo / Image:</label>
-                    <input type="file" id="notebookPhotoInput" accept="image/*" class="field-input" />
-                    <img id="notebookPhotoPreview" class="preview-thumb" alt="Notebook preview" />
+                    <label for="notebookPhotoInput">Upload Notebook Photo / Image:</label>
+                    <input type="file" id="notebookPhotoInput" accept="image/*" />
+                    <img id="notebookPhotoPreview" class="hidden" style="max-width:220px; max-height:160px; border-radius:8px; margin-bottom:10px;" alt="Notebook preview" />
 
-                    <label for="assignmentNotesInput" style="font-size: 13px; font-weight: 600;">Answer / Notes (Optional):</label>
-                    <textarea id="assignmentNotesInput" rows="3" class="field-input" placeholder="Write your answer or notes..."></textarea>
+                    <label for="assignmentNotesInput">Answer / Notes (Optional):</label>
+                    <textarea id="assignmentNotesInput" rows="3" placeholder="Write your answer or notes..."></textarea>
 
-                    <button type="button" id="submitAssignmentBtn" class="submit-btn">Submit Assignment to Host</button>
-                    <p id="assignmentSubmitMsg" style="font-size: 13px; font-weight: 600; margin-top: 8px; min-height: 16px;"></p>
+                    <button type="button" id="submitAssignmentBtn" class="btn btn-primary full-width">Submit Assignment to Host</button>
+                    <p id="assignmentSubmitMsg" style="font-size:13px; font-weight:600; margin-top:8px; min-height:16px;"></p>
                   </div>
                 </div>
               </div>
 
-              <div style="margin-top: 18px;">
-                <h4 style="margin: 0 0 8px;">Submitted Responses</h4>
+              <div style="margin-top:18px;">
+                <h4>Submitted Responses</h4>
                 <table>
                   <thead>
                     <tr>
@@ -956,10 +414,10 @@ for i in range(1, 4):
               </div>
             </div>
 
-            <div class="card" style="background: #f8fafc;">
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div class="card" style="background:#f8fafc;">
+              <div class="modal-head">
                 <strong>Lab</strong>
-                <select id="besideLabDropdown" class="course-select">
+                <select id="besideLabDropdown" style="width:auto; margin:0;">
                   <option value="python">Python Compiler</option>
                   <option value="scratch">Scratch Simulator</option>
                   <option value="iot">IoT / Arduino Simulator</option>
@@ -967,46 +425,41 @@ for i in range(1, 4):
                 </select>
               </div>
 
-              <div id="besideNoAccessBox" class="no-access-box" style="display: none;">
-                You have no access to this
-              </div>
+              <div id="besideNoAccessBox" class="error-banner hidden">You have no access to this</div>
 
-              <div id="besidePythonLab" style="display: none;">
-                <textarea id="besidePythonInput" rows="7" style="width: 100%; padding: 9px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;">print("Assignment Practice Lab")
+              <div id="besidePythonLab" class="hidden">
+                <textarea id="besidePythonInput" class="code-editor" rows="7">print("Assignment Practice Lab")
 for x in range(1, 4):
     print("Value:", x)</textarea>
-                <div class="controls-row">
-                  <button type="button" id="runBesidePythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run Python</button>
-                </div>
-                <pre id="besidePythonOutput" style="background: #092442; color: #e2e8f0; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 12px;">Output will appear here...</pre>
+                <button type="button" id="runBesidePythonBtn" class="btn btn-success">▶ Run Python</button>
+                <pre id="besidePythonOutput" class="console-out">Output will appear here...</pre>
               </div>
 
-              <div id="besideScratchLab" style="display: none;">
-                <canvas id="besideScratchCanvas" width="400" height="190" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
-                <div class="controls-row">
-                  <button type="button" id="besideScratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
-                  <button type="button" id="besideScratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+              <div id="besideScratchLab" class="hidden">
+                <canvas id="besideScratchCanvas" width="400" height="190" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                  <button type="button" id="besideScratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
+                  <button type="button" id="besideScratchResetBtn" class="btn btn-outline">Reset Sprite</button>
                 </div>
               </div>
 
-              <div id="besideExtraLab" style="display: none;" class="card">
-                <h4 id="besideExtraTitle" style="margin: 0 0 6px;">Simulator</h4>
-                <p id="besideExtraDesc" style="margin: 0; font-size: 13px; color: #475569;"></p>
+              <div id="besideExtraLab" class="hidden card">
+                <h4 id="besideExtraTitle">Simulator</h4>
+                <p id="besideExtraDesc" class="muted" style="margin-top:6px;"></p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4. LAB TAB -->
-      <div id="labTab" class="ws-panel" style="display: none;">
+      <!-- TAB 4: LAB -->
+      <div id="labTab" class="ws-panel hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <h3 style="margin: 0;" id="labAccessHeading">Course Lab</h3>
-
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <label for="labModeDropdown"><strong>Select Lab:</strong></label>
-              <select id="labModeDropdown" class="course-select">
+          <div class="section-head">
+            <h3 id="labAccessHeading">Course Lab</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="labModeDropdown" style="margin:0;">Select Lab:</label>
+              <select id="labModeDropdown" style="width:auto; margin:0;">
                 <option value="python">Python Compiler</option>
                 <option value="scratch">Scratch Simulator</option>
                 <option value="iot">IoT / Arduino Simulator</option>
@@ -1015,46 +468,42 @@ for x in range(1, 4):
             </div>
           </div>
 
-          <div id="labNoAccessBox" class="no-access-box" style="display: none;">
-            You have no access to this
-          </div>
+          <div id="labNoAccessBox" class="error-banner hidden">You have no access to this</div>
 
-          <div id="mainPythonLab">
-            <textarea id="pythonCodeInput" rows="8" style="width: 100%; padding: 10px; font-family: monospace; border-radius: 6px; border: 1px solid #cbd5e1;">print("Hello SkillConnect!")
+          <div id="mainPythonLab" class="lab-box">
+            <textarea id="pythonCodeInput" class="code-editor" rows="8">print("Hello SkillConnect!")
 for i in range(1, 4):
     print("Step:", i)</textarea>
-            <div class="controls-row">
-              <button type="button" id="runPythonBtn" class="ctrl-btn" style="background: #15803d; color: #ffffff; border-color: #15803d;">▶ Run in Simulator / Compiler</button>
-            </div>
-            <pre id="pythonOutput" style="background: #092442; color: #e2e8f0; padding: 12px; border-radius: 6px; margin-top: 10px;">Ready to run Python Compiler...</pre>
+            <button type="button" id="runPythonBtn" class="btn btn-success">▶ Run in Simulator / Compiler</button>
+            <pre id="pythonOutput" class="console-out">Ready to run Python Compiler...</pre>
           </div>
 
-          <div id="mainScratchLab" style="display: none;">
-            <canvas id="scratchCanvas" width="520" height="240" style="max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff;"></canvas>
-            <div class="controls-row">
-              <button type="button" id="scratchMoveBtn" class="ctrl-btn">Move Sprite (+25)</button>
-              <button type="button" id="scratchResetBtn" class="ctrl-btn">Reset Sprite</button>
+          <div id="mainScratchLab" class="hidden">
+            <canvas id="scratchCanvas" width="520" height="240" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" id="scratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
+              <button type="button" id="scratchResetBtn" class="btn btn-outline">Reset Sprite</button>
             </div>
           </div>
 
-          <div id="hostExtraLabNote" style="display: none; margin-top: 12px;" class="card">
-            <h4 id="extraLabTitle" style="margin: 0 0 6px;">Simulator Ready</h4>
-            <p id="extraLabDesc" style="margin: 0; font-size: 13px; color: #475569;"></p>
+          <div id="hostExtraLabNote" class="hidden card" style="margin-top:12px;">
+            <h4 id="extraLabTitle">Simulator Ready</h4>
+            <p id="extraLabDesc" class="muted" style="margin-top:6px;"></p>
           </div>
         </div>
       </div>
 
-      <!-- 5. ATTENDANCE SHEET TAB (Host Only) -->
-      <div id="attendanceTab" class="ws-panel" style="display: none;">
+      <!-- TAB 5: ATTENDANCE SHEET (Host Only) -->
+      <div id="attendanceTab" class="ws-panel hidden">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div class="section-head">
             <div>
-              <h3 style="margin: 0;">Attendance Sheet</h3>
-              <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">
+              <h3>Attendance Sheet</h3>
+              <p class="muted" style="margin-top:4px;">
                 Tracks Join Time, Leave Time, and active stay against Recording Duration (±10 min buffer). Click status to toggle <strong>P</strong> / <strong>Ab</strong>.
               </p>
             </div>
-            <span id="attendanceDateBadge" class="clock-pill"></span>
+            <span id="attendanceDateBadge" class="badge-secure"></span>
           </div>
 
           <table>
@@ -1066,7 +515,7 @@ for i in range(1, 4):
                 <th>Join Time (IST)</th>
                 <th>Leave Time (IST)</th>
                 <th>Stay / Rec (mins)</th>
-                <th id="attendanceDateColTh">Status</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="attendanceTableBody"></tbody>
@@ -1074,35 +523,23 @@ for i in range(1, 4):
         </div>
       </div>
 
-      <!-- 6. RECORDING DETAILS TAB (Host Only) -->
-      <div id="recordingTab" class="ws-panel" style="display: none;">
-        <div class="card" style="max-width: 680px;">
-          <h3 style="margin: 0 0 4px;">Set Timed Access Link for Recorded Class</h3>
-          <p style="margin: 0 0 14px; font-size: 13px; color: #64748b;">
-            Save or manage recorded session links and active day durations below (Drive auto-upload will be added later).
+      <!-- TAB 6: RECORDING DETAILS (Host Only) -->
+      <div id="recordingTab" class="ws-panel hidden">
+        <div class="card" style="max-width:680px;">
+          <h3>Set Timed Access Link for Recorded Class</h3>
+          <p class="muted" style="margin-top:4px; margin-bottom:14px;">
+            Save or manage recorded session links and active day durations below.
           </p>
 
-          <label for="recLinkNameInput"><strong>Link Name</strong></label>
-          <input
-            type="text"
-            id="recLinkNameInput"
-            class="field-input"
-            placeholder="e.g. Python Loops & Functions - Day 1"
-            autocomplete="off"
-          />
+          <label for="recLinkNameInput">Link Name</label>
+          <input type="text" id="recLinkNameInput" placeholder="e.g. Python Loops & Functions - Day 1" autocomplete="off" />
 
-          <label for="recDriveUrlInput"><strong>Recorded Video Link (Google Drive)</strong></label>
-          <input
-            type="url"
-            id="recDriveUrlInput"
-            class="field-input"
-            placeholder="https://drive.google.com/..."
-            autocomplete="off"
-          />
+          <label for="recDriveUrlInput">Recorded Video Link (Google Drive)</label>
+          <input type="url" id="recDriveUrlInput" placeholder="https://drive.google.com/..." autocomplete="off" />
 
-          <label for="recCustomDaysInput"><strong>Link Active Duration (Days)</strong></label>
-          <div style="display: flex; gap: 10px; margin-top: 6px; margin-bottom: 14px;">
-            <select id="recActiveDaysPreset" class="course-select" style="flex: 1;">
+          <label for="recCustomDaysInput">Link Active Duration (Days)</label>
+          <div style="display:flex; gap:10px;">
+            <select id="recActiveDaysPreset" style="flex:1;">
               <option value="1">1 Day</option>
               <option value="2">2 Days</option>
               <option value="3">3 Days</option>
@@ -1110,26 +547,17 @@ for i in range(1, 4):
               <option value="15">15 Days</option>
               <option value="30">30 Days</option>
             </select>
-            <input
-              type="number"
-              id="recCustomDaysInput"
-              min="1"
-              max="365"
-              value="7"
-              class="course-select"
-              style="width: 110px;"
-              title="Custom number of active days"
-            />
+            <input type="number" id="recCustomDaysInput" min="1" max="365" value="7" style="width:110px;" />
           </div>
 
-          <button type="button" id="activateRecordingLinkBtn" class="submit-btn">
+          <button type="button" id="activateRecordingLinkBtn" class="btn btn-primary full-width">
             Activate Timed Replay Link
           </button>
-          <p id="recStatusMsg" style="font-size: 13px; font-weight: 600; margin-top: 8px; min-height: 16px;"></p>
+          <p id="recStatusMsg" style="font-size:13px; font-weight:600; margin-top:8px; min-height:16px;"></p>
         </div>
 
-        <div class="card" style="margin-top: 16px;">
-          <h3 style="margin: 0 0 8px;">Generated &amp; Saved Recording Links</h3>
+        <div class="card" style="margin-top:16px;">
+          <h3>Generated &amp; Saved Recording Links</h3>
           <table>
             <thead>
               <tr>
@@ -1143,6 +571,7 @@ for i in range(1, 4):
           </table>
         </div>
       </div>
+
     </section>
   </main>
 

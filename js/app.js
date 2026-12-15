@@ -4,6 +4,7 @@ const COURSE_CATALOG = {
   PE: {
     code: "PE",
     name: "Python Explorers",
+    track: "python",
     labType: "python",
     assignments: [
       { id: "PE-A1", label: "Assignment 1", question: "Write a Python loop to print multiplication tables from 2 to 10." },
@@ -13,6 +14,7 @@ const COURSE_CATALOG = {
   PG: {
     code: "PG",
     name: "Python Game Makers",
+    track: "python",
     labType: "python",
     assignments: [
       { id: "PG-A1", label: "Assignment 1", question: "Create a score counter variable and update it in a game loop." },
@@ -22,6 +24,7 @@ const COURSE_CATALOG = {
   PB: {
     code: "PB",
     name: "Python Builders",
+    track: "python",
     labType: "python",
     assignments: [
       { id: "PB-A1", label: "Assignment 1", question: "Store 5 subject marks in a Python list and print the average." },
@@ -31,6 +34,7 @@ const COURSE_CATALOG = {
   SS: {
     code: "SS",
     name: "Scratch Starters",
+    track: "scratch",
     labType: "scratch",
     assignments: [
       { id: "SS-A1", label: "Assignment 1", question: "Move the sprite across the stage and reset its position." },
@@ -40,6 +44,7 @@ const COURSE_CATALOG = {
   SC: {
     code: "SC",
     name: "Scratch Creators",
+    track: "scratch",
     labType: "scratch",
     assignments: [
       { id: "SC-A1", label: "Assignment 1", question: "Animate sprite motion smoothly across the canvas." },
@@ -84,7 +89,7 @@ const LAB_LABELS = {
 const appState = {
   role: null,
   student: null,
-  hostName: "Gemini",
+  hostName: "Keerthana",
   allowedCodes: [],
   activeCode: "PE",
   activeBatchId: "PE-B1",
@@ -139,7 +144,11 @@ function inferBatchForCodeAndNumber(code, idStr) {
   const num = numMatch ? parseInt(numMatch[1], 10) : 1;
   const batchNumber = Math.max(1, Math.ceil(num / 5));
   const candidateId = `${code}-B${batchNumber}`;
-  return BATCH_CATALOG.find((b) => b.batchId === candidateId) || BATCH_CATALOG.find((b) => b.courseCode === code) || BATCH_CATALOG[0];
+  return (
+    BATCH_CATALOG.find((b) => b.batchId === candidateId) ||
+    BATCH_CATALOG.find((b) => b.courseCode === code) ||
+    BATCH_CATALOG[0]
+  );
 }
 
 function getStoredSubmissions() {
@@ -195,7 +204,6 @@ function saveBatchRecordingMeta(batchId, metaObj) {
   } catch (_) {}
 }
 
-// Attendance tracking with Join Time, Leave Time, and ±10 min recording rule
 function recordStudentJoinLive(student) {
   if (!student) return;
   const today = getTodayDateStr();
@@ -305,7 +313,6 @@ function evaluateAttendanceRow(row) {
     return { status: "In Class", stayMins, recMins };
   }
 
-  // ±10 minutes buffer against recorded session duration
   const graceMs = 10 * 60 * 1000;
   const requiredStayMs = Math.max(0, benchmarkMs - graceMs);
   const isPresent = totalStayMs >= requiredStayMs;
@@ -348,12 +355,12 @@ function renderAttendanceSheet() {
   tbody.innerHTML = list
     .map((r) => {
       const evaluated = evaluateAttendanceRow(r);
-      const cls =
+      const color =
         evaluated.status === "Ab"
-          ? "att-ab"
+          ? "#dc2626"
           : evaluated.status === "In Class"
-          ? "att-live"
-          : "att-p";
+          ? "#0d47a1"
+          : "#15803d";
       const leaveDisplay = r.inLive ? "In Live Class" : formatIstTimeOnly(r.leaveMs);
 
       return `
@@ -364,7 +371,7 @@ function renderAttendanceSheet() {
           <td>${formatIstTimeOnly(r.joinMs)}</td>
           <td>${leaveDisplay}</td>
           <td>${evaluated.stayMins}m / ${evaluated.recMins}m</td>
-          <td class="${cls}" style="cursor:pointer;" title="Click to manually toggle P / Ab" onclick="toggleAttendanceStatus('${r.studentId}', '${r.date}')">${evaluated.status}</td>
+          <td style="font-weight:700; color:${color}; cursor:pointer;" title="Click to manually toggle P / Ab" onclick="toggleAttendanceStatus('${r.studentId}', '${r.date}')">${evaluated.status}</td>
         </tr>
       `;
     })
@@ -378,10 +385,11 @@ function showMainView(viewId, pushHistory = true) {
   appState.currentView = viewId;
 
   document.querySelectorAll(".page-view").forEach((v) => {
-    v.style.display = v.id === viewId ? "block" : "none";
+    v.classList.toggle("hidden", v.id !== viewId);
   });
   document.querySelectorAll("#publicNavMenu .nav-link-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.view === viewId);
+    btn.classList.toggle("btn-primary", btn.dataset.view === viewId);
+    btn.classList.toggle("btn-outline", btn.dataset.view !== viewId);
   });
 }
 
@@ -406,10 +414,8 @@ function switchLoginRoleTab(role) {
   const isStudent = role === "student";
   document.getElementById("chooseStudentBtn")?.classList.toggle("active", isStudent);
   document.getElementById("chooseHostBtn")?.classList.toggle("active", !isStudent);
-  const sPanel = document.getElementById("studentLoginPanel");
-  const hPanel = document.getElementById("hostLoginPanel");
-  if (sPanel) sPanel.style.display = isStudent ? "block" : "none";
-  if (hPanel) hPanel.style.display = isStudent ? "none" : "block";
+  document.getElementById("studentLoginPanel")?.classList.toggle("hidden", !isStudent);
+  document.getElementById("hostLoginPanel")?.classList.toggle("hidden", isStudent);
   const msg = document.getElementById("loginStatusMsg");
   if (msg) msg.textContent = "";
 }
@@ -464,7 +470,7 @@ function handleStudentLogin() {
 
   if (!rawId) {
     if (msgEl) {
-      msgEl.style.color = "#b91c1c";
+      msgEl.style.color = "#dc2626";
       msgEl.textContent = "Please enter your Enrolled Course ID or Register Number.";
     }
     return;
@@ -473,7 +479,7 @@ function handleStudentLogin() {
   const verified = resolveStudentFromInput(rawId);
   if (!verified) {
     if (msgEl) {
-      msgEl.style.color = "#b91c1c";
+      msgEl.style.color = "#dc2626";
       msgEl.textContent = `ID "${rawId}" not recognized.`;
     }
     return;
@@ -493,13 +499,13 @@ function handleStudentLogin() {
 }
 
 function handleHostLogin() {
-  const enteredName = (document.getElementById("hostNameInput")?.value || "").trim() || "Gemini";
+  const enteredName = (document.getElementById("hostNameInput")?.value || "").trim() || "Keerthana";
   const pass = (document.getElementById("hostPasscodeInput")?.value || "").trim();
   const msgEl = document.getElementById("loginStatusMsg");
 
   if (pass !== HOST_PASSCODE) {
     if (msgEl) {
-      msgEl.style.color = "#b91c1c";
+      msgEl.style.color = "#dc2626";
       msgEl.textContent = "Invalid Host Passcode.";
     }
     return;
@@ -537,9 +543,9 @@ function handleExitPortal() {
     appState.peer = null;
   }
 
-  document.getElementById("publicNavMenu").style.display = "flex";
-  document.getElementById("topLoginBtn").style.display = "inline-block";
-  document.getElementById("exitPortalBtn").style.display = "none";
+  document.getElementById("publicNavMenu")?.classList.remove("hidden");
+  document.getElementById("topLoginBtn")?.classList.remove("hidden");
+  document.getElementById("exitPortalBtn")?.classList.add("hidden");
   document.getElementById("portalStatusPill").textContent = "🔒 Private Access Portal";
   document.getElementById("hostNameInput").value = "";
   document.getElementById("hostPasscodeInput").value = "";
@@ -562,35 +568,37 @@ function updateRecordingReminderBanner() {
   if (!banner) return;
 
   if (appState.role !== "host") {
-    banner.style.display = "none";
+    banner.classList.add("hidden");
     return;
   }
 
-  banner.style.display = "flex";
+  banner.classList.remove("hidden");
   if (appState.recordingActive) {
-    banner.classList.add("recording-on");
+    banner.style.background = "#dcfce7";
+    banner.style.borderColor = "#15803d";
+    banner.style.color = "#166534";
     textEl.textContent = "● Recording is active (720p compact stream). Click 'End Live Class' when finished.";
-    btnEl.style.display = "none";
+    btnEl.classList.add("hidden");
   } else {
-    banner.classList.remove("recording-on");
+    banner.style.background = "#fef3c7";
+    banner.style.borderColor = "#f59e0b";
+    banner.style.color = "#92400e";
     textEl.textContent = "⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.";
-    btnEl.style.display = "inline-block";
+    btnEl.classList.remove("hidden");
   }
 }
 
 function enterWorkspace(initialCode, initialBatchId) {
   showMainView("workspaceView");
 
-  const pubNav = document.getElementById("publicNavMenu");
-  const topLogin = document.getElementById("topLoginBtn");
-  const exitBtn = document.getElementById("exitPortalBtn");
-  if (pubNav) pubNav.style.display = "none";
-  if (topLogin) topLogin.style.display = "none";
-  if (exitBtn) exitBtn.style.display = "inline-block";
+  document.getElementById("publicNavMenu")?.classList.add("hidden");
+  document.getElementById("topLoginBtn")?.classList.add("hidden");
+  document.getElementById("exitPortalBtn")?.classList.remove("hidden");
 
   const studentChip = document.getElementById("studentProfileChip");
   const statusPill = document.getElementById("portalStatusPill");
   const subBox = document.getElementById("studentSubmissionBox");
+  const summaryBadges = document.getElementById("workspaceSummaryBadges");
   const isHost = appState.role === "host";
 
   const firstTabBtn = document.getElementById("firstCourseTabBtn");
@@ -602,11 +610,11 @@ function enterWorkspace(initialCode, initialBatchId) {
   if (liveLbl) liveLbl.textContent = isHost ? "Course & Batch:" : "Enrolled Course:";
 
   document.querySelectorAll(".host-only-tab").forEach((btn) => {
-    btn.style.display = isHost ? "inline-block" : "none";
+    btn.classList.toggle("hidden", !isHost);
   });
 
   document.querySelectorAll(".host-only-ctrl").forEach((btn) => {
-    btn.style.display = isHost ? "inline-block" : "none";
+    btn.classList.toggle("hidden", !isHost);
   });
 
   closeLiveLabSplit();
@@ -614,20 +622,30 @@ function enterWorkspace(initialCode, initialBatchId) {
 
   if (!isHost && appState.student) {
     if (studentChip) {
-      studentChip.style.display = "inline-flex";
+      studentChip.classList.remove("hidden");
       studentChip.textContent = `👤 ${appState.student.studentName} (${appState.student.allIds.join(", ")})`;
     }
     if (statusPill) statusPill.textContent = `🎓 Student • ${appState.student.regNo}`;
-    if (subBox) subBox.style.display = "block";
+    if (subBox) subBox.classList.remove("hidden");
     document.getElementById("wsCoursesHeading").textContent = "Your Enrolled Courses";
     document.getElementById("wsCoursesSub").textContent =
       `Enrolled IDs: ${appState.student.allIds.join(", ")} — only your enrolled courses are shown.`;
+    if (summaryBadges) {
+      summaryBadges.innerHTML = `<span class="ws-stat-pill">${appState.allowedCodes.length} Enrolled Course(s)</span>`;
+    }
   } else {
-    if (studentChip) studentChip.style.display = "none";
+    if (studentChip) studentChip.classList.add("hidden");
     if (statusPill) statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
-    if (subBox) subBox.style.display = "none";
+    if (subBox) subBox.classList.add("hidden");
     document.getElementById("wsCoursesHeading").textContent = "All Courses & 5-Student Batches (Host View)";
     document.getElementById("wsCoursesSub").textContent = "Each batch runs in an isolated classroom so concurrent sessions never merge.";
+    if (summaryBadges) {
+      summaryBadges.innerHTML = `
+        <span class="ws-stat-pill">${BATCH_CATALOG.length} Batches</span>
+        <span class="ws-stat-pill">5 Seats / Batch</span>
+        <span class="ws-stat-pill">Isolated Rooms</span>
+      `;
+    }
   }
 
   populateDropdowns(initialCode, initialBatchId);
@@ -659,23 +677,23 @@ function switchMainLab(mode) {
   const scBox = document.getElementById("mainScratchLab");
   const extraBox = document.getElementById("hostExtraLabNote");
 
-  pyBox.style.display = "none";
-  scBox.style.display = "none";
-  extraBox.style.display = "none";
+  pyBox.classList.add("hidden");
+  scBox.classList.add("hidden");
+  extraBox.classList.add("hidden");
 
   if (!allowed) {
-    noAccessEl.style.display = "block";
+    noAccessEl.classList.remove("hidden");
     return;
   }
-  noAccessEl.style.display = "none";
+  noAccessEl.classList.add("hidden");
 
   if (mode === "python") {
-    pyBox.style.display = "block";
+    pyBox.classList.remove("hidden");
   } else if (mode === "scratch") {
-    scBox.style.display = "block";
+    scBox.classList.remove("hidden");
     drawCanvasSprite("scratchCanvas");
   } else {
-    extraBox.style.display = "block";
+    extraBox.classList.remove("hidden");
     document.getElementById("extraLabTitle").textContent = LAB_LABELS[mode];
     document.getElementById("extraLabDesc").textContent = `${LAB_LABELS[mode]} workspace active.`;
   }
@@ -694,7 +712,6 @@ function populateDropdowns(selectedCode, selectedBatchId) {
       ).join("");
       liveCourseSel.value = selectedBatchId || appState.activeBatchId || "PE-B1";
     } else {
-      // Student sees only their course names (no batch labels)
       liveCourseSel.innerHTML = appState.allowedCodes
         .map((c) => `<option value="${c}">${COURSE_CATALOG[c].name}</option>`)
         .join("");
@@ -722,35 +739,56 @@ function renderEnrolledCourseCards() {
   if (appState.role === "host") {
     container.innerHTML = BATCH_CATALOG.map((b) => {
       const meta = COURSE_CATALOG[b.courseCode];
+      const isScratch = meta.track === "scratch";
       return `
-        <div class="card">
-          <span class="card-badge">${b.batchId} • Max 5 Students</span>
-          <h3>${meta.name}</h3>
-          <p><strong>Batch:</strong> ${b.label}</p>
-          <p><strong>Course Lab:</strong> ${LAB_LABELS[meta.labType]}</p>
-          <button type="button" class="ctrl-btn" onclick="goToBatchLive('${b.batchId}')">Open Batch Live Class →</button>
+        <div class="batch-card ${isScratch ? "course-card--scratch" : ""}">
+          <div>
+            <div class="batch-top-row">
+              <span class="course-tag ${isScratch ? "scratch-tag" : ""}" style="margin-bottom:0;">${meta.code} • ${b.batchId}</span>
+              <span class="muted" style="font-size:11.5px; font-weight:600;">5 Seats</span>
+            </div>
+            <h4 style="margin-top:10px; font-size:17px;">${meta.name}</h4>
+          </div>
+
+          <div class="batch-meta-chips">
+            <span class="meta-chip">${b.label.replace(/\s*\(.*?\)/, "")}</span>
+            <span class="meta-chip">${LAB_LABELS[meta.labType]}</span>
+          </div>
+
+          <button type="button" class="btn btn-outline batch-launch-btn" onclick="goToBatchLive('${b.batchId}')">
+            ▶ Enter Classroom
+          </button>
         </div>
       `;
     }).join("");
     return;
   }
 
-  // Student view: clean course cards without batch clutter
   container.innerHTML = appState.allowedCodes
     .map((code) => {
       const meta = COURSE_CATALOG[code];
-      const matchedIds =
-        appState.student
-          ? appState.student.allIds.filter((id) => extractCourseCode(id) === code).join(", ")
-          : meta.code;
+      const isScratch = meta.track === "scratch";
+      const matchedIds = appState.student
+        ? appState.student.allIds.filter((id) => extractCourseCode(id) === code).join(", ")
+        : meta.code;
 
       return `
-        <div class="card">
-          <span class="card-badge">${meta.code}</span>
-          <h3>${meta.name}</h3>
-          <p><strong>Enrolled ID:</strong> ${matchedIds || meta.code}</p>
-          <p><strong>Course Lab:</strong> ${LAB_LABELS[meta.labType]}</p>
-          <button type="button" class="ctrl-btn" onclick="goToCourseLive('${code}')">Open Live Class →</button>
+        <div class="batch-card ${isScratch ? "course-card--scratch" : ""}">
+          <div>
+            <div class="batch-top-row">
+              <span class="course-tag ${isScratch ? "scratch-tag" : ""}" style="margin-bottom:0;">${meta.code}</span>
+              <span class="muted" style="font-size:11.5px; font-weight:600;">ID: ${matchedIds || meta.code}</span>
+            </div>
+            <h4 style="margin-top:10px; font-size:17px;">${meta.name}</h4>
+          </div>
+
+          <div class="batch-meta-chips">
+            <span class="meta-chip">${LAB_LABELS[meta.labType]}</span>
+          </div>
+
+          <button type="button" class="btn btn-primary batch-launch-btn" onclick="goToCourseLive('${code}')">
+            ▶ Enter Classroom
+          </button>
         </div>
       `;
     })
@@ -793,7 +831,7 @@ function updateLiveRoomDisplay(code, batchId) {
     document.getElementById("activeCourseLinkBadge").textContent = `Isolated Room: ${resolvedBatch.roomSlug}`;
     document.getElementById("spotlightBadge").textContent = `● HOST SPOTLIGHT • ${resolvedBatch.batchId}`;
     document.getElementById("liveCourseCodeTag").textContent = resolvedBatch.batchId;
-    avatarEl.textContent = appState.hostName.charAt(0).toUpperCase() || "G";
+    avatarEl.textContent = appState.hostName.charAt(0).toUpperCase() || "K";
     instEl.textContent = `${appState.hostName} • ${resolvedBatch.label}`;
     hintEl.textContent = `Isolated room for ${resolvedBatch.label}. Other batches will not merge here.`;
   } else {
@@ -841,34 +879,34 @@ function openLiveLabSplit(labType) {
   const selectedLab = labType || document.getElementById("liveLabDropdown")?.value || "python";
   appState.splitOpen = true;
 
-  document.getElementById("liveStageContainer").classList.add("split-active");
-  document.getElementById("liveSplitLabPane").style.display = "block";
-  document.getElementById("liveLabBtn").classList.add("active-btn");
+  document.getElementById("classroomShell")?.classList.add("panel-open");
+  document.getElementById("liveSplitLabPane")?.classList.remove("hidden");
+  document.getElementById("liveLabBtn")?.classList.add("active-btn");
 
-  document.getElementById("splitLabTitle").textContent = `Live Lab — ${LAB_LABELS[selectedLab] || "Lab"} (60%)`;
+  document.getElementById("splitLabTitle").textContent = `Live Lab — ${LAB_LABELS[selectedLab] || "Lab"}`;
 
   const noAccess = document.getElementById("splitNoAccessBox");
   const pyArea = document.getElementById("splitPythonArea");
   const scArea = document.getElementById("splitScratchArea");
   const exArea = document.getElementById("splitExtraArea");
 
-  pyArea.style.display = "none";
-  scArea.style.display = "none";
-  exArea.style.display = "none";
+  pyArea.classList.add("hidden");
+  scArea.classList.add("hidden");
+  exArea.classList.add("hidden");
 
   if (!isLabAllowedForUser(selectedLab)) {
-    noAccess.style.display = "block";
+    noAccess.classList.remove("hidden");
     return;
   }
-  noAccess.style.display = "none";
+  noAccess.classList.add("hidden");
 
   if (selectedLab === "python") {
-    pyArea.style.display = "block";
+    pyArea.classList.remove("hidden");
   } else if (selectedLab === "scratch") {
-    scArea.style.display = "block";
+    scArea.classList.remove("hidden");
     drawCanvasSprite("splitScratchCanvas");
   } else {
-    exArea.style.display = "block";
+    exArea.classList.remove("hidden");
     document.getElementById("splitExtraTitle").textContent = LAB_LABELS[selectedLab];
     document.getElementById("splitExtraDesc").textContent = `${LAB_LABELS[selectedLab]} active.`;
   }
@@ -876,9 +914,8 @@ function openLiveLabSplit(labType) {
 
 function closeLiveLabSplit() {
   appState.splitOpen = false;
-  document.getElementById("liveStageContainer")?.classList.remove("split-active");
-  const pane = document.getElementById("liveSplitLabPane");
-  if (pane) pane.style.display = "none";
+  document.getElementById("classroomShell")?.classList.remove("panel-open");
+  document.getElementById("liveSplitLabPane")?.classList.add("hidden");
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
@@ -893,14 +930,14 @@ function renderAssignmentsForCourse(code) {
   const allowedArea = document.getElementById("assignmentAllowedArea");
 
   if (!isCourseAllowed) {
-    if (noAccessBox) noAccessBox.style.display = "block";
-    if (allowedArea) allowedArea.style.display = "none";
+    noAccessBox?.classList.remove("hidden");
+    allowedArea?.classList.add("hidden");
     renderBesideAssignmentLab(meta.labType);
     return;
   }
 
-  if (noAccessBox) noAccessBox.style.display = "none";
-  if (allowedArea) allowedArea.style.display = "block";
+  noAccessBox?.classList.add("hidden");
+  allowedArea?.classList.remove("hidden");
   renderBesideAssignmentLab(meta.labType);
 
   const hintEl = document.getElementById("assignmentSelectHint");
@@ -914,7 +951,7 @@ function renderAssignmentsForCourse(code) {
   listContainer.innerHTML = meta.assignments
     .map(
       (a, idx) => `
-      <button type="button" class="assign-item-pill" onclick="openSingleAssignment('${clean}', ${idx})">
+      <button type="button" class="btn btn-outline full-width" style="justify-content:space-between;" onclick="openSingleAssignment('${clean}', ${idx})">
         <span>📝 ${a.label}</span>
         <span>Open →</span>
       </button>
@@ -937,13 +974,12 @@ window.openSingleAssignment = function (courseCode, assignIndex) {
 
   document.getElementById("expandedAssignTitle").textContent = `${meta.name} — ${assignObj.label}`;
   document.getElementById("expandedAssignQuestion").textContent = assignObj.question;
-  document.getElementById("expandedAssignmentDetailCard").style.display = "block";
+  document.getElementById("expandedAssignmentDetailCard")?.classList.remove("hidden");
 };
 
 function closeExpandedAssignment() {
   appState.selectedAssignment = null;
-  const card = document.getElementById("expandedAssignmentDetailCard");
-  if (card) card.style.display = "none";
+  document.getElementById("expandedAssignmentDetailCard")?.classList.add("hidden");
 }
 
 function renderBesideAssignmentLab(labMode) {
@@ -961,23 +997,23 @@ function renderBesideAssignmentLab(labMode) {
   const scBox = document.getElementById("besideScratchLab");
   const exBox = document.getElementById("besideExtraLab");
 
-  pyBox.style.display = "none";
-  scBox.style.display = "none";
-  exBox.style.display = "none";
+  pyBox.classList.add("hidden");
+  scBox.classList.add("hidden");
+  exBox.classList.add("hidden");
 
   if (!isLabAllowedForUser(selectedLab)) {
-    noAccess.style.display = "block";
+    noAccess.classList.remove("hidden");
     return;
   }
-  noAccess.style.display = "none";
+  noAccess.classList.add("hidden");
 
   if (selectedLab === "scratch") {
-    scBox.style.display = "block";
+    scBox.classList.remove("hidden");
     drawCanvasSprite("besideScratchCanvas");
   } else if (selectedLab === "python") {
-    pyBox.style.display = "block";
+    pyBox.classList.remove("hidden");
   } else {
-    exBox.style.display = "block";
+    exBox.classList.remove("hidden");
     document.getElementById("besideExtraTitle").textContent = LAB_LABELS[selectedLab] || "Simulator";
     document.getElementById("besideExtraDesc").textContent = `${LAB_LABELS[selectedLab] || "Simulator"} active.`;
   }
@@ -988,7 +1024,7 @@ function handleNotebookPhotoChange(e) {
   const preview = document.getElementById("notebookPhotoPreview");
   if (!file) {
     appState.uploadedImageDataUrl = "";
-    if (preview) preview.style.display = "none";
+    preview?.classList.add("hidden");
     return;
   }
   const reader = new FileReader();
@@ -996,7 +1032,7 @@ function handleNotebookPhotoChange(e) {
     appState.uploadedImageDataUrl = String(reader.result || "");
     if (preview) {
       preview.src = appState.uploadedImageDataUrl;
-      preview.style.display = "block";
+      preview.classList.remove("hidden");
     }
   };
   reader.readAsDataURL(file);
@@ -1005,19 +1041,19 @@ function handleNotebookPhotoChange(e) {
 function handleAssignmentSubmit() {
   const msgEl = document.getElementById("assignmentSubmitMsg");
   if (appState.role !== "student" || !appState.student) {
-    msgEl.style.color = "#b91c1c";
+    msgEl.style.color = "#dc2626";
     msgEl.textContent = "Login as a Student to submit assignments.";
     return;
   }
   if (!appState.selectedAssignment) {
-    msgEl.style.color = "#b91c1c";
+    msgEl.style.color = "#dc2626";
     msgEl.textContent = "Please click Assignment 1 or 2 first.";
     return;
   }
 
   const notesText = (document.getElementById("assignmentNotesInput")?.value || "").trim();
   if (!appState.uploadedImageDataUrl && !notesText) {
-    msgEl.style.color = "#b91c1c";
+    msgEl.style.color = "#dc2626";
     msgEl.textContent = "Please upload a notebook photo or write answer notes.";
     return;
   }
@@ -1040,7 +1076,7 @@ function handleAssignmentSubmit() {
 
   document.getElementById("assignmentNotesInput").value = "";
   document.getElementById("notebookPhotoInput").value = "";
-  document.getElementById("notebookPhotoPreview").style.display = "none";
+  document.getElementById("notebookPhotoPreview")?.classList.add("hidden");
   appState.uploadedImageDataUrl = "";
 
   msgEl.style.color = "#15803d";
@@ -1087,8 +1123,8 @@ function renderSubmissionsTable() {
           ? `
             <div><strong>${s.hostResponse}</strong></div>
             <div style="display:flex; gap:6px; margin-top:6px;">
-              <input type="text" id="resp-input-${s.id}" placeholder="Write response..." style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;" />
-              <button type="button" class="ctrl-btn" onclick="updateHostResponse(${s.id})">Update</button>
+              <input type="text" id="resp-input-${s.id}" placeholder="Write response..." style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:4px; font-size:12px; margin:0;" />
+              <button type="button" class="btn btn-outline" onclick="updateHostResponse(${s.id})">Update</button>
             </div>
           `
           : `<span>${s.hostResponse}</span>`;
@@ -1106,7 +1142,6 @@ function renderSubmissionsTable() {
     .join("");
 }
 
-// Compact 720p Browser Recording (Auto-save to Drive deferred; downloads locally when stopped)
 function startCompactSessionRecording() {
   if (appState.role !== "host" || appState.recordingActive) return;
 
@@ -1123,7 +1158,7 @@ function startCompactSessionRecording() {
   const recBtn = document.getElementById("recordSessionBtn");
   if (recBtn) {
     recBtn.textContent = "■ Recording...";
-    recBtn.classList.add("active-btn");
+    recBtn.classList.add("ctrl-on");
   }
   updateRecordingReminderBanner();
 
@@ -1152,8 +1187,6 @@ async function finalizeRecordingLocal(batchMeta, linkName) {
     endMs: appState.recordingEndMs
   });
 
-  const statusMsg = document.getElementById("liveUploadStatusMsg");
-
   if (appState.mediaRecorder && appState.mediaRecorder.state !== "inactive") {
     await new Promise((resolve) => {
       appState.mediaRecorder.onstop = resolve;
@@ -1175,7 +1208,6 @@ async function finalizeRecordingLocal(batchMeta, linkName) {
     a.href = tempUrl;
     a.download = `${linkName.replace(/[^a-zA-Z0-9_-]/g, "_")}.webm`;
     a.click();
-    if (statusMsg) statusMsg.textContent = "Recording downloaded locally (Drive auto-save will be added later).";
   }
 
   return `https://drive.google.com/drive/folders/SkillConnect-${batchMeta.batchId}-${Date.now()}`;
@@ -1250,14 +1282,14 @@ function renderRecordingsTable() {
           <td>
             ${
               isActive
-                ? `<a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" style="color:#0b4a8b; font-weight:600;">▶ Open Recorded Session</a>`
+                ? `<a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" style="color:#0d47a1; font-weight:600;">▶ Open Recorded Session</a>`
                 : `<span style="color:#94a3b8;">Link Expired</span>`
             }
           </td>
           <td>
             <div style="display:flex; align-items:center; gap:6px;">
-              <input type="number" id="days-edit-${r.id}" min="1" max="365" value="${r.activeDays}" style="width:72px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:4px;" />
-              <button type="button" class="ctrl-btn" onclick="updateRecordingDays(${r.id})">Change Days</button>
+              <input type="number" id="days-edit-${r.id}" min="1" max="365" value="${r.activeDays}" style="width:72px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:4px; margin:0;" />
+              <button type="button" class="btn btn-outline" onclick="updateRecordingDays(${r.id})">Change Days</button>
             </div>
             <small style="color:#64748b;">Valid till: ${expiryDate}</small>
           </td>
@@ -1278,11 +1310,11 @@ function activateWorkspaceTab(tabId) {
     appState.inLiveClass = false;
   }
 
-  document.querySelectorAll("#workspaceTabs .ws-tab").forEach((btn) => {
+  document.querySelectorAll("#workspaceTabs .dash-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.wstab === tabId);
   });
   document.querySelectorAll(".ws-panel").forEach((panel) => {
-    panel.style.display = panel.id === tabId ? "block" : "none";
+    panel.classList.toggle("hidden", panel.id !== tabId);
   });
 
   if (tabId === "liveClassTab") {
@@ -1315,9 +1347,9 @@ function attachHostStream(stream, isScreen = false) {
   const ph = document.getElementById("stagePlaceholder");
   v.srcObject = stream;
   v.muted = true;
-  v.style.display = "block";
+  v.classList.remove("hidden");
   v.play().catch(() => {});
-  ph.style.display = "none";
+  ph.classList.add("hidden");
 
   const bMeta = getBatchMeta(appState.activeBatchId);
 
@@ -1344,9 +1376,9 @@ function connectStudentPeer(roomSlug) {
       const sv = document.getElementById("studentLiveVideo");
       const ph = document.getElementById("stagePlaceholder");
       sv.srcObject = remoteStream;
-      sv.style.display = "block";
+      sv.classList.remove("hidden");
       sv.play().catch(() => {});
-      ph.style.display = "none";
+      ph.classList.add("hidden");
     });
   });
 }
@@ -1354,22 +1386,22 @@ function connectStudentPeer(roomSlug) {
 function setMediaButtonColor(btnId, isOn, onLabel, offLabel) {
   const btn = document.getElementById(btnId);
   if (!btn) return;
-  btn.classList.remove("media-on-btn", "media-off-btn");
+  btn.classList.remove("ctrl-on", "ctrl-off");
   if (isOn) {
     btn.textContent = onLabel;
-    btn.classList.add("media-on-btn");
+    btn.classList.add("ctrl-on");
   } else {
     btn.textContent = offLabel;
-    btn.classList.add("media-off-btn");
+    btn.classList.add("ctrl-off");
   }
 }
 
 async function toggleFullScreenStage() {
   const stageBox = document.getElementById("liveVideoStageBox");
   const videoEl =
-    document.getElementById("hostLiveVideo")?.style.display === "block"
+    !document.getElementById("hostLiveVideo")?.classList.contains("hidden")
       ? document.getElementById("hostLiveVideo")
-      : document.getElementById("studentLiveVideo")?.style.display === "block"
+      : !document.getElementById("studentLiveVideo")?.classList.contains("hidden")
       ? document.getElementById("studentLiveVideo")
       : stageBox;
 
@@ -1411,7 +1443,7 @@ function drawCanvasSprite(canvasId) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#f97316";
+  ctx.fillStyle = "#ea580c";
   ctx.beginPath();
   const yPos = Math.floor(canvas.height / 2);
   const safeX = Math.min(appState.spriteX, canvas.width - 36);
@@ -1490,7 +1522,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("exitPortalBtn")?.addEventListener("click", handleExitPortal);
 
-  document.querySelectorAll("#workspaceTabs .ws-tab").forEach((btn) => {
+  document.querySelectorAll("#workspaceTabs .dash-tab").forEach((btn) => {
     btn.addEventListener("click", () => activateWorkspaceTab(btn.dataset.wstab));
   });
 
@@ -1504,6 +1536,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("closeSplitLabBtn")?.addEventListener("click", closeLiveLabSplit);
   document.getElementById("fullscreenVideoBtn")?.addEventListener("click", toggleFullScreenStage);
+
+  document.getElementById("toggleParticipantsBtn")?.addEventListener("click", () => {
+    const drawer = document.getElementById("participantsDrawer");
+    const listEl = document.getElementById("participantsListContainer");
+    if (!drawer) return;
+    drawer.classList.toggle("hidden");
+    if (listEl) {
+      const batchStudents = STUDENT_ROSTER.filter((s) => s.batchId === appState.activeBatchId);
+      listEl.innerHTML = batchStudents.length
+        ? batchStudents
+            .map(
+              (s) => `
+              <div class="participant-row">
+                <span><strong>${s.name}</strong> <span class="reg-badge">${s.id}</span></span>
+                <span class="muted">${appState.role === "host" ? s.batchId : "Connected"}</span>
+              </div>
+            `
+            )
+            .join("")
+        : `<p class="muted">No active batch list.</p>`;
+    }
+  });
+  document.getElementById("closeDrawerBtn")?.addEventListener("click", () => {
+    document.getElementById("participantsDrawer")?.classList.add("hidden");
+  });
 
   document.getElementById("assignmentCourseDropdown")?.addEventListener("change", (e) => {
     renderAssignmentsForCourse(e.target.value);
@@ -1569,7 +1626,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const recBtn = document.getElementById("recordSessionBtn");
       if (recBtn) {
         recBtn.textContent = "● Record Session";
-        recBtn.classList.remove("active-btn");
+        recBtn.classList.remove("ctrl-on");
       }
       updateRecordingReminderBanner();
     }
@@ -1585,8 +1642,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const sv = document.getElementById("studentLiveVideo");
       const ph = document.getElementById("stagePlaceholder");
-      if (sv) sv.style.display = "none";
-      if (ph) ph.style.display = "block";
+      if (sv) sv.classList.add("hidden");
+      if (ph) ph.classList.remove("hidden");
       return;
     }
 
@@ -1612,14 +1669,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const recBtn = document.getElementById("recordSessionBtn");
     if (recBtn) {
       recBtn.textContent = "● Record Session";
-      recBtn.classList.remove("active-btn");
+      recBtn.classList.remove("ctrl-on");
     }
     updateRecordingReminderBanner();
 
     const v = document.getElementById("hostLiveVideo");
     const ph = document.getElementById("stagePlaceholder");
-    if (v) v.style.display = "none";
-    if (ph) ph.style.display = "block";
+    if (v) v.classList.add("hidden");
+    if (ph) ph.classList.remove("hidden");
 
     if (appState.role === "host") {
       addOrSaveRecordingLink({ linkName: defaultName, driveUrl: finalDriveLink, days: 7 });
@@ -1640,7 +1697,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const statusEl = document.getElementById("recStatusMsg");
 
     if (!name.trim() || !url.trim()) {
-      statusEl.style.color = "#b91c1c";
+      statusEl.style.color = "#dc2626";
       statusEl.textContent = "Please enter both Link Name and Google Drive video link.";
       return;
     }
