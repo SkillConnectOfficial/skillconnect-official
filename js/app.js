@@ -416,17 +416,24 @@ const questState = {
   currentLevel: 1,
   unlockedLevel: 1,
   completedLevels: [],
-  uploadedLevels: []
+  uploadedLevels: [],
+  justJumpedToLevel: null
 };
 
-const dogShortLines = [
-  "Do your assignment!",
-  "Try new code!",
+const dogGreetings = [
+  "Woof! Do your assignment!",
+  "Try new code in the Lab!",
   "You've got this!"
 ];
 
+const dogReplies = {
+  assign: "🐶 Complete this level & blast to open the upload box!",
+  code: "🐶 Run the code on the right and try a new line!",
+  motivate: "🐶 One step at a time — you're doing great!"
+};
+
 let spokenOnceKeys = new Set();
-let dogClickIndex = 0;
+let dogTapCount = 0;
 let openHostWeekIndex = null;
 let pyodidePromise = null;
 
@@ -1254,35 +1261,36 @@ function closeLiveLabSplit() {
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
-function showDogLine(lineText) {
-  const bubble = document.getElementById("buddySpeechBubble");
-  const dogBtn = document.getElementById("gardenDogBtn");
-  if (!bubble) return;
+function openDogChat(lineText) {
+  const chatBox = document.getElementById("dogChatBox");
+  const lineEl = document.getElementById("dogChatLine");
+  if (!chatBox || !lineEl) return;
 
-  bubble.textContent = lineText;
-  bubble.classList.remove("hidden");
-  bubble.classList.remove("blaster-effect");
-  void bubble.offsetWidth;
-  bubble.classList.add("blaster-effect");
-
-  if (dogBtn) {
-    dogBtn.classList.remove("dog-bark-hop");
-    void dogBtn.offsetWidth;
-    dogBtn.classList.add("dog-bark-hop");
-  }
+  lineEl.textContent = lineText;
+  chatBox.classList.remove("hidden");
+  chatBox.classList.remove("blaster-effect");
+  void chatBox.offsetWidth;
+  chatBox.classList.add("blaster-effect");
 }
+
+window.handleBubbleDogClick = function (ev, lvlNum) {
+  if (ev) ev.stopPropagation();
+  const greet = dogGreetings[dogTapCount % dogGreetings.length];
+  dogTapCount += 1;
+  openDogChat(greet);
+  const dogEl = document.getElementById(`bubbleDog-${lvlNum}`);
+  if (dogEl) {
+    dogEl.classList.remove("jump-anim");
+    void dogEl.offsetWidth;
+    dogEl.classList.add("jump-anim");
+  }
+};
 
 function showBuddyOnceOnOpen(lvlNum) {
   const key = `${questState.courseCode}-L${lvlNum}`;
   if (spokenOnceKeys.has(key)) return;
   spokenOnceKeys.add(key);
-  showDogLine(dogShortLines[(lvlNum - 1) % dogShortLines.length]);
-}
-
-function handleGardenDogClick() {
-  const line = dogShortLines[dogClickIndex % dogShortLines.length];
-  dogClickIndex += 1;
-  showDogLine(line);
+  openDogChat(dogGreetings[(lvlNum - 1) % dogGreetings.length]);
 }
 
 function syncUploadVisibilityForCurrentLevel() {
@@ -1344,6 +1352,12 @@ function renderQuestMapAndLevel() {
           statusIcon = `L${n}`;
         }
 
+        const showDogHere = isActive || (!questState.levelOpened && n === 1);
+        const jumpCls = questState.justJumpedToLevel === n ? "jumper-dog-btn jump-anim" : "jumper-dog-btn";
+        const dogHtml = showDogHere
+          ? `<button type="button" id="bubbleDog-${n}" class="${jumpCls}" title="Click dog to talk!" onclick="handleBubbleDogClick(event, ${n})">🐶</button>`
+          : "";
+
         const connectorCls =
           idx < levels.length - 1
             ? `quest-dotted-connector ${questState.unlockedLevel > n ? "unlocked" : ""}`
@@ -1352,6 +1366,7 @@ function renderQuestMapAndLevel() {
 
         return `
           <div class="quest-node-wrap">
+            ${dogHtml}
             <button
               type="button"
               class="quest-bubble-btn ${stateClass}"
@@ -1367,6 +1382,8 @@ function renderQuestMapAndLevel() {
       })
       .join("");
   }
+
+  questState.justJumpedToLevel = null;
 
   if (!questState.levelOpened) {
     detailCard?.classList.add("hidden");
@@ -1414,6 +1431,7 @@ window.tryJumpToLevel = function (targetLvl) {
   if (lockMsg) lockMsg.textContent = "";
   questState.levelOpened = true;
   questState.currentLevel = targetLvl;
+  questState.justJumpedToLevel = targetLvl;
   document.getElementById("levelPushBanner")?.classList.add("hidden");
   showBuddyOnceOnOpen(targetLvl);
   renderQuestMapAndLevel();
@@ -1595,9 +1613,10 @@ function renderAssignmentsForCourse(code) {
   questState.unlockedLevel = 1;
   questState.completedLevels = [];
   questState.uploadedLevels = [];
+  questState.justJumpedToLevel = 1;
   spokenOnceKeys.clear();
 
-  document.getElementById("buddySpeechBubble")?.classList.add("hidden");
+  document.getElementById("dogChatBox")?.classList.add("hidden");
   document.getElementById("levelPushBanner")?.classList.add("hidden");
   document.getElementById("goodProgrammerBanner")?.classList.add("hidden");
   const lockMsg = document.getElementById("questLockStatusMsg");
@@ -2209,7 +2228,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("assignmentCourseDropdown")?.addEventListener("change", (e) => {
     renderAssignmentsForCourse(e.target.value);
   });
-  document.getElementById("gardenDogBtn")?.addEventListener("click", handleGardenDogClick);
+  document.getElementById("closeDogChatBtn")?.addEventListener("click", () => {
+    document.getElementById("dogChatBox")?.classList.add("hidden");
+  });
+  document.querySelectorAll(".dog-reply-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.reply;
+      openDogChat(dogReplies[key] || dogGreetings[0]);
+    });
+  });
   document.getElementById("completeCurrentLevelBtn")?.addEventListener("click", handleCompleteLevelBlast);
   document.getElementById("besideLabDropdown")?.addEventListener("change", (e) => {
     renderBesideAssignmentLab(e.target.value);
