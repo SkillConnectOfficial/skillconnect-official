@@ -416,17 +416,17 @@ const questState = {
   currentLevel: 1,
   unlockedLevel: 1,
   completedLevels: [],
-  uploadedLevels: [],
-  justJumpedToLevel: null
+  uploadedLevels: []
 };
 
-const buddyOnceLines = [
+const dogShortLines = [
   "Do your assignment!",
   "Try new code!",
   "You've got this!"
 ];
 
 let spokenOnceKeys = new Set();
+let dogClickIndex = 0;
 let openHostWeekIndex = null;
 let pyodidePromise = null;
 
@@ -1254,24 +1254,35 @@ function closeLiveLabSplit() {
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
-function getBuddyEmoji() {
-  return document.getElementById("jumperBuddySelect")?.value || "🐶";
+function showDogLine(lineText) {
+  const bubble = document.getElementById("buddySpeechBubble");
+  const dogBtn = document.getElementById("gardenDogBtn");
+  if (!bubble) return;
+
+  bubble.textContent = lineText;
+  bubble.classList.remove("hidden");
+  bubble.classList.remove("blaster-effect");
+  void bubble.offsetWidth;
+  bubble.classList.add("blaster-effect");
+
+  if (dogBtn) {
+    dogBtn.classList.remove("dog-bark-hop");
+    void dogBtn.offsetWidth;
+    dogBtn.classList.add("dog-bark-hop");
+  }
 }
 
 function showBuddyOnceOnOpen(lvlNum) {
   const key = `${questState.courseCode}-L${lvlNum}`;
   if (spokenOnceKeys.has(key)) return;
   spokenOnceKeys.add(key);
+  showDogLine(dogShortLines[(lvlNum - 1) % dogShortLines.length]);
+}
 
-  const bubble = document.getElementById("buddySpeechBubble");
-  if (!bubble) return;
-
-  const phrase = buddyOnceLines[(lvlNum - 1) % buddyOnceLines.length];
-  bubble.textContent = `${getBuddyEmoji()} ${phrase}`;
-  bubble.classList.remove("hidden");
-  bubble.classList.remove("blaster-effect");
-  void bubble.offsetWidth;
-  bubble.classList.add("blaster-effect");
+function handleGardenDogClick() {
+  const line = dogShortLines[dogClickIndex % dogShortLines.length];
+  dogClickIndex += 1;
+  showDogLine(line);
 }
 
 function syncUploadVisibilityForCurrentLevel() {
@@ -1312,8 +1323,6 @@ function renderQuestMapAndLevel() {
     courseLabelEl.textContent = `${meta.name} — Level Map`;
   }
 
-  const buddy = getBuddyEmoji();
-
   if (pathEl) {
     pathEl.innerHTML = levels
       .map((lvlObj, idx) => {
@@ -1335,10 +1344,6 @@ function renderQuestMapAndLevel() {
           statusIcon = `L${n}`;
         }
 
-        const showBuddyHere = isActive || (!questState.levelOpened && n === 1);
-        const jumpCls = questState.justJumpedToLevel === n ? "jumper-pet jump-anim" : "jumper-pet";
-        const jumperHtml = showBuddyHere ? `<span class="${jumpCls}" aria-hidden="true">${buddy}</span>` : "";
-
         const connectorCls =
           idx < levels.length - 1
             ? `quest-dotted-connector ${questState.unlockedLevel > n ? "unlocked" : ""}`
@@ -1347,7 +1352,6 @@ function renderQuestMapAndLevel() {
 
         return `
           <div class="quest-node-wrap">
-            ${jumperHtml}
             <button
               type="button"
               class="quest-bubble-btn ${stateClass}"
@@ -1363,8 +1367,6 @@ function renderQuestMapAndLevel() {
       })
       .join("");
   }
-
-  questState.justJumpedToLevel = null;
 
   if (!questState.levelOpened) {
     detailCard?.classList.add("hidden");
@@ -1405,14 +1407,13 @@ window.tryJumpToLevel = function (targetLvl) {
   if (targetLvl > questState.unlockedLevel) {
     if (lockMsg) {
       lockMsg.style.color = "#9a3412";
-      lockMsg.textContent = `🔒 Finish & upload Level ${targetLvl - 1} first before ${getBuddyEmoji()} can open Level ${targetLvl}!`;
+      lockMsg.textContent = `🔒 Finish & upload Level ${targetLvl - 1} first before opening Level ${targetLvl}!`;
     }
     return;
   }
   if (lockMsg) lockMsg.textContent = "";
   questState.levelOpened = true;
   questState.currentLevel = targetLvl;
-  questState.justJumpedToLevel = targetLvl;
   document.getElementById("levelPushBanner")?.classList.add("hidden");
   showBuddyOnceOnOpen(targetLvl);
   renderQuestMapAndLevel();
@@ -1594,7 +1595,6 @@ function renderAssignmentsForCourse(code) {
   questState.unlockedLevel = 1;
   questState.completedLevels = [];
   questState.uploadedLevels = [];
-  questState.justJumpedToLevel = 1;
   spokenOnceKeys.clear();
 
   document.getElementById("buddySpeechBubble")?.classList.add("hidden");
@@ -2209,10 +2209,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("assignmentCourseDropdown")?.addEventListener("change", (e) => {
     renderAssignmentsForCourse(e.target.value);
   });
-  document.getElementById("jumperBuddySelect")?.addEventListener("change", () => {
-    questState.justJumpedToLevel = questState.currentLevel;
-    renderQuestMapAndLevel();
-  });
+  document.getElementById("gardenDogBtn")?.addEventListener("click", handleGardenDogClick);
   document.getElementById("completeCurrentLevelBtn")?.addEventListener("click", handleCompleteLevelBlast);
   document.getElementById("besideLabDropdown")?.addEventListener("change", (e) => {
     renderBesideAssignmentLab(e.target.value);
