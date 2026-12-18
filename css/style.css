@@ -646,7 +646,7 @@ body {
   animation: blasterBurstAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE COUNT */
+/* HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE COUNT PANEL */
 .host-assign-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;

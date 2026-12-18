@@ -8,7 +8,7 @@ const COURSE_CATALOG = {
     labType: "computer",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Identify computer parts (hardware & software)",
       "Organize files, folders & typing controls",
@@ -42,7 +42,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Write Python print, input & variable scripts",
       "Draw shapes & patterns using Python Turtle",
@@ -76,7 +76,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Use if/elif/else decisions, for & while loops",
       "Store data using lists and dictionaries",
@@ -110,7 +110,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Read/write files, CSV surveys & high scores",
       "Build interactive 2D games in Pygame Zero",
@@ -144,7 +144,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Animate sprites using motion, looks & sound",
       "Use repeat & forever loops smoothly",
@@ -178,7 +178,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Add variables, scores, timers & lives to games",
       "Create clones, power-ups & multi-level mazes",
@@ -212,7 +212,7 @@ const COURSE_CATALOG = {
     labType: "ai",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Write clear prompts: Role, Task, Context, Format, Tone",
       "Fact-check AI answers, spot bias & hallucinations",
@@ -246,7 +246,7 @@ const COURSE_CATALOG = {
     labType: "iot",
     duration: "8 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Apply Sense, Think, Act & Communicate loop",
       "Read sensors & build if-then rules in simulators",
@@ -280,7 +280,7 @@ const COURSE_CATALOG = {
     labType: "robotics",
     duration: "10 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Program precise motion, turns & distance sensors",
       "Build obstacle-avoiding & line-following robots",
@@ -314,7 +314,7 @@ const COURSE_CATALOG = {
     labType: "elec",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "[https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80)",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Build series & parallel circuits in PhET safely",
       "Understand voltage, current, resistance & safety rules",
@@ -1854,7 +1854,7 @@ async function finalizeRecordingLocal(batchMeta, linkName) {
     a.click();
   }
 
-  return `[https://drive.google.com/drive/folders/SkillConnect-$](https://drive.google.com/drive/folders/SkillConnect-$){batchMeta.batchId}-${Date.now()}`;
+  return `https://drive.google.com/drive/folders/SkillConnect-${batchMeta.batchId}-${Date.now()}`;
 }
 
 function addOrSaveRecordingLink({ linkName, driveUrl, days }) {
@@ -2300,7 +2300,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cMeta = COURSE_CATALOG[bMeta.courseCode] || COURSE_CATALOG.PE;
     const defaultName = `${cMeta.name} (${bMeta.batchId}) — ${getTodayDateStr()}`;
 
-    let finalDriveLink = `[https://drive.google.com/drive/folders/SkillConnect-$](https://drive.google.com/drive/folders/SkillConnect-$){bMeta.batchId}-${Date.now()}`;
+    let finalDriveLink = `https://drive.google.com/drive/folders/SkillConnect-${bMeta.batchId}-${Date.now()}`;
     if (wasRecording) {
       finalDriveLink = await finalizeRecordingLocal(bMeta, defaultName);
     }
