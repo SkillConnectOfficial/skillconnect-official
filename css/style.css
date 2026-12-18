@@ -254,12 +254,11 @@ body {
   font-size: 13px;
 }
 
-/* BALANCED COMPACT COURSE & BATCH CARDS */
+/* UNIFORM CLEAN DARK FULL-IMAGE COURSE CARDS */
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 380px));
-  gap: 18px;
-  justify-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
 }
 
 .card {
@@ -271,31 +270,73 @@ body {
 
 .batch-card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
+  overflow: hidden;
+  min-height: 250px;
+  background: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid var(--primary);
   border-radius: 16px;
   padding: 20px;
+  color: #f8fafc;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.batch-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.72;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.batch-card::after,
+.batch-card.track-computer::after,
+.batch-card.track-python::after,
+.batch-card.track-scratch::after,
+.batch-card.course-card--scratch::after,
+.batch-card.track-ai::after,
+.batch-card.track-iot::after,
+.batch-card.track-robotics::after,
+.batch-card.track-elec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(15, 23, 42, 0.68) 55%,
+    rgba(15, 23, 42, 0.42) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
 .batch-card:hover {
   transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 12px 24px rgba(12, 35, 64, 0.08);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
 }
 
-.batch-card.course-card--scratch {
-  border-top-color: var(--scratch-orange);
+.batch-card:hover .batch-card-bg {
+  transform: scale(1.04);
+  opacity: 0.84;
 }
 
-.batch-card.course-card--scratch:hover {
-  border-color: var(--scratch-orange);
-  box-shadow: 0 12px 24px rgba(234, 88, 12, 0.08);
+.batch-card > *:not(.batch-card-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+.batch-card h4 {
+  color: #ffffff;
 }
 
 .batch-top-row {
@@ -305,41 +346,69 @@ body {
   gap: 8px;
 }
 
-.batch-meta-chips {
+.batch-meta-chips,
+.batch-actions-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.meta-chip {
-  background: #f1f5f9;
-  color: #1e293b;
+.batch-card .meta-chip {
+  background: rgba(15, 23, 42, 0.62);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px;
 }
 
+.batch-card .duration-badge {
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.course-outcomes {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.course-outcomes li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.course-outcomes li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: #f8fafc;
+  font-weight: 800;
+}
+
 .batch-launch-btn {
-  align-self: flex-start;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border-radius: 10px;
   font-weight: 600;
 }
 
-.batch-card:hover .batch-launch-btn.btn-outline {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-}
-
-.batch-card.course-card--scratch:hover .batch-launch-btn.btn-outline {
-  background: var(--scratch-orange);
-  color: #ffffff;
-  border-color: var(--scratch-orange);
-}
-
-/* Python vs Scratch Track Badges */
+/* Track Pills */
 .course-tag {
   display: inline-block;
   background: var(--cyan-soft);
@@ -357,6 +426,293 @@ body {
   background: var(--scratch-soft);
   color: var(--scratch-orange);
   border: 1px solid var(--scratch-border);
+}
+
+.course-tag.tag-computer { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.course-tag.tag-ai       { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+.course-tag.tag-iot      { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+.course-tag.tag-robotics { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.course-tag.tag-elec     { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+/* GAMIFIED LEVEL MAP (CUTE BUDDY + STRICT LOCK + SPEECH + BLASTER) */
+.quest-map-card {
+  background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.quest-path-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 24px 0 10px;
+  padding: 6px 4px;
+}
+
+.quest-node-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 74px;
+}
+
+.jumper-pet {
+  position: absolute;
+  top: -33px;
+  font-size: 25px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.22));
+  z-index: 4;
+  pointer-events: none;
+}
+
+@keyframes buddyHop {
+  0%   { transform: translateY(-18px) scale(0.85); }
+  45%  { transform: translateY(2px) scale(1.12); }
+  75%  { transform: translateY(-7px) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.jumper-pet.jump-anim {
+  animation: buddyHop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quest-bubble-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.quest-bubble-btn:hover {
+  transform: scale(1.06);
+}
+
+.quest-bubble-btn.active {
+  border-color: var(--primary);
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.quest-bubble-btn.completed {
+  border-color: var(--success);
+  background: #dcfce7;
+  color: #166534;
+}
+
+.quest-bubble-btn.locked {
+  border-style: dashed;
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.quest-node-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.quest-dotted-connector {
+  flex: 1;
+  height: 0;
+  border-top: 3px dotted #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.quest-dotted-connector.unlocked {
+  border-top-color: #22c55e;
+}
+
+.buddy-speech-bubble {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.quest-task-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.assignment-question-box {
+  background: #ffffff;
+  border-left: 4px solid var(--primary);
+  border-top: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.assignment-question-label {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.assignment-question-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.58;
+  color: #0f172a;
+}
+
+.quest-push-box {
+  margin-top: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.upload-locked-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.good-programmer-card {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 2px solid #22c55e;
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #0f172a;
+}
+
+@keyframes blasterBurstAnim {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 16px rgba(234, 88, 12, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+  }
+}
+
+.blaster-effect {
+  animation: blasterBurstAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE COUNT */
+.host-assign-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.host-week-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.host-week-item.open {
+  border-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.host-week-header {
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.host-week-header:hover {
+  background: #f8fafc;
+}
+
+.host-week-accordion-body {
+  padding: 12px 15px 14px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.host-level-q-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-top: 8px;
+}
+
+.host-response-stat-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.host-response-big-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 6px 0 4px;
+}
+
+@media (max-width: 900px) {
+  .host-assign-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* CLEAN COMPACT LOGIN CARD */

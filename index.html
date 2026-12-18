@@ -1,580 +1,1108 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillConnect — Connecting Skills, Creating Futures</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-</head>
-<body>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --primary: #0d47a1;
+  --primary-dark: #0c2340;
+  --accent: #0284c7;
+  --scratch-orange: #ea580c;
+  --scratch-soft: #fff7ed;
+  --scratch-border: #fed7aa;
+  --cyan-soft: #e0f2fe;
+  --cyan-border: #bae6fd;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --warn-text: #92400e;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --radius: 14px;
+}
 
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="brand">
-      <button type="button" id="globalBackBtn" class="btn btn-outline" title="Back">←</button>
-      <div id="brandHomeBtn" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
-        <div style="width:48px; height:48px; border-radius:11px; background:#ffffff; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-          <img
-            src="logo.png"
-            alt="SkillConnect Logo"
-            style="width:100%; height:100%; object-fit:contain; transform:scale(1.9); transform-origin:center;"
-          />
-        </div>
-        <div>
-          <h1>SkillConnect</h1>
-          <p>Connecting Skills, Creating Futures</p>
-        </div>
-      </div>
-    </div>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
 
-    <nav id="publicNavMenu" style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary nav-link-btn" data-view="dashboardView">Dashboard</button>
-      <button type="button" class="btn btn-outline nav-link-btn" data-view="coursesView">Courses Offered</button>
-      <button type="button" class="btn btn-outline nav-link-btn" data-view="storesView">Stores</button>
-      <button type="button" class="btn btn-outline nav-link-btn" data-view="loginView">Login</button>
-    </nav>
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
 
-    <div class="nav-right">
-      <span id="portalStatusPill" class="badge-secure">🔒 Private Access Portal</span>
-      <button type="button" id="topLoginBtn" class="btn btn-primary">Portal Login</button>
-      <button type="button" id="exitPortalBtn" class="btn btn-danger hidden">Exit Portal</button>
-    </div>
-  </header>
+.hidden {
+  display: none !important;
+}
 
-  <main class="container">
+/* TOPBAR */
+.topbar {
+  background: var(--primary-dark);
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
 
-    <!-- 1. PUBLIC DASHBOARD -->
-    <section id="dashboardView" class="page-view">
-      <div class="hero-card hero-bg-banner">
-        <img
-          src="hero-bg.png"
-          alt="SkillConnect students and mentor learning coding and robotics"
-          class="hero-bg-img"
-        />
-        <div class="hero-bg-content">
-          <span class="pill">SkillConnect Official • Live Mentorship</span>
-          <h2>Your coding journey starts here, with real hands-on skills.</h2>
-          <p>
-            Join live interactive Python &amp; Scratch batches, practice in split-screen
-            coding labs, explore robotics &amp; maker kits in our store, and never miss a live
-            session again.
-          </p>
-          <button type="button" id="heroLoginBtn" class="hero-login-cta">
-            Student / Host Login →
-          </button>
-        </div>
-      </div>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 
-      <div class="section-head">
-        <h3>Available Programs</h3>
-        <span class="muted">Curriculum &amp; labs unlock after enrollment</span>
-      </div>
+.brand h1 {
+  font-size: 21px;
+  color: #f8fafc;
+  line-height: 1.2;
+}
 
-      <div class="course-grid">
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">PE • Python Track</span>
-            <h4>Python Explorers</h4>
-            <p class="muted" style="margin-top:6px;">Core Python logic, loops, functions, and interactive problem-solving projects.</p>
-          </div>
-          <div class="batch-meta-chips">
-            <span class="meta-chip">Python Compiler</span>
-          </div>
-        </div>
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">PG • Python Track</span>
-            <h4>Python Game Makers</h4>
-            <p class="muted" style="margin-top:6px;">Build 2D games, animations, and event-driven applications in Python.</p>
-          </div>
-          <div class="batch-meta-chips">
-            <span class="meta-chip">Python Compiler</span>
-          </div>
-        </div>
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">PB • Python Track</span>
-            <h4>Python Builders</h4>
-            <p class="muted" style="margin-top:6px;">Real-world Python automation, data structures, and applied mini-projects.</p>
-          </div>
-          <div class="batch-meta-chips">
-            <span class="meta-chip">Python Compiler</span>
-          </div>
-        </div>
-        <div class="batch-card course-card--scratch">
-          <div>
-            <span class="course-tag scratch-tag">SS &amp; SC • Scratch Track</span>
-            <h4>Scratch Starters &amp; Creators</h4>
-            <p class="muted" style="margin-top:6px;">Visual block coding, interactive storytelling, and creative game design.</p>
-          </div>
-          <div class="batch-meta-chips">
-            <span class="meta-chip">Scratch Simulator</span>
-          </div>
-        </div>
-      </div>
-    </section>
+.brand p {
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
 
-    <!-- 2. COURSES OFFERED -->
-    <section id="coursesView" class="page-view hidden">
-      <div class="section-head">
-        <h3>Courses Offered</h3>
-        <button type="button" class="btn btn-primary" id="coursesEnrollLoginBtn">Login to Access Course</button>
-      </div>
-      <div class="course-grid">
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">Python Track</span>
-            <h4>Python Explorers (PE)</h4>
-            <p class="muted" style="margin-top:6px;">Beginner-friendly structured coding foundation with live instructor guidance.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
-        </div>
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">Python Track</span>
-            <h4>Python Game Makers (PG)</h4>
-            <p class="muted" style="margin-top:6px;">Interactive game logic, scoring engines, and graphics programming.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
-        </div>
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">Python Track</span>
-            <h4>Python Builders (PB)</h4>
-            <p class="muted" style="margin-top:6px;">Intermediate problem solving, file handling, and project architecture.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Python Compiler</span></div>
-        </div>
-        <div class="batch-card course-card--scratch">
-          <div>
-            <span class="course-tag scratch-tag">Scratch Track</span>
-            <h4>Scratch Starters (SS) &amp; Creators (SC)</h4>
-            <p class="muted" style="margin-top:6px;">Sprite animation, logic blocks, and creative game building.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Scratch Simulator</span></div>
-        </div>
-      </div>
-    </section>
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    <!-- 3. STORES -->
-    <section id="storesView" class="page-view hidden">
-      <div class="section-head">
-        <h3>SkillConnect Kits &amp; Learning Store</h3>
-      </div>
-      <div class="course-grid">
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">Starter Kit</span>
-            <h4>Arduino &amp; Sensor Robotics Kit</h4>
-            <p class="muted" style="margin-top:6px;">Includes microcontroller board, breadboard, jumper wires, ultrasonic &amp; DHT sensors.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Hardware Lab Kit</span></div>
-        </div>
-        <div class="batch-card">
-          <div>
-            <span class="course-tag">IoT Kit</span>
-            <h4>ESP32 Smart IoT Builder Kit</h4>
-            <p class="muted" style="margin-top:6px;">Wi-Fi + Bluetooth microcontroller kit for cloud-connected IoT prototypes.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Wi-Fi &amp; BLE</span></div>
-        </div>
-        <div class="batch-card course-card--scratch">
-          <div>
-            <span class="course-tag scratch-tag">Workbook</span>
-            <h4>Python &amp; Scratch Practice Workbook</h4>
-            <p class="muted" style="margin-top:6px;">Step-by-step exercises, logic puzzles, and project blueprints.</p>
-          </div>
-          <div class="batch-meta-chips"><span class="meta-chip">Guided Exercises</span></div>
-        </div>
-      </div>
-    </section>
+.badge-secure {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
 
-    <!-- 4. CLEAN FOCUSED LOGIN VIEW -->
-    <section id="loginView" class="page-view hidden">
-      <div class="login-compact-card">
-        <div class="modal-head" style="margin-bottom:6px;">
-          <h3>SkillConnect Portal Login</h3>
-        </div>
-        <p class="hint" style="margin-bottom:16px;">Choose Student Login or Host Login below</p>
+/* BUTTONS */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
 
-        <div class="role-tabs">
-          <button type="button" id="chooseStudentBtn" class="role-tab active">🎓 Student Login</button>
-          <button type="button" id="chooseHostBtn" class="role-tab">👑 Host Login</button>
-        </div>
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
 
-        <div id="studentLoginPanel">
-          <label for="studentCourseIdInput">Enrolled Course ID / Register Number</label>
-          <input type="text" id="studentCourseIdInput" placeholder="e.g. PE001 or PE006" autocomplete="off" />
-          <button type="button" id="studentLoginSubmitBtn" class="btn btn-primary full-width">
-            Verify &amp; Open Student Workspace
-          </button>
-        </div>
+.btn-primary:hover {
+  background: #1565c0;
+}
 
-        <div id="hostLoginPanel" class="hidden">
-          <label for="hostNameInput">Host Name</label>
-          <input type="text" id="hostNameInput" placeholder="Enter Host Name (e.g. Keerthana)" autocomplete="off" />
-          <label for="hostPasscodeInput">Host Passcode</label>
-          <input type="password" id="hostPasscodeInput" placeholder="Enter Host Passcode" />
-          <button type="button" id="hostLoginSubmitBtn" class="btn btn-primary full-width">
-            Enter Host Classroom Studio
-          </button>
-        </div>
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
 
-        <p id="loginStatusMsg" style="font-size:13px; font-weight:600; margin-top:12px; min-height:18px;"></p>
-      </div>
-    </section>
+.btn-outline:hover {
+  background: #f8fafc;
+}
 
-    <!-- 5. WORKSPACE VIEW -->
-    <section id="workspaceView" class="page-view hidden">
-      <div class="workspace-topbar-row">
-        <div class="dash-tabs" id="workspaceTabs" style="margin-bottom:0;">
-          <button type="button" class="dash-tab active" data-wstab="enrolledCoursesTab" id="firstCourseTabBtn">Enrolled Courses</button>
-          <button type="button" class="dash-tab" data-wstab="liveClassTab">Live Class</button>
-          <button type="button" class="dash-tab" data-wstab="assignmentsTab">Assignments</button>
-          <button type="button" class="dash-tab" data-wstab="labTab">Lab</button>
-          <button type="button" class="dash-tab host-only-tab hidden" data-wstab="attendanceTab">Attendance Sheet</button>
-          <button type="button" class="dash-tab host-only-tab hidden" data-wstab="recordingTab">Recording Details</button>
-        </div>
+.btn-success {
+  background: var(--success);
+  color: #ffffff;
+}
 
-        <span id="studentProfileChip" class="badge-secure hidden">👤 Student</span>
-      </div>
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
 
-      <!-- TAB 1: ENROLLED COURSES -->
-      <div id="enrolledCoursesTab" class="ws-panel">
-        <div class="card">
-          <div class="section-head" style="flex-wrap:wrap; gap:12px;">
-            <div>
-              <h3 id="wsCoursesHeading">Enrolled Courses</h3>
-              <p class="muted" id="wsCoursesSub" style="margin-top:4px;">Details of courses you are enrolled in.</p>
-            </div>
-            <div id="workspaceSummaryBadges" class="ws-summary-pills"></div>
-          </div>
-          <div id="enrolledCourseCards" class="course-grid" style="margin-top:16px;"></div>
-        </div>
-      </div>
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 14.5px;
+}
 
-      <!-- TAB 2: LIVE CLASS -->
-      <div id="liveClassTab" class="ws-panel hidden">
-        <div class="card">
-          <div class="section-head">
-            <strong id="liveRoomTitle" style="font-size:16px;">Active Classroom: Python Explorers</strong>
-            <span id="liveClockBadge" class="badge-secure">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
-          </div>
+.full-width {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
 
-          <div id="hostRecordingReminder" class="recording-reminder hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <span id="recordingReminderText">⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.</span>
-            <button type="button" id="bannerStartRecBtn" class="btn btn-primary">● Start Recording Now</button>
-          </div>
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--muted);
+}
 
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:16px;">
-            <label for="liveCourseDropdown" id="liveCourseSelectLabel" style="margin:0;">Enrolled Course:</label>
-            <select id="liveCourseDropdown" style="width:auto; margin:0;"></select>
-            <button type="button" id="openSelectedLiveBtn" class="btn btn-primary">▶ Open Live Class</button>
+/* CONTAINER & BLENDED HERO BANNER */
+.container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 24px;
+}
 
-            <label for="liveLabDropdown" style="margin:0 0 0 6px;">Lab:</label>
-            <select id="liveLabDropdown" style="width:auto; margin:0;">
-              <option value="python">Python Compiler</option>
-              <option value="scratch">Scratch Simulator</option>
-              <option value="iot">IoT / Arduino Simulator</option>
-              <option value="robotics">Robotics Simulator</option>
-            </select>
-            <button type="button" id="liveLabBtn" class="btn btn-outline">Lab</button>
-            <button type="button" id="toggleParticipantsBtn" class="btn btn-outline">👥 Participants</button>
+.hero-card.hero-bg-banner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0;
+  min-height: 410px;
+  background: #0c2340;
+  color: #f8fafc;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+}
 
-            <span id="activeCourseLinkBadge" style="font-size:12px; font-weight:600; color:var(--primary);"></span>
-          </div>
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
 
-          <div id="classroomShell" class="classroom-shell">
-            <div class="spotlight-stage" id="liveVideoStageBox">
-              <div class="stage-top">
-                <span id="spotlightBadge" class="live-pill">● LIVE CLASS • READY</span>
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <span id="liveCourseCodeTag" style="font-size:12px; color:#cbd5e1;">Room</span>
-                  <button type="button" id="fullscreenVideoBtn" class="ctrl-btn ctrl-neutral" style="padding:6px 12px;">⛶ Full Screen</button>
-                </div>
-              </div>
+.hero-card.hero-bg-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 35, 64, 0.94) 0%,
+    rgba(13, 71, 161, 0.84) 36%,
+    rgba(13, 71, 161, 0.28) 62%,
+    rgba(12, 35, 64, 0.06) 100%
+  );
+  z-index: 2;
+}
 
-              <video id="hostLiveVideo" autoplay playsinline muted class="hidden"></video>
-              <video id="studentLiveVideo" autoplay playsinline class="hidden"></video>
+.hero-bg-content {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+  padding: 40px 24px 40px 48px;
+}
 
-              <div id="stagePlaceholder" class="stage-center">
-                <div class="avatar-circle" id="stageAvatar">K</div>
-                <h3 id="stageInstructorName" style="color:#f8fafc; margin-bottom:6px;">Live Classroom</h3>
-                <p id="stageHintText" style="color:#cbd5e1; font-size:13px;">
-                  Click "Lab" to practice beside live class or "Full Screen" to expand video.
-                </p>
-              </div>
+.pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
 
-              <div class="meet-controls">
-                <button type="button" id="toggleMicBtn" class="ctrl-btn ctrl-off">🎤 Mic Off</button>
-                <button type="button" id="toggleCameraBtn" class="ctrl-btn ctrl-off">📷 Camera Off</button>
-                <button type="button" id="shareScreenBtn" class="ctrl-btn ctrl-neutral">🖥️ Share Screen</button>
-                <button type="button" id="recordSessionBtn" class="ctrl-btn ctrl-neutral host-only-ctrl">● Record Session</button>
-                <button type="button" id="endLiveClassBtn" class="ctrl-btn ctrl-neutral">⏹ End Live Class</button>
-              </div>
-            </div>
+.hero-bg-content h2 {
+  font-size: 34px;
+  line-height: 1.18;
+  margin: 14px 0 12px;
+  color: #ffffff;
+  font-weight: 800;
+}
 
-            <aside id="participantsDrawer" class="side-drawer hidden">
-              <div class="modal-head">
-                <h4>Batch Participants</h4>
-                <button type="button" id="closeDrawerBtn" class="icon-btn">✕</button>
-              </div>
-              <div id="participantsListContainer" style="overflow-y:auto; flex:1;"></div>
-            </aside>
+.hero-bg-content p {
+  color: #e0f2fe;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  font-size: 14.5px;
+}
 
-            <div id="liveSplitLabPane" class="card hidden">
-              <div class="modal-head">
-                <strong id="splitLabTitle">Live Lab</strong>
-                <button type="button" id="closeSplitLabBtn" class="btn btn-outline">✕ Close Lab</button>
-              </div>
+.hero-login-cta {
+  background: #ffffff;
+  color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(12, 35, 64, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
 
-              <div id="splitNoAccessBox" class="error-banner hidden">You have no access to this</div>
+.hero-login-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(12, 35, 64, 0.38);
+}
 
-              <div id="splitPythonArea" class="hidden">
-                <textarea id="splitPythonInput" class="code-editor" rows="7">print("Python Lab in Live Class")
-for i in range(1, 4):
-    print("Run:", i)</textarea>
-                <button type="button" id="runSplitPythonBtn" class="btn btn-success">▶ Run Python</button>
-                <pre id="splitPythonOutput" class="console-out">Output will appear here...</pre>
-              </div>
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
 
-              <div id="splitScratchArea" class="hidden">
-                <canvas id="splitScratchCanvas" width="460" height="200" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
-                <div style="display:flex; gap:8px; margin-top:10px;">
-                  <button type="button" id="splitScratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
-                  <button type="button" id="splitScratchResetBtn" class="btn btn-outline">Reset Sprite</button>
-                </div>
-              </div>
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
 
-              <div id="splitExtraArea" class="hidden card">
-                <h4 id="splitExtraTitle">Simulator</h4>
-                <p id="splitExtraDesc" class="muted" style="margin-top:6px;"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+/* UNIFORM CLEAN DARK FULL-IMAGE COURSE CARDS */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
 
-      <!-- TAB 3: ASSIGNMENTS -->
-      <div id="assignmentsTab" class="ws-panel hidden">
-        <div class="card">
-          <div class="section-head">
-            <h3>Course Assignments</h3>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <label for="assignmentCourseDropdown" style="margin:0;">Course:</label>
-              <select id="assignmentCourseDropdown" style="width:auto; margin:0;"></select>
-            </div>
-          </div>
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
 
-          <div class="course-grid" style="grid-template-columns: 1.15fr 0.85fr; align-items:start;">
-            <div>
-              <div id="assignmentNoAccessBox" class="error-banner hidden">You have no access</div>
+.batch-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
+  background: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid var(--primary);
+  border-radius: 16px;
+  padding: 20px;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-              <div id="assignmentAllowedArea">
-                <p id="assignmentSelectHint" class="muted"></p>
-                <div id="assignmentButtonsList" style="margin-top:10px;"></div>
+.batch-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.72;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
 
-                <div id="expandedAssignmentDetailCard" class="card hidden" style="margin-top:12px; background:#f8fafc;">
-                  <div class="modal-head">
-                    <strong id="expandedAssignTitle" style="color:var(--primary);">Assignment 1</strong>
-                    <button type="button" id="closeExpandedAssignBtn" class="btn btn-outline">✕ Close</button>
-                  </div>
-                  <p id="expandedAssignQuestion" style="margin-bottom:12px; font-size:14px;"></p>
+.batch-card::after,
+.batch-card.track-computer::after,
+.batch-card.track-python::after,
+.batch-card.track-scratch::after,
+.batch-card.course-card--scratch::after,
+.batch-card.track-ai::after,
+.batch-card.track-iot::after,
+.batch-card.track-robotics::after,
+.batch-card.track-elec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(15, 23, 42, 0.68) 55%,
+    rgba(15, 23, 42, 0.42) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
 
-                  <div id="studentSubmissionBox">
-                    <label for="notebookPhotoInput">Upload Notebook Photo / Image:</label>
-                    <input type="file" id="notebookPhotoInput" accept="image/*" />
-                    <img id="notebookPhotoPreview" class="hidden" style="max-width:220px; max-height:160px; border-radius:8px; margin-bottom:10px;" alt="Notebook preview" />
+.batch-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+}
 
-                    <label for="assignmentNotesInput">Answer / Notes (Optional):</label>
-                    <textarea id="assignmentNotesInput" rows="3" placeholder="Write your answer or notes..."></textarea>
+.batch-card:hover .batch-card-bg {
+  transform: scale(1.04);
+  opacity: 0.84;
+}
 
-                    <button type="button" id="submitAssignmentBtn" class="btn btn-primary full-width">Submit Assignment to Host</button>
-                    <p id="assignmentSubmitMsg" style="font-size:13px; font-weight:600; margin-top:8px; min-height:16px;"></p>
-                  </div>
-                </div>
-              </div>
+.batch-card > *:not(.batch-card-bg) {
+  position: relative;
+  z-index: 2;
+}
 
-              <div style="margin-top:18px;">
-                <h4>Submitted Responses</h4>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Student</th>
-                      <th>Course</th>
-                      <th>Assignment</th>
-                      <th>Notebook / Notes</th>
-                      <th>Host Response</th>
-                    </tr>
-                  </thead>
-                  <tbody id="submissionsTableBody"></tbody>
-                </table>
-              </div>
-            </div>
+.batch-card h4 {
+  color: #ffffff;
+}
 
-            <div class="card" style="background:#f8fafc;">
-              <div class="modal-head">
-                <strong>Lab</strong>
-                <select id="besideLabDropdown" style="width:auto; margin:0;">
-                  <option value="python">Python Compiler</option>
-                  <option value="scratch">Scratch Simulator</option>
-                  <option value="iot">IoT / Arduino Simulator</option>
-                  <option value="robotics">Robotics Simulator</option>
-                </select>
-              </div>
+.batch-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
 
-              <div id="besideNoAccessBox" class="error-banner hidden">You have no access to this</div>
+.batch-meta-chips,
+.batch-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 
-              <div id="besidePythonLab" class="hidden">
-                <textarea id="besidePythonInput" class="code-editor" rows="7">print("Assignment Practice Lab")
-for x in range(1, 4):
-    print("Value:", x)</textarea>
-                <button type="button" id="runBesidePythonBtn" class="btn btn-success">▶ Run Python</button>
-                <pre id="besidePythonOutput" class="console-out">Output will appear here...</pre>
-              </div>
+.batch-card .meta-chip {
+  background: rgba(15, 23, 42, 0.62);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
 
-              <div id="besideScratchLab" class="hidden">
-                <canvas id="besideScratchCanvas" width="400" height="190" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
-                <div style="display:flex; gap:8px; margin-top:10px;">
-                  <button type="button" id="besideScratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
-                  <button type="button" id="besideScratchResetBtn" class="btn btn-outline">Reset Sprite</button>
-                </div>
-              </div>
+.batch-card .duration-badge {
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 
-              <div id="besideExtraLab" class="hidden card">
-                <h4 id="besideExtraTitle">Simulator</h4>
-                <p id="besideExtraDesc" class="muted" style="margin-top:6px;"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+.course-outcomes {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 100%;
+}
 
-      <!-- TAB 4: LAB -->
-      <div id="labTab" class="ws-panel hidden">
-        <div class="card">
-          <div class="section-head">
-            <h3 id="labAccessHeading">Course Lab</h3>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <label for="labModeDropdown" style="margin:0;">Select Lab:</label>
-              <select id="labModeDropdown" style="width:auto; margin:0;">
-                <option value="python">Python Compiler</option>
-                <option value="scratch">Scratch Simulator</option>
-                <option value="iot">IoT / Arduino Simulator</option>
-                <option value="robotics">Robotics Simulator</option>
-              </select>
-            </div>
-          </div>
+.course-outcomes li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
 
-          <div id="labNoAccessBox" class="error-banner hidden">You have no access to this</div>
+.course-outcomes li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: #f8fafc;
+  font-weight: 800;
+}
 
-          <div id="mainPythonLab" class="lab-box">
-            <textarea id="pythonCodeInput" class="code-editor" rows="8">print("Hello SkillConnect!")
-for i in range(1, 4):
-    print("Step:", i)</textarea>
-            <button type="button" id="runPythonBtn" class="btn btn-success">▶ Run in Simulator / Compiler</button>
-            <pre id="pythonOutput" class="console-out">Ready to run Python Compiler...</pre>
-          </div>
+.batch-launch-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+}
 
-          <div id="mainScratchLab" class="hidden">
-            <canvas id="scratchCanvas" width="520" height="240" style="max-width:100%; border:1px solid var(--border); border-radius:10px; background:#ffffff;"></canvas>
-            <div style="display:flex; gap:8px; margin-top:10px;">
-              <button type="button" id="scratchMoveBtn" class="btn btn-outline">Move Sprite (+25)</button>
-              <button type="button" id="scratchResetBtn" class="btn btn-outline">Reset Sprite</button>
-            </div>
-          </div>
+/* Track Pills */
+.course-tag {
+  display: inline-block;
+  background: var(--cyan-soft);
+  color: var(--accent);
+  border: 1px solid var(--cyan-border);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
 
-          <div id="hostExtraLabNote" class="hidden card" style="margin-top:12px;">
-            <h4 id="extraLabTitle">Simulator Ready</h4>
-            <p id="extraLabDesc" class="muted" style="margin-top:6px;"></p>
-          </div>
-        </div>
-      </div>
+.course-tag.scratch-tag,
+.course-card--scratch .course-tag {
+  background: var(--scratch-soft);
+  color: var(--scratch-orange);
+  border: 1px solid var(--scratch-border);
+}
 
-      <!-- TAB 5: ATTENDANCE SHEET (Host Only) -->
-      <div id="attendanceTab" class="ws-panel hidden">
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <h3>Attendance Sheet</h3>
-              <p class="muted" style="margin-top:4px;">
-                Tracks Join Time, Leave Time, and active stay against Recording Duration (±10 min buffer). Click status to toggle <strong>P</strong> / <strong>Ab</strong>.
-              </p>
-            </div>
-            <span id="attendanceDateBadge" class="badge-secure"></span>
-          </div>
+.course-tag.tag-computer { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.course-tag.tag-ai       { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+.course-tag.tag-iot      { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+.course-tag.tag-robotics { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.course-tag.tag-elec     { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 
-          <table>
-            <thead>
-              <tr>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Batch (Host)</th>
-                <th>Join Time (IST)</th>
-                <th>Leave Time (IST)</th>
-                <th>Stay / Rec (mins)</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="attendanceTableBody"></tbody>
-          </table>
-        </div>
-      </div>
+/* GAMIFIED LEVEL MAP (CUTE BUDDY + STRICT LOCK + SPEECH + BLASTER) */
+.quest-map-card {
+  background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+  border: 1.5px solid #bbf7d0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
 
-      <!-- TAB 6: RECORDING DETAILS (Host Only) -->
-      <div id="recordingTab" class="ws-panel hidden">
-        <div class="card" style="max-width:680px;">
-          <h3>Set Timed Access Link for Recorded Class</h3>
-          <p class="muted" style="margin-top:4px; margin-bottom:14px;">
-            Save or manage recorded session links and active day durations below.
-          </p>
+.quest-path-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 24px 0 10px;
+  padding: 6px 4px;
+}
 
-          <label for="recLinkNameInput">Link Name</label>
-          <input type="text" id="recLinkNameInput" placeholder="e.g. Python Loops & Functions - Day 1" autocomplete="off" />
+.quest-node-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 74px;
+}
 
-          <label for="recDriveUrlInput">Recorded Video Link (Google Drive)</label>
-          <input type="url" id="recDriveUrlInput" placeholder="https://drive.google.com/..." autocomplete="off" />
+.jumper-pet {
+  position: absolute;
+  top: -33px;
+  font-size: 25px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.22));
+  z-index: 4;
+  pointer-events: none;
+}
 
-          <label for="recCustomDaysInput">Link Active Duration (Days)</label>
-          <div style="display:flex; gap:10px;">
-            <select id="recActiveDaysPreset" style="flex:1;">
-              <option value="1">1 Day</option>
-              <option value="2">2 Days</option>
-              <option value="3">3 Days</option>
-              <option value="7" selected>7 Days</option>
-              <option value="15">15 Days</option>
-              <option value="30">30 Days</option>
-            </select>
-            <input type="number" id="recCustomDaysInput" min="1" max="365" value="7" style="width:110px;" />
-          </div>
+@keyframes buddyHop {
+  0%   { transform: translateY(-18px) scale(0.85); }
+  45%  { transform: translateY(2px) scale(1.12); }
+  75%  { transform: translateY(-7px) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
 
-          <button type="button" id="activateRecordingLinkBtn" class="btn btn-primary full-width">
-            Activate Timed Replay Link
-          </button>
-          <p id="recStatusMsg" style="font-size:13px; font-weight:600; margin-top:8px; min-height:16px;"></p>
-        </div>
+.jumper-pet.jump-anim {
+  animation: buddyHop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        <div class="card" style="margin-top:16px;">
-          <h3>Generated &amp; Saved Recording Links</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Link Name</th>
-                <th>Drive / Replay Link</th>
-                <th>Active Days (Editable)</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="recordingsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
+.quest-bubble-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
 
-    </section>
-  </main>
+.quest-bubble-btn:hover {
+  transform: scale(1.06);
+}
 
-  <script src="js/app.js"></script>
-</body>
-</html>
+.quest-bubble-btn.active {
+  border-color: var(--primary);
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.quest-bubble-btn.completed {
+  border-color: var(--success);
+  background: #dcfce7;
+  color: #166534;
+}
+
+.quest-bubble-btn.locked {
+  border-style: dashed;
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.quest-node-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.quest-dotted-connector {
+  flex: 1;
+  height: 0;
+  border-top: 3px dotted #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.quest-dotted-connector.unlocked {
+  border-top-color: #22c55e;
+}
+
+.buddy-speech-bubble {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.quest-task-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.assignment-question-box {
+  background: #ffffff;
+  border-left: 4px solid var(--primary);
+  border-top: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.assignment-question-label {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.assignment-question-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.58;
+  color: #0f172a;
+}
+
+.quest-push-box {
+  margin-top: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.upload-locked-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.good-programmer-card {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 2px solid #22c55e;
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #0f172a;
+}
+
+@keyframes blasterBurstAnim {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 16px rgba(234, 88, 12, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+  }
+}
+
+.blaster-effect {
+  animation: blasterBurstAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE COUNT */
+.host-assign-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.host-week-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.host-week-item.open {
+  border-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.host-week-header {
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.host-week-header:hover {
+  background: #f8fafc;
+}
+
+.host-week-accordion-body {
+  padding: 12px 15px 14px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.host-level-q-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-top: 8px;
+}
+
+.host-response-stat-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.host-response-big-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 6px 0 4px;
+}
+
+@media (max-width: 900px) {
+  .host-assign-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CLEAN COMPACT LOGIN CARD */
+.login-compact-card {
+  max-width: 430px;
+  margin: 36px auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 10px 26px rgba(12, 35, 64, 0.07);
+}
+
+/* WORKSPACE TOPBAR & SUMMARY PILLS */
+.workspace-topbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.workspace-topbar-row .badge-secure {
+  background: var(--cyan-soft);
+  color: var(--primary);
+  border-color: var(--cyan-border);
+}
+
+.ws-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ws-stat-pill {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* WORKSPACE TABS */
+.dash-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dash-tab {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.16s ease;
+}
+
+.dash-tab:hover {
+  border-color: var(--accent);
+}
+
+.dash-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* LIVE CLASSROOM STAGE & COLLAPSIBLE SIDEBAR */
+.classroom-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  transition: all 0.25s ease;
+}
+
+.classroom-shell.panel-open {
+  grid-template-columns: 1fr 340px;
+}
+
+.spotlight-stage {
+  background: linear-gradient(145deg, #0b1e36 0%, #0c2340 65%, #0d47a1 100%);
+  border-radius: 18px;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: #f8fafc;
+  position: relative;
+}
+
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.live-pill {
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stage-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.avatar-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+#hostLiveVideo,
+#studentLiveVideo {
+  width: 100%;
+  max-height: 350px;
+  border-radius: 12px;
+  background: #000000;
+  object-fit: contain;
+}
+
+.meet-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+
+.ctrl-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-off {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.ctrl-on {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.ctrl-neutral {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.ctrl-neutral.active,
+.active-btn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.side-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 490px;
+}
+
+.participant-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reg-badge {
+  background: var(--cyan-soft);
+  color: var(--accent);
+  border: 1px solid var(--cyan-border);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+/* LAB & COMPILER */
+.lab-box {
+  background: #0b1e36;
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.code-editor {
+  width: 100%;
+  min-height: 170px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.console-out {
+  background: #020617;
+  color: #4ade80;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  min-height: 60px;
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+
+/* RECORDING REMINDER & STATUS BANNERS */
+.recording-reminder {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* TABLES, FORMS & MODALS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 6px 0 12px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.error-banner {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.role-tab {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.16s ease;
+}
+
+.role-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .classroom-shell.panel-open {
+    grid-template-columns: 1fr;
+  }
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-card.hero-bg-banner {
+    min-height: 360px;
+  }
+  .hero-bg-content {
+    padding: 28px 22px;
+  }
+  .hero-bg-content h2 {
+    font-size: 25px;
+  }
+  .hero-card.hero-bg-banner::after {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 35, 64, 0.9) 0%,
+      rgba(13, 71, 161, 0.65) 55%,
+      rgba(12, 35, 64, 0.25) 100%
+    );
+  }
+}
