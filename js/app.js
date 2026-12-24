@@ -1,3 +1,15 @@
+// =========================================================
+// GOOGLE SHEETS CSV INTEGRATION (SkillConnect Backend)
+// =========================================================
+const ADMISSION_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSh1PeR-ikDCZx4K3dpap2ZD4lriY39hijfinscZ7VVjv9CYjq2yit82WUGpX6Mk5Bk9dqxmengF8ST/pub?gid=969622715&single=true&output=csv";
+
+const VIDEO_LINKS_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPNPux_qVK3kGllnmGuyUrIsLsZQKgxloxHX2tE8W_VTekOTi6oRhxtN90HorggmYpiN23QinsyHwJ/pub?gid=0&single=true&output=csv";
+
+const LIVE_CLASS_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTUtKh7VA63yfsNBvGVd43mi_QTLK0HjVOn9J3GxOO5fbmvbdht0nsXYrBjosK1MBKDJju1h07koz51/pub?gid=0&single=true&output=csv";
+
 const HOST_PASSCODE = "SC-HOST-26";
 
 const COURSE_CATALOG = {
@@ -358,7 +370,7 @@ const BATCH_CATALOG = [
   { batchId: "EE-B1", courseCode: "EE", label: "EE - Batch 1 (5 Students)", roomSlug: "ee-b1" }
 ];
 
-// Each batch holds up to 5 students
+// Each batch holds up to 5 students (fallback if offline)
 const STUDENT_ROSTER = [
   { id: "PE001", regNo: "1", name: "Student A1", batchId: "PE-B1", enrolledIds: ["PE001"] },
   { id: "PE002", regNo: "2", name: "Student A2", batchId: "PE-B1", enrolledIds: ["PE002"] },
@@ -437,6 +449,115 @@ let dogTapCount = 0;
 let openHostWeekIndex = null;
 let pyodidePromise = null;
 
+// =========================================================
+// CSV PARSING & GOOGLE SHEETS SYNC HELPERS
+// =========================================================
+function parseCSVRow(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') inQuotes = !inQuotes;
+    else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else current += ch;
+  }
+  result.push(current.trim());
+  return result;
+}
+
+async function fetchSheetObjects(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const text = await res.text();
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) return [];
+    const headers = parseCSVRow(lines[0]);
+    return lines.slice(1).map((line) => {
+      const cols = parseCSVRow(line);
+      const obj = {};
+      headers.forEach((h, i) => (obj[h || `col_${i}`] = cols[i] || ""));
+      return obj;
+    });
+  } catch (err) {
+    console.warn("Google Sheet fetch skipped:", err);
+    return [];
+  }
+}
+
+async function fetchStudentFromSheet(rawId) {
+  const cleanId = String(rawId || "").trim().toUpperCase();
+  try {
+    const res = await fetch(ADMISSION_CSV_URL);
+    if (!res.ok) return null;
+    const csvText = await res.text();
+    const rows = csvText.split(/\r?\n/).slice(1).filter(Boolean);
+
+    for (const row of rows) {
+      const cols = parseCSVRow(row);
+      const regNo = cols[0] || "";
+      const studentName = cols[1] || "Student";
+      const studentId = (cols[2] || "").toUpperCase();
+      const enrolledCourses = cols[4] || "";
+
+      if (!studentId || studentId === "#N/A") continue;
+
+      if (studentId === cleanId || regNo.toUpperCase() === cleanId) {
+        const parsedCode = extractCourseCode(studentId) || "PE";
+        const batch = inferBatchForCodeAndNumber(parsedCode, studentId);
+        return {
+          studentName,
+          regNo: regNo || studentId,
+          batchId: batch.batchId,
+          allIds: enrolledCourses
+            ? enrolledCourses.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
+            : [studentId]
+        };
+      }
+    }
+    return null;
+  } catch (err) {
+    console.warn("Admission sheet unavailable, using local roster:", err);
+    return null;
+  }
+}
+
+async function syncVideoLinksFromSheet() {
+  const rows = await fetchSheetObjects(VIDEO_LINKS_CSV_URL);
+  if (!rows.length) return;
+  const existing = getStoredRecordings();
+  rows.forEach((r) => {
+    const name = r["Topic"] || r["Link Name"] || r["Course"] || Object.values(r)[0] || "";
+    const url = r["Video Link"] || r["Link"] || r["URL"] || Object.values(r)[1] || "";
+    if (name && url && !existing.some((e) => e.driveUrl === url)) {
+      addOrSaveRecordingLink({ linkName: name, driveUrl: url, days: 7 });
+    }
+  });
+}
+
+async function syncLiveClassInfoFromSheet(courseCode) {
+  const rows = await fetchSheetObjects(LIVE_CLASS_CSV_URL);
+  if (!rows.length) return;
+  const match = rows.find((r) =>
+    String(r["Course"] || r["Code"] || Object.values(r)[0] || "")
+      .toUpperCase()
+      .includes(String(courseCode || "").toUpperCase())
+  );
+  if (match) {
+    const badge = document.getElementById("activeCourseLinkBadge");
+    const statusText = match["Status"] || match["Timing"] || "Scheduled";
+    if (badge) {
+      badge.textContent = `Room: ${getBatchMeta(appState.activeBatchId).roomSlug} • ${statusText}`;
+    }
+  }
+}
+
+// =========================================================
+// CORE HELPERS
+// =========================================================
 function getTodayDateStr() {
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
@@ -786,7 +907,7 @@ function resolveStudentFromInput(rawInput) {
   return null;
 }
 
-function handleStudentLogin() {
+async function handleStudentLogin() {
   const rawId = (document.getElementById("studentCourseIdInput")?.value || "").trim().toUpperCase();
   const msgEl = document.getElementById("loginStatusMsg");
 
@@ -798,7 +919,14 @@ function handleStudentLogin() {
     return;
   }
 
-  const verified = resolveStudentFromInput(rawId);
+  if (msgEl) {
+    msgEl.style.color = "#0d47a1";
+    msgEl.textContent = "Verifying ID from SkillConnect Admission Sheet...";
+  }
+
+  const sheetStudent = await fetchStudentFromSheet(rawId);
+  const verified = sheetStudent || resolveStudentFromInput(rawId);
+
   if (!verified) {
     if (msgEl) {
       msgEl.style.color = "#dc2626";
@@ -817,6 +945,7 @@ function handleStudentLogin() {
   appState.activeBatchId = verified.batchId || inferBatchForCodeAndNumber(initialCode, firstId).batchId;
 
   ensureStudentLoginRow(appState.student);
+  syncVideoLinksFromSheet();
   enterWorkspace(initialCode, appState.activeBatchId);
 }
 
@@ -838,6 +967,7 @@ function handleHostLogin() {
   appState.student = null;
   appState.allowedCodes = Object.keys(COURSE_CATALOG);
   appState.activeBatchId = "PE-B1";
+  syncVideoLinksFromSheet();
   enterWorkspace("PE", "PE-B1");
 }
 
@@ -1185,6 +1315,8 @@ function updateLiveRoomDisplay(code, batchId) {
     instEl.textContent = `${meta.name} Live Classroom`;
     hintEl.textContent = `Joined ${meta.name}. Click "Lab" to open lab beside live class.`;
   }
+
+  syncLiveClassInfoFromSheet(cleanCode);
 }
 
 function openSelectedCourseLiveClass() {
@@ -2138,6 +2270,20 @@ function startIstClock() {
   setInterval(tick, 1000);
 }
 
+// =========================================================
+// LEGAL PAGES & FOOTER NAVIGATION
+// =========================================================
+function openLegalSection(legalKey = "privacy") {
+  showMainView("legalView");
+  document.querySelectorAll(".legal-tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.legal === legalKey);
+  });
+  document.querySelectorAll(".legal-panel").forEach((panel) => {
+    panel.classList.toggle("hidden", panel.id !== `legal-${legalKey}`);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 window.addEventListener("beforeunload", () => {
   if (appState.role === "student" && appState.student && appState.inLiveClass) {
     recordStudentLeaveLive(appState.student);
@@ -2148,6 +2294,21 @@ document.addEventListener("DOMContentLoaded", () => {
   startIstClock();
   setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
   setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
+
+  // Footer & Legal page listeners
+  document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+    btn.addEventListener("click", () => openLegalSection(btn.dataset.openLegal));
+  });
+  document.querySelectorAll(".legal-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => openLegalSection(btn.dataset.legal));
+  });
+  document.querySelectorAll(".legal-back-home").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (appState.role) showMainView("workspaceView");
+      else showMainView("dashboardView");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 
   document.getElementById("globalBackBtn")?.addEventListener("click", handleGlobalBack);
 
