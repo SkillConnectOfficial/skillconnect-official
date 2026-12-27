@@ -22,6 +22,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
+    labNote: "Lab Tip: Use print/variables in the browser lab; for Turtle or sound/mic tasks, use your fallback note or local Python editor.",
     outcomes: [
       "Write Python print, input & variable scripts",
       "Draw shapes & patterns using Python Turtle",
@@ -57,6 +58,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
+    labNote: "Lab Tip: Keep loops bounded with a clear exit condition and test short timers so browser tabs stay responsive.",
     outcomes: [
       "Use if/elif/else decisions, for & while loops",
       "Store data using lists and dictionaries",
@@ -92,6 +94,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
+    labNote: "Lab Tip: Browser memory resets on refresh — copy important output before closing, or use desktop editors for Pygame Zero/file tasks.",
     outcomes: [
       "Read/write files, CSV surveys & high scores",
       "Build interactive 2D games in Pygame Zero",
@@ -127,6 +130,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
+    labNote: "Lab Tip: Click the stage/green flag to enable audio; if mic or sound is unavailable, use speech/say blocks or movement steps.",
     outcomes: [
       "Animate sprites using motion, looks & sound",
       "Use repeat & forever loops smoothly",
@@ -162,6 +166,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
+    labNote: "Lab Tip: Use keyboard/mouse controls as a fallback whenever camera/mic permissions or online extensions are unavailable.",
     outcomes: [
       "Add variables, scores, timers & lives to games",
       "Create clones, power-ups & multi-level mazes",
@@ -273,6 +278,46 @@ let spokenOnceKeys = new Set();
 let dogTapCount = 0;
 let openHostWeekIndex = null;
 let pyodidePromise = null;
+
+// =========================================================
+// INTERACTIVE COURSE QUICK PREVIEW MODAL
+// =========================================================
+window.openCourseQuickPreview = function (code) {
+  const meta = COURSE_CATALOG[code];
+  const modal = document.getElementById("courseQuickModal");
+  if (!meta || !modal) return;
+
+  const badgeEl = document.getElementById("quickModalBadge");
+  const titleEl = document.getElementById("quickModalTitle");
+  const metaEl = document.getElementById("quickModalMeta");
+  const listEl = document.getElementById("quickModalOutcomes");
+  const noteEl = document.getElementById("quickModalLabNote");
+  const enrollBtn = document.getElementById("quickModalEnrollBtn");
+
+  if (badgeEl) {
+    badgeEl.textContent = `${meta.code} • ${meta.track === "scratch" ? "Scratch Track" : "Python Track"}`;
+  }
+  if (titleEl) titleEl.textContent = meta.name;
+  if (metaEl) metaEl.textContent = `${meta.duration} • ${meta.hours} • ${LAB_LABELS[meta.labType]}`;
+  if (listEl) {
+    listEl.innerHTML = (meta.outcomes || []).map((o) => `<li>${o}</li>`).join("");
+  }
+  if (noteEl) noteEl.textContent = meta.labNote || "";
+  if (enrollBtn) {
+    enrollBtn.onclick = () => {
+      closeCourseQuickPreview();
+      switchLoginRoleTab("student");
+      showMainView("loginView");
+    };
+  }
+
+  modal.classList.remove("hidden");
+};
+
+window.closeCourseQuickPreview = function (ev) {
+  if (ev && ev.target && ev.target.id !== "courseQuickModal") return;
+  document.getElementById("courseQuickModal")?.classList.add("hidden");
+};
 
 // =========================================================
 // CSV PARSING & GOOGLE SHEETS SYNC HELPERS
