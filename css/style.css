@@ -27,20 +27,49 @@
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Soft Playful Pastel Background */
 body {
   background:
     radial-gradient(circle at 8% 14%, #e0f2fe 0%, transparent 32%),
     radial-gradient(circle at 92% 16%, #fce7f3 0%, transparent 30%),
     radial-gradient(circle at 12% 86%, #dcfce7 0%, transparent 30%),
     radial-gradient(circle at 88% 84%, #fef3c7 0%, transparent 32%),
-    var(--bg);
+    #f8fafc;
   color: var(--text);
   min-height: 100vh;
 }
 
 .hidden {
   display: none !important;
+}
+
+/* OUTER PLAYFUL BORDER DOODLES */
+.doodle-border-layer {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.doodle-item {
+  position: absolute;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+}
+
+.doodle-top-left  { top: 18px;  left: 14px;  width: 46px; height: 46px; transform: rotate(-8deg); }
+.doodle-mid-left  { top: 43%;   left: 12px;  width: 44px; height: 44px; }
+.doodle-bot-left  { bottom: 24px; left: 14px; width: 48px; height: 48px; transform: rotate(6deg); }
+.doodle-top-right { top: 18px;  right: 14px; width: 46px; height: 46px; transform: rotate(10deg); }
+.doodle-mid-right { top: 45%;   right: 14px; width: 40px; height: 40px; transform: rotate(-8deg); }
+.doodle-bot-right { bottom: 24px; right: 14px; width: 50px; height: 50px; transform: rotate(-6deg); }
+
+@media (max-width: 1200px) {
+  .doodle-border-layer {
+    display: none;
+  }
 }
 
 /* TOPBAR */
@@ -161,9 +190,11 @@ body {
 
 /* CONTAINER & HERO BANNER */
 .container {
+  position: relative;
+  z-index: 2;
   max-width: 1340px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 24px 56px;
 }
 
 .hero-card.hero-bg-banner {
@@ -309,12 +340,11 @@ body {
   transform: translateY(-2px) scale(0.99);
 }
 
-.batch-card > *:not(.card-sticker) {
+.batch-card > *:not(.card-art-svg) {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
-/* Individual Card Themes */
 .batch-card.card-pe {
   background: linear-gradient(135deg, #f8fbff 0%, #e6f0ff 100%);
   color: #0f172a;
@@ -398,7 +428,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  max-width: 74%;
+  max-width: 72%;
 }
 
 .course-outcomes li {
@@ -452,20 +482,20 @@ body {
   transform: translateX(2px);
 }
 
-.card-sticker {
+.card-art-svg {
   position: absolute;
   right: 12px;
-  bottom: 10px;
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
+  bottom: 12px;
+  width: 98px;
+  height: 98px;
   pointer-events: none;
-  z-index: 1;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.batch-card:hover .card-sticker {
-  transform: scale(1.08) rotate(-3deg);
+.batch-card:hover .card-art-svg {
+  transform: scale(1.07) rotate(-2deg);
 }
 
 /* QUICK PREVIEW MODAL */
@@ -531,7 +561,7 @@ body {
   line-height: 1.5;
 }
 
-/* GAMIFIED LEVEL MAP + CLICKABLE DOG AT LEVEL BUBBLE + MINI CONVERSATION */
+/* GAMIFIED LEVEL MAP */
 .quest-map-card {
   background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
   border: 1.5px solid #bbf7d0;
@@ -1221,6 +1251,8 @@ label {
 
 /* SITE FOOTER & LEGAL PAGES */
 .site-footer {
+  position: relative;
+  z-index: 2;
   background: var(--primary-dark);
   color: #cbd5e1;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1360,6 +1392,9 @@ label {
 }
 
 @media (max-width: 900px) {
+  .container {
+    padding: 20px;
+  }
   .classroom-shell.panel-open {
     grid-template-columns: 1fr;
   }

@@ -18,7 +18,6 @@ const COURSE_CATALOG = {
     name: "Python Explorers",
     track: "python",
     cardClass: "card-pe",
-    sticker: "assets/python-explorers.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
@@ -54,7 +53,6 @@ const COURSE_CATALOG = {
     name: "Python Thinkers",
     track: "python",
     cardClass: "card-pt",
-    sticker: "assets/python-thinkers.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
@@ -90,7 +88,6 @@ const COURSE_CATALOG = {
     name: "Python Innovators",
     track: "python",
     cardClass: "card-pi",
-    sticker: "assets/python-innovators.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
@@ -126,7 +123,6 @@ const COURSE_CATALOG = {
     name: "Scratch Starters",
     track: "scratch",
     cardClass: "card-ss",
-    sticker: "assets/scratch-starters.png",
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
@@ -162,7 +158,6 @@ const COURSE_CATALOG = {
     name: "Scratch Innovators",
     track: "scratch",
     cardClass: "card-si",
-    sticker: "assets/scratch-innovators.png",
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
@@ -194,6 +189,68 @@ const COURSE_CATALOG = {
     ]
   }
 };
+
+function getCardIllustrationSvg(code) {
+  if (code === "PE") {
+    return `
+      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+        <path d="M18 76 C14 58, 28 48, 38 56 C48 64, 34 78, 48 82 C58 85, 62 72, 54 66" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+        <path d="M18 76 C14 58, 28 48, 38 56 C48 64, 34 78, 48 82 C58 85, 62 72, 54 66" stroke="#166534" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="53" cy="64" r="6" fill="#4ade80" stroke="#166534" stroke-width="2"/>
+        <circle cx="55" cy="62.5" r="1.4" fill="#0f172a"/>
+        <ellipse cx="78" cy="78" rx="18" ry="12" fill="#86efac" stroke="#166534" stroke-width="2.2"/>
+        <path d="M64 76 Q78 62 92 76 Z" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+        <circle cx="97" cy="79" r="5" fill="#86efac" stroke="#166534" stroke-width="2"/>
+      </svg>
+    `;
+  }
+  if (code === "PT") {
+    return `
+      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+        <polygon points="74,20 92,34 74,48 56,34" fill="#fde047" stroke="#1e1b4b" stroke-width="2.2"/>
+        <rect x="62" y="58" width="24" height="14" rx="4" fill="#93c5fd" stroke="#1e1b4b" stroke-width="2.2"/>
+        <rect x="62" y="80" width="24" height="14" rx="4" fill="#86efac" stroke="#1e1b4b" stroke-width="2.2"/>
+        <line x1="74" y1="48" x2="74" y2="58" stroke="#ffffff" stroke-width="2.4"/>
+        <line x1="74" y1="72" x2="74" y2="80" stroke="#ffffff" stroke-width="2.4"/>
+        <path d="M36 62 A15 15 0 1 1 48 74" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+  if (code === "PI") {
+    return `
+      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+        <circle cx="80" cy="40" r="13" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="80" cy="40" r="5" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+        <rect x="34" y="64" width="52" height="28" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>
+        <line x1="45" y1="78" x2="55" y2="78" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="50" y1="73" x2="50" y2="83" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="71" cy="75" r="3" fill="#fb7185"/>
+        <circle cx="78" cy="81" r="3" fill="#38bdf8"/>
+      </svg>
+    `;
+  }
+  if (code === "SS") {
+    return `
+      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+        <rect x="34" y="28" width="38" height="14" rx="5" fill="#60a5fa" stroke="#ffffff" stroke-width="2"/>
+        <rect x="34" y="45" width="30" height="14" rx="5" fill="#c084fc" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="78" cy="76" r="15" fill="#fde047" stroke="#7c2d12" stroke-width="2.2"/>
+        <polygon points="67,64 65,53 75,60" fill="#fde047" stroke="#7c2d12" stroke-width="2"/>
+        <polygon points="87,64 91,53 82,60" fill="#fde047" stroke="#7c2d12" stroke-width="2"/>
+        <circle cx="73" cy="74" r="2" fill="#7c2d12"/>
+        <circle cx="83" cy="74" r="2" fill="#7c2d12"/>
+      </svg>
+    `;
+  }
+  return `
+    <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+      <rect x="46" y="42" width="44" height="44" rx="8" fill="#fef3c7" stroke="#4c1d95" stroke-width="2.4"/>
+      <path d="M56 54 H78 V68 H64 V78 H80" stroke="#7e22ce" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="34" cy="48" r="10" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+      <circle cx="38" cy="68" r="10" fill="#fde047" stroke="#854d0e" stroke-width="2"/>
+    </svg>
+  `;
+}
 
 // Host-only 5-student batches for Python & Scratch courses (students never see batch labels)
 const BATCH_CATALOG = [
@@ -1071,7 +1128,7 @@ function renderEnrolledCourseCards() {
               ▶ Enter Classroom
             </button>
           </div>
-          <img class="card-sticker" src="${meta.sticker}" alt="" onerror="this.style.display='none'" />
+          ${getCardIllustrationSvg(meta.code)}
         </div>
       `;
     }).join("");
@@ -1105,7 +1162,7 @@ function renderEnrolledCourseCards() {
               📝 Assignments
             </button>
           </div>
-          <img class="card-sticker" src="${meta.sticker}" alt="" onerror="this.style.display='none'" />
+          ${getCardIllustrationSvg(meta.code)}
         </div>
       `;
     })
@@ -2131,11 +2188,18 @@ window.addEventListener("beforeunload", () => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".batch-card[onclick*=\"openCourseQuickPreview('\"]").forEach((card) => {
+    if (card.querySelector(".card-art-svg")) return;
+    const match = card.getAttribute("onclick")?.match(/openCourseQuickPreview\('([A-Z]+)'\)/);
+    if (match && match[1]) {
+      card.insertAdjacentHTML("beforeend", getCardIllustrationSvg(match[1]));
+    }
+  });
+
   startIstClock();
   setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
   setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
 
-  // Footer & Legal page listeners
   document.querySelectorAll("[data-open-legal]").forEach((btn) => {
     btn.addEventListener("click", () => openLegalSection(btn.dataset.openLegal));
   });
