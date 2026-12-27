@@ -193,7 +193,7 @@ const COURSE_CATALOG = {
 function getCardIllustrationSvg(code) {
   if (code === "PE") {
     return `
-      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+      <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
         <path d="M18 76 C14 58, 28 48, 38 56 C48 64, 34 78, 48 82 C58 85, 62 72, 54 66" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
         <path d="M18 76 C14 58, 28 48, 38 56 C48 64, 34 78, 48 82 C58 85, 62 72, 54 66" stroke="#166534" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="53" cy="64" r="6" fill="#4ade80" stroke="#166534" stroke-width="2"/>
@@ -206,7 +206,7 @@ function getCardIllustrationSvg(code) {
   }
   if (code === "PT") {
     return `
-      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+      <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
         <polygon points="74,20 92,34 74,48 56,34" fill="#fde047" stroke="#1e1b4b" stroke-width="2.2"/>
         <rect x="62" y="58" width="24" height="14" rx="4" fill="#93c5fd" stroke="#1e1b4b" stroke-width="2.2"/>
         <rect x="62" y="80" width="24" height="14" rx="4" fill="#86efac" stroke="#1e1b4b" stroke-width="2.2"/>
@@ -218,7 +218,7 @@ function getCardIllustrationSvg(code) {
   }
   if (code === "PI") {
     return `
-      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+      <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
         <circle cx="80" cy="40" r="13" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
         <circle cx="80" cy="40" r="5" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
         <rect x="34" y="64" width="52" height="28" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4"/>
@@ -231,7 +231,7 @@ function getCardIllustrationSvg(code) {
   }
   if (code === "SS") {
     return `
-      <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+      <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
         <rect x="34" y="28" width="38" height="14" rx="5" fill="#60a5fa" stroke="#ffffff" stroke-width="2"/>
         <rect x="34" y="45" width="30" height="14" rx="5" fill="#c084fc" stroke="#ffffff" stroke-width="2"/>
         <circle cx="78" cy="76" r="15" fill="#fde047" stroke="#7c2d12" stroke-width="2.2"/>
@@ -243,7 +243,7 @@ function getCardIllustrationSvg(code) {
     `;
   }
   return `
-    <svg class="card-art-svg" viewBox="0 0 110 110" fill="none">
+    <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
       <rect x="46" y="42" width="44" height="44" rx="8" fill="#fef3c7" stroke="#4c1d95" stroke-width="2.4"/>
       <path d="M56 54 H78 V68 H64 V78 H80" stroke="#7e22ce" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="34" cy="48" r="10" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
@@ -1114,7 +1114,7 @@ function renderEnrolledCourseCards() {
 
       return `
         <div class="batch-card ${meta.cardClass}">
-          <div>
+          <div class="card-text-col">
             <div class="batch-top-row">
               <span class="batch-pill">${meta.code} • ${b.batchId}</span>
               <span class="hrs-pill">${meta.hours || "26 Hrs"}</span>
@@ -1145,7 +1145,7 @@ function renderEnrolledCourseCards() {
 
       return `
         <div class="batch-card ${meta.cardClass}">
-          <div>
+          <div class="card-text-col">
             <div class="batch-top-row">
               <span class="batch-pill">${meta.code}</span>
               <span class="hrs-pill">${meta.hours || "26 Hrs"}</span>
@@ -2188,14 +2188,6 @@ window.addEventListener("beforeunload", () => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".batch-card[onclick*=\"openCourseQuickPreview('\"]").forEach((card) => {
-    if (card.querySelector(".card-art-svg")) return;
-    const match = card.getAttribute("onclick")?.match(/openCourseQuickPreview\('([A-Z]+)'\)/);
-    if (match && match[1]) {
-      card.insertAdjacentHTML("beforeend", getCardIllustrationSvg(match[1]));
-    }
-  });
-
   startIstClock();
   setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
   setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");

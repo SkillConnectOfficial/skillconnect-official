@@ -42,36 +42,6 @@ body {
   display: none !important;
 }
 
-/* OUTER PLAYFUL BORDER DOODLES */
-.doodle-border-layer {
-  position: fixed;
-  top: 72px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.doodle-item {
-  position: absolute;
-  opacity: 0.9;
-  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
-}
-
-.doodle-top-left  { top: 18px;  left: 14px;  width: 46px; height: 46px; transform: rotate(-8deg); }
-.doodle-mid-left  { top: 43%;   left: 12px;  width: 44px; height: 44px; }
-.doodle-bot-left  { bottom: 24px; left: 14px; width: 48px; height: 48px; transform: rotate(6deg); }
-.doodle-top-right { top: 18px;  right: 14px; width: 46px; height: 46px; transform: rotate(10deg); }
-.doodle-mid-right { top: 45%;   right: 14px; width: 40px; height: 40px; transform: rotate(-8deg); }
-.doodle-bot-right { bottom: 24px; right: 14px; width: 50px; height: 50px; transform: rotate(-6deg); }
-
-@media (max-width: 1200px) {
-  .doodle-border-layer {
-    display: none;
-  }
-}
-
 /* TOPBAR */
 .topbar {
   background: var(--primary-dark);
@@ -194,7 +164,7 @@ body {
   z-index: 2;
   max-width: 1340px;
   margin: 0 auto;
-  padding: 24px 56px;
+  padding: 24px;
 }
 
 .hero-card.hero-bg-banner {
@@ -332,15 +302,15 @@ body {
 }
 
 .batch-card:hover {
-  transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.14);
 }
 
 .batch-card:active {
-  transform: translateY(-2px) scale(0.99);
+  transform: translateY(-2px);
 }
 
-.batch-card > *:not(.card-art-svg) {
+.card-text-col {
   position: relative;
   z-index: 3;
 }
@@ -386,11 +356,6 @@ body {
   border-radius: 999px;
   letter-spacing: 0.2px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-  transition: transform 0.18s ease;
-}
-
-.batch-card:hover .batch-pill {
-  transform: translateY(-1px);
 }
 
 .card-pe .batch-pill { color: #1e3a8a; }
@@ -450,6 +415,8 @@ body {
 
 .batch-meta-chips,
 .batch-actions-row {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -482,20 +449,23 @@ body {
   transform: translateX(2px);
 }
 
-.card-art-svg {
+/* FIXED-SIZE RIGHT-SIDE STICKER SVG */
+.card-sticker-svg {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  width: 98px;
-  height: 98px;
+  width: 88px !important;
+  height: 88px !important;
+  max-width: 88px !important;
+  max-height: 88px !important;
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.batch-card:hover .card-art-svg {
-  transform: scale(1.07) rotate(-2deg);
+.batch-card:hover .card-sticker-svg {
+  transform: scale(1.06) rotate(-2deg);
 }
 
 /* QUICK PREVIEW MODAL */
@@ -1392,9 +1362,6 @@ label {
 }
 
 @media (max-width: 900px) {
-  .container {
-    padding: 20px;
-  }
   .classroom-shell.panel-open {
     grid-template-columns: 1fr;
   }
