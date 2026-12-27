@@ -13,48 +13,15 @@ const LIVE_CLASS_CSV_URL =
 const HOST_PASSCODE = "SC-HOST-26";
 
 const COURSE_CATALOG = {
-  BC: {
-    code: "BC",
-    name: "Basics of Computer",
-    track: "computer",
-    labType: "computer",
-    duration: "4 Weeks",
-    hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=600&q=80",
-    outcomes: [
-      "Identify computer parts (hardware & software)",
-      "Organize files, folders & typing controls",
-      "Follow safe online & password privacy habits"
-    ],
-    levels: [
-      {
-        level: 1,
-        title: "Level 1 Assignment: Computer Parts & Logic Steps",
-        prompt: "In your notebook, draw a computer and write 3 simple steps to organize your school folders cleanly.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
-      },
-      {
-        level: 2,
-        title: "Level 2 Assignment: Folder Naming & Typing Practice",
-        prompt: "Write 3 clean folder names for your subjects and practice typing neat notes in the practice area.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
-      },
-      {
-        level: 3,
-        title: "Level 3 Bonus Assignment: Smart Safety Checklist",
-        prompt: "Write 2 everyday safety habits for using computers and passwords, then upload your work!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
-      }
-    ]
-  },
   PE: {
     code: "PE",
     name: "Python Explorers",
     track: "python",
+    cardClass: "card-pe",
+    sticker: "assets/python-explorers.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Write Python print, input & variable scripts",
       "Draw shapes & patterns using Python Turtle",
@@ -85,10 +52,11 @@ const COURSE_CATALOG = {
     code: "PT",
     name: "Python Thinkers",
     track: "python",
+    cardClass: "card-pt",
+    sticker: "assets/python-thinkers.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Use if/elif/else decisions, for & while loops",
       "Store data using lists and dictionaries",
@@ -119,10 +87,11 @@ const COURSE_CATALOG = {
     code: "PI",
     name: "Python Innovators",
     track: "python",
+    cardClass: "card-pi",
+    sticker: "assets/python-innovators.png",
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Read/write files, CSV surveys & high scores",
       "Build interactive 2D games in Pygame Zero",
@@ -153,10 +122,11 @@ const COURSE_CATALOG = {
     code: "SS",
     name: "Scratch Starters",
     track: "scratch",
+    cardClass: "card-ss",
+    sticker: "assets/scratch-starters.png",
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Animate sprites using motion, looks & sound",
       "Use repeat & forever loops smoothly",
@@ -187,10 +157,11 @@ const COURSE_CATALOG = {
     code: "SI",
     name: "Scratch Innovators",
     track: "scratch",
+    cardClass: "card-si",
+    sticker: "assets/scratch-innovators.png",
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
     outcomes: [
       "Add variables, scores, timers & lives to games",
       "Create clones, power-ups & multi-level mazes",
@@ -216,158 +187,17 @@ const COURSE_CATALOG = {
         pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
       }
     ]
-  },
-  PR: {
-    code: "PR",
-    name: "Prompt Engineering (AI Literacy)",
-    track: "ai",
-    labType: "ai",
-    duration: "6 Weeks",
-    hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
-    outcomes: [
-      "Write clear prompts: Role, Task, Context, Format, Tone",
-      "Fact-check AI answers, spot bias & hallucinations",
-      "Protect privacy & build a safe AI helper playbook"
-    ],
-    levels: [
-      {
-        level: 1,
-        title: "Level 1 Assignment: Clear Prompt Writing (Notebook)",
-        prompt: "Write a clear prompt in your notebook with a clear role, task, and expected output format.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
-      },
-      {
-        level: 2,
-        title: "Level 2 Assignment: Accuracy & Clues Check",
-        prompt: "Write how you verify facts and check for missing details before trusting an answer.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
-      },
-      {
-        level: 3,
-        title: "Level 3 Bonus Assignment: Responsible AI Guide",
-        prompt: "Write 2 smart privacy and responsible-use rules and upload your work below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
-      }
-    ]
-  },
-  IO: {
-    code: "IO",
-    name: "IoT Basics",
-    track: "iot",
-    labType: "iot",
-    duration: "8 Weeks",
-    hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=600&q=80",
-    outcomes: [
-      "Apply Sense, Think, Act & Communicate loop",
-      "Read sensors & build if-then rules in simulators",
-      "Connect devices & display live data on dashboards"
-    ],
-    levels: [
-      {
-        level: 1,
-        title: "Level 1 Assignment: Smart Device Sketch (Notebook)",
-        prompt: "Draw a connected sensor idea in your notebook showing what it senses and what action happens.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
-      },
-      {
-        level: 2,
-        title: "Level 2 Assignment: Sensor Trigger Steps",
-        prompt: "Write the step-by-step trigger and response flow in your notes.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
-      },
-      {
-        level: 3,
-        title: "Level 3 Bonus Assignment: Live Dashboard View",
-        prompt: "Sketch or describe what status card you would show on a live dashboard, then upload below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
-      }
-    ]
-  },
-  RB: {
-    code: "RB",
-    name: "Robotics Basics",
-    track: "robotics",
-    labType: "robotics",
-    duration: "10 Weeks",
-    hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80",
-    outcomes: [
-      "Program precise motion, turns & distance sensors",
-      "Build obstacle-avoiding & line-following robots",
-      "Prototype levers, gears & complete a mission pitch"
-    ],
-    levels: [
-      {
-        level: 1,
-        title: "Level 1 Assignment: Robot Path Sketch (Notebook)",
-        prompt: "Draw a robot path in your notebook with turns, stops, and sensor check points.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
-      },
-      {
-        level: 2,
-        title: "Level 2 Assignment: Motion & Turn Sequence",
-        prompt: "Write out the movement and turning steps your robot follows to reach its target.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
-      },
-      {
-        level: 3,
-        title: "Level 3 Bonus Assignment: Mission Obstacle Twist",
-        prompt: "Add an obstacle-handling step to your robot plan and upload your work below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
-      }
-    ]
-  },
-  EE: {
-    code: "EE",
-    name: "Everyday Electricity",
-    track: "elec",
-    labType: "elec",
-    duration: "6 Weeks",
-    hours: "26 Hrs",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
-    outcomes: [
-      "Build series & parallel circuits in PhET safely",
-      "Understand voltage, current, resistance & safety rules",
-      "Audit home energy use & design a smart electric home"
-    ],
-    levels: [
-      {
-        level: 1,
-        title: "Level 1 Assignment: Circuit Loop Drawing (Notebook)",
-        prompt: "Draw a simple circuit loop in your notebook showing power source, switch, and load.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
-      },
-      {
-        level: 2,
-        title: "Level 2 Assignment: Safe Circuit & Switch Check",
-        prompt: "Write how a switch controls current safely and what to avoid around electricals.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
-      },
-      {
-        level: 3,
-        title: "Level 3 Bonus Assignment: Energy-Smart Idea",
-        prompt: "Write a practical way to save power at home and upload your work below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
-      }
-    ]
   }
 };
 
-// Host-only 5-student batches per course (students never see batch labels)
+// Host-only 5-student batches for Python & Scratch courses (students never see batch labels)
 const BATCH_CATALOG = [
-  { batchId: "BC-B1", courseCode: "BC", label: "BC - Batch 1 (5 Students)", roomSlug: "bc-b1" },
   { batchId: "PE-B1", courseCode: "PE", label: "PE - Batch 1 (5 Students)", roomSlug: "pe-b1" },
   { batchId: "PE-B2", courseCode: "PE", label: "PE - Batch 2 (5 Students)", roomSlug: "pe-b2" },
   { batchId: "PT-B1", courseCode: "PT", label: "PT - Batch 1 (5 Students)", roomSlug: "pt-b1" },
   { batchId: "PI-B1", courseCode: "PI", label: "PI - Batch 1 (5 Students)", roomSlug: "pi-b1" },
   { batchId: "SS-B1", courseCode: "SS", label: "SS - Batch 1 (5 Students)", roomSlug: "ss-b1" },
-  { batchId: "SI-B1", courseCode: "SI", label: "SI - Batch 1 (5 Students)", roomSlug: "si-b1" },
-  { batchId: "PR-B1", courseCode: "PR", label: "PR - Batch 1 (5 Students)", roomSlug: "pr-b1" },
-  { batchId: "IO-B1", courseCode: "IO", label: "IO - Batch 1 (5 Students)", roomSlug: "io-b1" },
-  { batchId: "RB-B1", courseCode: "RB", label: "RB - Batch 1 (5 Students)", roomSlug: "rb-b1" },
-  { batchId: "EE-B1", courseCode: "EE", label: "EE - Batch 1 (5 Students)", roomSlug: "ee-b1" }
+  { batchId: "SI-B1", courseCode: "SI", label: "SI - Batch 1 (5 Students)", roomSlug: "si-b1" }
 ];
 
 // Each batch holds up to 5 students (fallback if offline)
@@ -386,13 +216,8 @@ const STUDENT_ROSTER = [
 ];
 
 const LAB_LABELS = {
-  computer: "Digital Basics",
   python: "Python Compiler",
-  scratch: "Scratch Simulator",
-  ai: "AI Sandbox",
-  iot: "IoT / Arduino Simulator",
-  robotics: "Robotics Simulator",
-  elec: "Circuit Simulator"
+  scratch: "Scratch Simulator"
 };
 
 const appState = {
@@ -579,7 +404,7 @@ function formatIstTimeOnly(tsMs) {
 }
 
 function getBatchMeta(batchId) {
-  return BATCH_CATALOG.find((b) => b.batchId === batchId) || BATCH_CATALOG[1];
+  return BATCH_CATALOG.find((b) => b.batchId === batchId) || BATCH_CATALOG[0];
 }
 
 function inferBatchForCodeAndNumber(code, idStr) {
@@ -590,7 +415,7 @@ function inferBatchForCodeAndNumber(code, idStr) {
   return (
     BATCH_CATALOG.find((b) => b.batchId === candidateId) ||
     BATCH_CATALOG.find((b) => b.courseCode === code) ||
-    BATCH_CATALOG[1]
+    BATCH_CATALOG[0]
   );
 }
 
@@ -1085,7 +910,7 @@ function enterWorkspace(initialCode, initialBatchId) {
   } else {
     if (studentChip) studentChip.classList.add("hidden");
     if (statusPill) statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
-    document.getElementById("wsCoursesHeading").textContent = "All Courses & 5-Student Batches (Host View)";
+    document.getElementById("wsCoursesHeading").textContent = "Python & Scratch Batches (Host View)";
     document.getElementById("wsCoursesSub").textContent = "Each batch runs in an isolated classroom so concurrent sessions never merge.";
     if (summaryBadges) {
       summaryBadges.innerHTML = `
@@ -1123,11 +948,9 @@ function switchMainLab(mode) {
   const noAccessEl = document.getElementById("labNoAccessBox");
   const pyBox = document.getElementById("mainPythonLab");
   const scBox = document.getElementById("mainScratchLab");
-  const extraBox = document.getElementById("hostExtraLabNote");
 
   pyBox.classList.add("hidden");
   scBox.classList.add("hidden");
-  extraBox.classList.add("hidden");
 
   if (!allowed) {
     noAccessEl.classList.remove("hidden");
@@ -1135,15 +958,11 @@ function switchMainLab(mode) {
   }
   noAccessEl.classList.add("hidden");
 
-  if (mode === "python") {
-    pyBox.classList.remove("hidden");
-  } else if (mode === "scratch") {
+  if (mode === "scratch") {
     scBox.classList.remove("hidden");
     drawCanvasSprite("scratchCanvas");
   } else {
-    extraBox.classList.remove("hidden");
-    document.getElementById("extraLabTitle").textContent = LAB_LABELS[mode];
-    document.getElementById("extraLabDesc").textContent = `${LAB_LABELS[mode]} workspace active.`;
+    pyBox.classList.remove("hidden");
   }
 }
 
@@ -1184,16 +1003,6 @@ function renderEnrolledCourseCards() {
   const container = document.getElementById("enrolledCourseCards");
   if (!container) return;
 
-  const getTagClass = (track) => {
-    if (track === "scratch") return "scratch-tag";
-    if (track === "computer") return "tag-computer";
-    if (track === "ai") return "tag-ai";
-    if (track === "iot") return "tag-iot";
-    if (track === "robotics") return "tag-robotics";
-    if (track === "elec") return "tag-elec";
-    return "";
-  };
-
   if (appState.role === "host") {
     container.innerHTML = BATCH_CATALOG.map((b) => {
       const meta = COURSE_CATALOG[b.courseCode];
@@ -1202,14 +1011,13 @@ function renderEnrolledCourseCards() {
         .join("");
 
       return `
-        <div class="batch-card track-${meta.track}">
-          <img class="batch-card-bg" src="${meta.image}" alt="${meta.name}" />
+        <div class="batch-card ${meta.cardClass}">
           <div>
             <div class="batch-top-row">
-              <span class="course-tag ${getTagClass(meta.track)}" style="margin-bottom:0;">${meta.code} • ${b.batchId}</span>
-              <span class="duration-badge">${meta.hours || "26 Hrs"}</span>
+              <span class="batch-pill">${meta.code} • ${b.batchId}</span>
+              <span class="hrs-pill">${meta.hours || "26 Hrs"}</span>
             </div>
-            <h4 style="margin-top:10px; font-size:17px;">${meta.name}</h4>
+            <h4>${meta.name}</h4>
             <ul class="course-outcomes">${outcomesHtml}</ul>
           </div>
 
@@ -1218,6 +1026,7 @@ function renderEnrolledCourseCards() {
               ▶ Enter Classroom
             </button>
           </div>
+          <img class="card-sticker" src="${meta.sticker}" alt="" onerror="this.style.display='none'" />
         </div>
       `;
     }).join("");
@@ -1233,14 +1042,13 @@ function renderEnrolledCourseCards() {
         .join("");
 
       return `
-        <div class="batch-card track-${meta.track}">
-          <img class="batch-card-bg" src="${meta.image}" alt="${meta.name}" />
+        <div class="batch-card ${meta.cardClass}">
           <div>
             <div class="batch-top-row">
-              <span class="course-tag ${getTagClass(meta.track)}" style="margin-bottom:0;">${meta.code}</span>
-              <span class="duration-badge">${meta.hours || "26 Hrs"}</span>
+              <span class="batch-pill">${meta.code}</span>
+              <span class="hrs-pill">${meta.hours || "26 Hrs"}</span>
             </div>
-            <h4 style="margin-top:10px; font-size:17px;">${meta.name}</h4>
+            <h4>${meta.name}</h4>
             <ul class="course-outcomes">${outcomesHtml}</ul>
           </div>
 
@@ -1252,6 +1060,7 @@ function renderEnrolledCourseCards() {
               📝 Assignments
             </button>
           </div>
+          <img class="card-sticker" src="${meta.sticker}" alt="" onerror="this.style.display='none'" />
         </div>
       `;
     })
@@ -1362,11 +1171,9 @@ function openLiveLabSplit(labType) {
   const noAccess = document.getElementById("splitNoAccessBox");
   const pyArea = document.getElementById("splitPythonArea");
   const scArea = document.getElementById("splitScratchArea");
-  const exArea = document.getElementById("splitExtraArea");
 
   pyArea.classList.add("hidden");
   scArea.classList.add("hidden");
-  exArea.classList.add("hidden");
 
   if (!isLabAllowedForUser(selectedLab)) {
     noAccess.classList.remove("hidden");
@@ -1374,15 +1181,11 @@ function openLiveLabSplit(labType) {
   }
   noAccess.classList.add("hidden");
 
-  if (selectedLab === "python") {
-    pyArea.classList.remove("hidden");
-  } else if (selectedLab === "scratch") {
+  if (selectedLab === "scratch") {
     scArea.classList.remove("hidden");
     drawCanvasSprite("splitScratchCanvas");
   } else {
-    exArea.classList.remove("hidden");
-    document.getElementById("splitExtraTitle").textContent = LAB_LABELS[selectedLab];
-    document.getElementById("splitExtraDesc").textContent = `${LAB_LABELS[selectedLab]} active.`;
+    pyArea.classList.remove("hidden");
   }
 }
 
@@ -1550,7 +1353,6 @@ function renderQuestMapAndLevel() {
   }
 }
 
-// Strict lock: next level never opens until current level is completed & uploaded
 window.tryJumpToLevel = function (targetLvl) {
   const lockMsg = document.getElementById("questLockStatusMsg");
   if (targetLvl > questState.unlockedLevel) {
@@ -1600,7 +1402,6 @@ function handleCompleteLevelBlast() {
   renderQuestMapAndLevel();
 }
 
-// HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE SUMMARY
 function getWeekAssignmentsForCourse(code) {
   const meta = COURSE_CATALOG[code] || COURSE_CATALOG.PE;
   const l1 = meta.levels?.[0]?.prompt || "Notebook step-by-step task.";
@@ -1770,11 +1571,9 @@ function renderBesideAssignmentLab(labMode) {
   const noAccess = document.getElementById("besideNoAccessBox");
   const pyBox = document.getElementById("besidePythonLab");
   const scBox = document.getElementById("besideScratchLab");
-  const exBox = document.getElementById("besideExtraLab");
 
   pyBox.classList.add("hidden");
   scBox.classList.add("hidden");
-  exBox.classList.add("hidden");
 
   if (!isLabAllowedForUser(selectedLab)) {
     noAccess.classList.remove("hidden");
@@ -1785,12 +1584,8 @@ function renderBesideAssignmentLab(labMode) {
   if (selectedLab === "scratch") {
     scBox.classList.remove("hidden");
     drawCanvasSprite("besideScratchCanvas");
-  } else if (selectedLab === "python") {
-    pyBox.classList.remove("hidden");
   } else {
-    exBox.classList.remove("hidden");
-    document.getElementById("besideExtraTitle").textContent = LAB_LABELS[selectedLab] || "Simulator";
-    document.getElementById("besideExtraDesc").textContent = `${LAB_LABELS[selectedLab] || "Simulator"} active.`;
+    pyBox.classList.remove("hidden");
   }
 }
 

@@ -1,9 +1,9 @@
 :root {
-  --bg: #f4f7fb;
+  --bg: #f7f9fc;
   --surface: #ffffff;
-  --primary: #0d47a1;
+  --primary: #0f4c3a;
   --primary-dark: #0c2340;
-  --accent: #0284c7;
+  --accent: #0f766e;
   --scratch-orange: #ea580c;
   --scratch-soft: #fff7ed;
   --scratch-border: #fed7aa;
@@ -17,7 +17,7 @@
   --text: #0f172a;
   --muted: #475569;
   --border: #e2e8f0;
-  --radius: 14px;
+  --radius: 16px;
 }
 
 * {
@@ -27,8 +27,14 @@
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
+/* Soft Playful Pastel Background */
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 8% 14%, #e0f2fe 0%, transparent 32%),
+    radial-gradient(circle at 92% 16%, #fce7f3 0%, transparent 30%),
+    radial-gradient(circle at 12% 86%, #dcfce7 0%, transparent 30%),
+    radial-gradient(circle at 88% 84%, #fef3c7 0%, transparent 32%),
+    var(--bg);
   color: var(--text);
   min-height: 100vh;
 }
@@ -105,7 +111,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #1565c0;
+  background: #14634c;
 }
 
 .btn-outline {
@@ -147,7 +153,7 @@ body {
   color: var(--muted);
 }
 
-/* CONTAINER & BLENDED HERO BANNER */
+/* CONTAINER & HERO BANNER */
 .container {
   max-width: 1340px;
   margin: 0 auto;
@@ -159,7 +165,7 @@ body {
   border-radius: 20px;
   overflow: hidden;
   padding: 0;
-  min-height: 410px;
+  min-height: 390px;
   background: #0c2340;
   color: #f8fafc;
   margin-bottom: 28px;
@@ -184,9 +190,9 @@ body {
   background: linear-gradient(
     90deg,
     rgba(12, 35, 64, 0.94) 0%,
-    rgba(13, 71, 161, 0.84) 36%,
-    rgba(13, 71, 161, 0.28) 62%,
-    rgba(12, 35, 64, 0.06) 100%
+    rgba(15, 76, 58, 0.84) 38%,
+    rgba(15, 76, 58, 0.25) 65%,
+    rgba(12, 35, 64, 0.05) 100%
   );
   z-index: 2;
 }
@@ -218,7 +224,7 @@ body {
 }
 
 .hero-bg-content p {
-  color: #e0f2fe;
+  color: #ecfdf5;
   line-height: 1.6;
   margin-bottom: 22px;
   font-size: 14.5px;
@@ -254,10 +260,10 @@ body {
   font-size: 13px;
 }
 
-/* UNIFORM CLEAN DARK FULL-IMAGE COURSE CARDS */
+/* GRID & STUDENT-FRIENDLY GRADIENT COURSE CARDS */
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -271,71 +277,52 @@ body {
 .batch-card {
   position: relative;
   overflow: hidden;
-  min-height: 250px;
-  background: #0f172a;
-  border: 1px solid #cbd5e1;
-  border-top: 4px solid var(--primary);
-  border-radius: 16px;
-  padding: 20px;
-  color: #f8fafc;
+  min-height: 235px;
+  border-radius: 20px;
+  padding: 22px;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.batch-card-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.72;
-  z-index: 0;
-  pointer-events: none;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.batch-card::after,
-.batch-card.track-computer::after,
-.batch-card.track-python::after,
-.batch-card.track-scratch::after,
-.batch-card.course-card--scratch::after,
-.batch-card.track-ai::after,
-.batch-card.track-iot::after,
-.batch-card.track-robotics::after,
-.batch-card.track-elec::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15, 23, 42, 0.88) 0%,
-    rgba(15, 23, 42, 0.68) 55%,
-    rgba(15, 23, 42, 0.42) 100%
-  );
-  z-index: 1;
-  pointer-events: none;
-}
-
 .batch-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
 }
 
-.batch-card:hover .batch-card-bg {
-  transform: scale(1.04);
-  opacity: 0.84;
-}
-
-.batch-card > *:not(.batch-card-bg) {
+.batch-card > *:not(.card-sticker) {
   position: relative;
   z-index: 2;
 }
 
-.batch-card h4 {
+/* Individual Card Themes */
+.batch-card.card-pe {
+  background: linear-gradient(135deg, #f8fbff 0%, #e6f0ff 100%);
+  color: #0f172a;
+}
+
+.batch-card.card-pt {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3730a3 100%);
+  color: #ffffff;
+}
+
+.batch-card.card-pi {
+  background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+  color: #ffffff;
+}
+
+.batch-card.card-ss {
+  background: linear-gradient(135deg, #fb7185 0%, #fb923c 100%);
+  color: #ffffff;
+}
+
+.batch-card.card-si {
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
   color: #ffffff;
 }
 
@@ -344,6 +331,72 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+}
+
+.batch-pill {
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.card-pe .batch-pill { color: #1e3a8a; }
+.card-pt .batch-pill { color: #1d4ed8; }
+.card-pi .batch-pill { color: #0284c7; }
+.card-ss .batch-pill { color: #ea580c; }
+.card-si .batch-pill { color: #9333ea; }
+
+.hrs-pill {
+  background: rgba(15, 23, 42, 0.14);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.card-pe .hrs-pill {
+  background: rgba(15, 23, 42, 0.08);
+  color: #1e293b;
+}
+
+.batch-card h4 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 10px;
+  color: inherit;
+}
+
+.course-outcomes {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 74%;
+}
+
+.course-outcomes li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: inherit;
+  opacity: 0.95;
+}
+
+.course-outcomes li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font-weight: 800;
 }
 
 .batch-meta-chips,
@@ -355,84 +408,31 @@ body {
 }
 
 .batch-card .meta-chip {
-  background: rgba(15, 23, 42, 0.62);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 8px;
 }
 
-.batch-card .duration-badge {
-  background: rgba(15, 23, 42, 0.65);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
+.card-pe .meta-chip {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.12);
 }
 
-.course-outcomes {
-  list-style: none;
-  margin: 8px 0 6px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  max-width: 100%;
-}
-
-.course-outcomes li {
-  position: relative;
-  padding-left: 15px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #e2e8f0;
-}
-
-.course-outcomes li::before {
-  content: "•";
+.card-sticker {
   position: absolute;
-  left: 2px;
-  top: 0;
-  color: #f8fafc;
-  font-weight: 800;
+  right: 12px;
+  bottom: 10px;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
 }
-
-.batch-launch-btn {
-  padding: 9px 15px;
-  border-radius: 10px;
-  font-weight: 600;
-}
-
-/* Track Pills */
-.course-tag {
-  display: inline-block;
-  background: var(--cyan-soft);
-  color: var(--accent);
-  border: 1px solid var(--cyan-border);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.course-tag.scratch-tag,
-.course-card--scratch .course-tag {
-  background: var(--scratch-soft);
-  color: var(--scratch-orange);
-  border: 1px solid var(--scratch-border);
-}
-
-.course-tag.tag-computer { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-.course-tag.tag-ai       { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
-.course-tag.tag-iot      { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
-.course-tag.tag-robotics { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-.course-tag.tag-elec     { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 
 /* GAMIFIED LEVEL MAP + CLICKABLE DOG AT LEVEL BUBBLE + MINI CONVERSATION */
 .quest-map-card {
@@ -778,9 +778,9 @@ body {
 }
 
 .workspace-topbar-row .badge-secure {
-  background: var(--cyan-soft);
+  background: #dcfce7;
   color: var(--primary);
-  border-color: var(--cyan-border);
+  border-color: #86efac;
 }
 
 .ws-summary-pills {
@@ -842,7 +842,7 @@ body {
 }
 
 .spotlight-stage {
-  background: linear-gradient(145deg, #0b1e36 0%, #0c2340 65%, #0d47a1 100%);
+  background: linear-gradient(145deg, #0b1e36 0%, #0c2340 65%, #0f4c3a 100%);
   border-radius: 18px;
   min-height: 490px;
   display: flex;
@@ -1058,7 +1058,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.14);
 }
 
 label {
@@ -1256,6 +1256,12 @@ label {
   margin-bottom: 18px;
 }
 
+@media (max-width: 980px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .classroom-shell.panel-open {
     grid-template-columns: 1fr;
@@ -1276,7 +1282,7 @@ label {
     background: linear-gradient(
       180deg,
       rgba(12, 35, 64, 0.9) 0%,
-      rgba(13, 71, 161, 0.65) 55%,
+      rgba(15, 76, 58, 0.72) 55%,
       rgba(12, 35, 64, 0.25) 100%
     );
   }
