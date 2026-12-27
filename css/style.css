@@ -42,6 +42,36 @@ body {
   display: none !important;
 }
 
+/* OUTER PLAYFUL BORDER DOODLES (NO ANIMATION) */
+.doodle-border-layer {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.doodle-item {
+  position: absolute;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+}
+
+.doodle-top-left  { top: 18px;  left: 14px;  width: 46px; height: 46px; transform: rotate(-8deg); }
+.doodle-mid-left  { top: 43%;   left: 12px;  width: 44px; height: 44px; }
+.doodle-bot-left  { bottom: 24px; left: 14px; width: 48px; height: 48px; transform: rotate(6deg); }
+.doodle-top-right { top: 18px;  right: 14px; width: 46px; height: 46px; transform: rotate(10deg); }
+.doodle-mid-right { top: 45%;   right: 14px; width: 40px; height: 40px; transform: rotate(-8deg); }
+.doodle-bot-right { bottom: 24px; right: 14px; width: 50px; height: 50px; transform: rotate(-6deg); }
+
+@media (max-width: 1200px) {
+  .doodle-border-layer {
+    display: none;
+  }
+}
+
 /* TOPBAR */
 .topbar {
   background: var(--primary-dark);
@@ -89,7 +119,7 @@ body {
   font-weight: 600;
 }
 
-/* BUTTONS */
+/* BUTTONS (NO BOUNCE / NO SCALE ANIMATION) */
 .btn {
   border: none;
   border-radius: 10px;
@@ -97,15 +127,11 @@ body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: background 0.18s ease, border-color 0.18s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   text-decoration: none;
-}
-
-.btn:active {
-  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -115,7 +141,6 @@ body {
 
 .btn-primary:hover {
   background: #14634c;
-  box-shadow: 0 6px 14px rgba(15, 76, 58, 0.22);
 }
 
 .btn-outline {
@@ -247,12 +272,6 @@ body {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(12, 35, 64, 0.28);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.hero-login-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(12, 35, 64, 0.38);
 }
 
 .section-head {
@@ -267,7 +286,7 @@ body {
   font-size: 13px;
 }
 
-/* GRID & INTERACTIVE GRADIENT COURSE CARDS */
+/* GRID & GRADIENT COURSE CARDS (STEADY, NO BOUNCE) */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -294,20 +313,10 @@ body {
   gap: 12px;
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
 .interactive-card {
   cursor: pointer;
-}
-
-.batch-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.14);
-}
-
-.batch-card:active {
-  transform: translateY(-2px);
 }
 
 .card-text-col {
@@ -439,17 +448,7 @@ body {
   border-color: rgba(15, 23, 42, 0.12);
 }
 
-.interactive-hint {
-  opacity: 0.85;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.batch-card:hover .interactive-hint {
-  opacity: 1;
-  transform: translateX(2px);
-}
-
-/* FIXED-SIZE RIGHT-SIDE STICKER SVG */
+/* FIXED-SIZE RIGHT-SIDE STICKER SVG (NO BOUNCE) */
 .card-sticker-svg {
   position: absolute;
   right: 12px;
@@ -461,11 +460,6 @@ body {
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.batch-card:hover .card-sticker-svg {
-  transform: scale(1.06) rotate(-2deg);
 }
 
 /* QUICK PREVIEW MODAL */
@@ -489,12 +483,6 @@ body {
   max-width: 480px;
   padding: 24px;
   box-shadow: 0 22px 48px rgba(12, 35, 64, 0.28);
-  animation: modalPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes modalPopIn {
-  from { opacity: 0; transform: scale(0.94) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .quick-modal-list {
@@ -531,7 +519,7 @@ body {
   line-height: 1.5;
 }
 
-/* GAMIFIED LEVEL MAP */
+/* LEVEL MAP (STEADY, NO ANIMATION) */
 .quest-map-card {
   background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
   border: 1.5px solid #bbf7d0;
@@ -545,7 +533,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 26px 0 10px;
+  margin: 18px 0 10px;
   padding: 6px 4px;
 }
 
@@ -556,34 +544,6 @@ body {
   align-items: center;
   gap: 6px;
   min-width: 74px;
-}
-
-.jumper-dog-btn {
-  position: absolute;
-  top: -36px;
-  background: transparent;
-  border: none;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.22));
-  z-index: 4;
-  transition: transform 0.16s ease;
-}
-
-.jumper-dog-btn:hover {
-  transform: scale(1.14);
-}
-
-@keyframes buddyHop {
-  0%   { transform: translateY(-16px) scale(0.88); }
-  45%  { transform: translateY(2px) scale(1.1); }
-  75%  { transform: translateY(-6px) scale(1); }
-  100% { transform: translateY(0) scale(1); }
-}
-
-.jumper-dog-btn.jump-anim {
-  animation: buddyHop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .quest-bubble-btn {
@@ -600,11 +560,6 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.quest-bubble-btn:hover {
-  transform: scale(1.06);
 }
 
 .quest-bubble-btn.active {
@@ -762,28 +717,6 @@ body {
   color: #0f172a;
 }
 
-@keyframes blasterBurstAnim {
-  0% {
-    opacity: 0.7;
-    transform: scale(0.88);
-    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.75);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
-    box-shadow: 0 0 0 16px rgba(234, 88, 12, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
-  }
-}
-
-.blaster-effect {
-  animation: blasterBurstAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 /* HOST INLINE ACCORDION WEEK ASSIGNMENTS + RESPONSE COUNT */
 .host-assign-grid {
   display: grid;
@@ -913,7 +846,6 @@ body {
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
-  transition: 0.16s ease;
 }
 
 .dash-tab:hover {
@@ -931,7 +863,6 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  transition: all 0.25s ease;
 }
 
 .classroom-shell.panel-open {
@@ -1210,7 +1141,6 @@ label {
   color: var(--text);
   font-weight: 600;
   cursor: pointer;
-  transition: 0.16s ease;
 }
 
 .role-tab.active {
@@ -1266,7 +1196,6 @@ label {
   font-weight: 600;
   cursor: pointer;
   padding: 0;
-  transition: color 0.16s ease;
 }
 
 .footer-link-btn:hover {

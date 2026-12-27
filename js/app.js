@@ -21,7 +21,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    labNote: "Lab Tip: Use print/variables in the browser lab; for Turtle or sound/mic tasks, use your fallback note or local Python editor.",
+    labNote: "Lab Tip: Use print and variables in the browser lab; for Turtle or audio tasks, use your notes or local Python editor.",
     outcomes: [
       "Write Python print, input & variable scripts",
       "Draw shapes & patterns using Python Turtle",
@@ -31,20 +31,20 @@ const COURSE_CATALOG = {
       {
         level: 1,
         title: "Level 1 Assignment: Step-by-Step Code Recipe (Notebook)",
-        prompt: "In your notebook, draw or write 4 simple step-by-step instructions to make a snack or trace a star for a friendly turtle.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
+        prompt: "In your notebook, draw or write 4 simple step-by-step instructions to make a snack or trace a star for a turtle.",
+        pushText: "Level 1 completed. Upload box is now open; submit your work to unlock Level 2."
       },
       {
         level: 2,
         title: "Level 2 Assignment: Run & Tweak in Python Lab",
         prompt: "In the Lab beside you, run the starter Python code, change the printed text to your own greeting, and test it.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
+        pushText: "Level 2 completed. Upload box is now open; submit your work to unlock Level 3."
       },
       {
         level: 3,
         title: "Level 3 Bonus Assignment: Creative Multi-Line Output",
-        prompt: "Print 3 fun lines (your name, favorite shape or color, and a friendly message) in the Lab, then upload below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
+        prompt: "Print 3 lines (your name, favorite shape or color, and a message) in the Lab, then upload below.",
+        pushText: "Level 3 completed. Upload your work below to complete all 3 levels."
       }
     ]
   },
@@ -67,19 +67,19 @@ const COURSE_CATALOG = {
         level: 1,
         title: "Level 1 Assignment: Decision & Loop Plan (Notebook)",
         prompt: "In your notebook, draw a simple decision flow and repeated step plan for a daily activity.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
+        pushText: "Level 1 completed. Upload box is now open; submit your work to unlock Level 2."
       },
       {
         level: 2,
         title: "Level 2 Assignment: Loop & List Practice in Lab",
         prompt: "Run a repeated loop in the Lab beside you and change how many times the step runs.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
+        pushText: "Level 2 completed. Upload box is now open; submit your work to unlock Level 3."
       },
       {
         level: 3,
         title: "Level 3 Bonus Assignment: Custom Output Challenge",
-        prompt: "Create a custom output in the Lab showing multiple items clearly, then upload below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
+        prompt: "Create a custom output in the Lab showing multiple items clearly, then upload below.",
+        pushText: "Level 3 completed. Upload your work below to complete all 3 levels."
       }
     ]
   },
@@ -91,7 +91,7 @@ const COURSE_CATALOG = {
     labType: "python",
     duration: "6 Weeks",
     hours: "26 Hrs",
-    labNote: "Lab Tip: Browser memory resets on refresh — copy important output before closing, or use desktop editors for Pygame Zero/file tasks.",
+    labNote: "Lab Tip: Browser memory resets on refresh — copy important output before closing, or use desktop editors for Pygame Zero or file tasks.",
     outcomes: [
       "Read/write files, CSV surveys & high scores",
       "Build interactive 2D games in Pygame Zero",
@@ -102,19 +102,19 @@ const COURSE_CATALOG = {
         level: 1,
         title: "Level 1 Assignment: Project Blueprint (Notebook)",
         prompt: "Sketch your mini-project screen and list the main actions your program should perform.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
+        pushText: "Level 1 completed. Upload box is now open; submit your work to unlock Level 2."
       },
       {
         level: 2,
         title: "Level 2 Assignment: Build & Test in Lab",
         prompt: "Run and modify the code in the Lab beside you so it displays clear progress messages.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
+        pushText: "Level 2 completed. Upload box is now open; submit your work to unlock Level 3."
       },
       {
         level: 3,
         title: "Level 3 Bonus Assignment: Polish & Summary",
-        prompt: "Add a neat summary or win message in the Lab and upload your notes/photo below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
+        prompt: "Add a summary or status message in the Lab and upload your notes or photo below.",
+        pushText: "Level 3 completed. Upload your work below to complete all 3 levels."
       }
     ]
   },
@@ -126,7 +126,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    labNote: "Lab Tip: Click the stage/green flag to enable audio; if mic or sound is unavailable, use speech/say blocks or movement steps.",
+    labNote: "Lab Tip: Click the stage or start button to enable audio; if audio or microphone is unavailable, use text or movement blocks.",
     outcomes: [
       "Animate sprites using motion, looks & sound",
       "Use repeat & forever loops smoothly",
@@ -137,19 +137,19 @@ const COURSE_CATALOG = {
         level: 1,
         title: "Level 1 Assignment: Storyboard Sketch (Notebook)",
         prompt: "Draw 2 story scenes in your notebook showing how your character moves and interacts.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
+        pushText: "Level 1 completed. Upload box is now open; submit your work to unlock Level 2."
       },
       {
         level: 2,
         title: "Level 2 Assignment: Sprite Movement Lab",
         prompt: "Switch the Lab beside you to Scratch Simulator and test moving and resetting the sprite.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
+        pushText: "Level 2 completed. Upload box is now open; submit your work to unlock Level 3."
       },
       {
         level: 3,
         title: "Level 3 Bonus Assignment: Scene Transition Idea",
-        prompt: "Write how your next scene starts and what happens at the end, then upload below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
+        prompt: "Write how your next scene starts and what happens at the end, then upload below.",
+        pushText: "Level 3 completed. Upload your work below to complete all 3 levels."
       }
     ]
   },
@@ -161,7 +161,7 @@ const COURSE_CATALOG = {
     labType: "scratch",
     duration: "4 Weeks",
     hours: "26 Hrs",
-    labNote: "Lab Tip: Use keyboard/mouse controls as a fallback whenever camera/mic permissions or online extensions are unavailable.",
+    labNote: "Lab Tip: Use keyboard or pointer controls as a fallback whenever camera, microphone, or external extensions are unavailable.",
     outcomes: [
       "Add variables, scores, timers & lives to games",
       "Create clones, power-ups & multi-level mazes",
@@ -171,20 +171,20 @@ const COURSE_CATALOG = {
       {
         level: 1,
         title: "Level 1 Assignment: Game Map & Rules (Notebook)",
-        prompt: "Draw a game stage in your notebook with start, goal, and score/life rules.",
-        pushText: "💥 Blaster! Level 1 blasted — Upload box is now open! Upload your work to unlock Level 2!"
+        prompt: "Draw a game stage in your notebook with start, goal, and score or life rules.",
+        pushText: "Level 1 completed. Upload box is now open; submit your work to unlock Level 2."
       },
       {
         level: 2,
         title: "Level 2 Assignment: Stage Motion Test",
         prompt: "Practice sprite movement and reset behavior in the Scratch Simulator beside you.",
-        pushText: "💥 Blaster! Level 2 blasted — Upload box is now open! Upload your work to unlock Level 3!"
+        pushText: "Level 2 completed. Upload box is now open; submit your work to unlock Level 3."
       },
       {
         level: 3,
         title: "Level 3 Bonus Assignment: Extra Level Idea",
-        prompt: "Plan a fun bonus challenge or level-up rule for your game and upload below!",
-        pushText: "💥 Blaster! Level 3 blasted — upload your work below to earn Good Programmer!"
+        prompt: "Plan a bonus challenge or level-up rule for your game and upload below.",
+        pushText: "Level 3 completed. Upload your work below to complete all 3 levels."
       }
     ]
   }
@@ -315,29 +315,20 @@ const questState = {
   currentLevel: 1,
   unlockedLevel: 1,
   completedLevels: [],
-  uploadedLevels: [],
-  justJumpedToLevel: null
+  uploadedLevels: []
 };
 
-const dogGreetings = [
-  "Woof! Do your assignment!",
-  "Try new code in the Lab!",
-  "You've got this!"
-];
-
-const dogReplies = {
-  assign: "🐶 Complete this level & blast to open the upload box!",
-  code: "🐶 Run the code on the right and try a new line!",
-  motivate: "🐶 One step at a time — you're doing great!"
+const guideNotes = {
+  assign: "Complete each level and upload your notebook photo or notes to unlock the next level.",
+  code: "Run the code in the Lab panel and test small changes before submitting.",
+  motivate: "Steady daily practice builds strong coding confidence."
 };
 
-let spokenOnceKeys = new Set();
-let dogTapCount = 0;
 let openHostWeekIndex = null;
 let pyodidePromise = null;
 
 // =========================================================
-// INTERACTIVE COURSE QUICK PREVIEW MODAL
+// COURSE QUICK PREVIEW MODAL
 // =========================================================
 window.openCourseQuickPreview = function (code) {
   const meta = COURSE_CATALOG[code];
@@ -713,7 +704,7 @@ function renderAttendanceSheet() {
   const dateBadge = document.getElementById("attendanceDateBadge");
   const today = getTodayDateStr();
 
-  if (dateBadge) dateBadge.textContent = `📅 ${today}`;
+  if (dateBadge) dateBadge.textContent = today;
   if (!tbody) return;
 
   const list = getStoredAttendance();
@@ -925,7 +916,7 @@ function handleExitPortal() {
   document.getElementById("publicNavMenu")?.classList.remove("hidden");
   document.getElementById("topLoginBtn")?.classList.remove("hidden");
   document.getElementById("exitPortalBtn")?.classList.add("hidden");
-  document.getElementById("portalStatusPill").textContent = "🔒 Private Access Portal";
+  document.getElementById("portalStatusPill").textContent = "Private Access Portal";
   document.getElementById("hostNameInput").value = "";
   document.getElementById("hostPasscodeInput").value = "";
   document.getElementById("studentCourseIdInput").value = "";
@@ -956,13 +947,13 @@ function updateRecordingReminderBanner() {
     banner.style.background = "#dcfce7";
     banner.style.borderColor = "#15803d";
     banner.style.color = "#166534";
-    textEl.textContent = "● Recording is active (720p compact stream). Click 'End Live Class' when finished.";
+    textEl.textContent = "Recording is active (720p compact stream). Click 'End Live Class' when finished.";
     btnEl.classList.add("hidden");
   } else {
     banner.style.background = "#fef3c7";
     banner.style.borderColor = "#f59e0b";
     banner.style.color = "#92400e";
-    textEl.textContent = "⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.";
+    textEl.textContent = "Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.";
     btnEl.classList.remove("hidden");
   }
 }
@@ -1000,9 +991,9 @@ function enterWorkspace(initialCode, initialBatchId) {
   if (!isHost && appState.student) {
     if (studentChip) {
       studentChip.classList.remove("hidden");
-      studentChip.textContent = `👤 ${appState.student.studentName} (${appState.student.allIds.join(", ")})`;
+      studentChip.textContent = `${appState.student.studentName} (${appState.student.allIds.join(", ")})`;
     }
-    if (statusPill) statusPill.textContent = `🎓 Student • ${appState.student.regNo}`;
+    if (statusPill) statusPill.textContent = `Student • ${appState.student.regNo}`;
     document.getElementById("wsCoursesHeading").textContent = "Your Enrolled Courses";
     document.getElementById("wsCoursesSub").textContent =
       `Enrolled IDs: ${appState.student.allIds.join(", ")} — only your enrolled courses are shown.`;
@@ -1011,7 +1002,7 @@ function enterWorkspace(initialCode, initialBatchId) {
     }
   } else {
     if (studentChip) studentChip.classList.add("hidden");
-    if (statusPill) statusPill.textContent = `👑 ${appState.hostName} • Host Mode`;
+    if (statusPill) statusPill.textContent = `${appState.hostName} • Host Mode`;
     document.getElementById("wsCoursesHeading").textContent = "Python & Scratch Batches (Host View)";
     document.getElementById("wsCoursesSub").textContent = "Each batch runs in an isolated classroom so concurrent sessions never merge.";
     if (summaryBadges) {
@@ -1125,7 +1116,7 @@ function renderEnrolledCourseCards() {
 
           <div class="batch-actions-row">
             <button type="button" class="btn btn-outline batch-launch-btn" onclick="goToBatchLive('${b.batchId}')">
-              ▶ Enter Classroom
+              &#9654; Enter Classroom
             </button>
           </div>
           ${getCardIllustrationSvg(meta.code)}
@@ -1156,10 +1147,10 @@ function renderEnrolledCourseCards() {
 
           <div class="batch-actions-row">
             <button type="button" class="btn btn-primary batch-launch-btn" onclick="goToCourseLive('${code}')">
-              ▶ Enter Classroom
+              &#9654; Enter Classroom
             </button>
             <button type="button" class="btn btn-outline batch-launch-btn" onclick="goToCourseAssignments('${code}')">
-              📝 Assignments
+              Assignments
             </button>
           </div>
           ${getCardIllustrationSvg(meta.code)}
@@ -1212,7 +1203,7 @@ function updateLiveRoomDisplay(code, batchId) {
   if (appState.role === "host") {
     document.getElementById("liveRoomTitle").textContent = `Active Classroom: ${resolvedBatch.label}`;
     document.getElementById("activeCourseLinkBadge").textContent = `Isolated Room: ${resolvedBatch.roomSlug}`;
-    document.getElementById("spotlightBadge").textContent = `● HOST SPOTLIGHT • ${resolvedBatch.batchId}`;
+    document.getElementById("spotlightBadge").textContent = `HOST SPOTLIGHT • ${resolvedBatch.batchId}`;
     document.getElementById("liveCourseCodeTag").textContent = resolvedBatch.batchId;
     avatarEl.textContent = appState.hostName.charAt(0).toUpperCase() || "K";
     instEl.textContent = `${appState.hostName} • ${resolvedBatch.label}`;
@@ -1220,7 +1211,7 @@ function updateLiveRoomDisplay(code, batchId) {
   } else {
     document.getElementById("liveRoomTitle").textContent = `Active Classroom: ${meta.name}`;
     document.getElementById("activeCourseLinkBadge").textContent = `Status: Connected to ${meta.name}`;
-    document.getElementById("spotlightBadge").textContent = `● LIVE CLASS • ${meta.name}`;
+    document.getElementById("spotlightBadge").textContent = `LIVE CLASS • ${meta.name}`;
     document.getElementById("liveCourseCodeTag").textContent = meta.code;
     avatarEl.textContent = meta.code;
     instEl.textContent = `${meta.name} Live Classroom`;
@@ -1298,36 +1289,13 @@ function closeLiveLabSplit() {
   document.getElementById("liveLabBtn")?.classList.remove("active-btn");
 }
 
-function openDogChat(lineText) {
+function openGuideNote(lineText) {
   const chatBox = document.getElementById("dogChatBox");
   const lineEl = document.getElementById("dogChatLine");
   if (!chatBox || !lineEl) return;
 
   lineEl.textContent = lineText;
   chatBox.classList.remove("hidden");
-  chatBox.classList.remove("blaster-effect");
-  void chatBox.offsetWidth;
-  chatBox.classList.add("blaster-effect");
-}
-
-window.handleBubbleDogClick = function (ev, lvlNum) {
-  if (ev) ev.stopPropagation();
-  const greet = dogGreetings[dogTapCount % dogGreetings.length];
-  dogTapCount += 1;
-  openDogChat(greet);
-  const dogEl = document.getElementById(`bubbleDog-${lvlNum}`);
-  if (dogEl) {
-    dogEl.classList.remove("jump-anim");
-    void dogEl.offsetWidth;
-    dogEl.classList.add("jump-anim");
-  }
-};
-
-function showBuddyOnceOnOpen(lvlNum) {
-  const key = `${questState.courseCode}-L${lvlNum}`;
-  if (spokenOnceKeys.has(key)) return;
-  spokenOnceKeys.add(key);
-  openDogChat(dogGreetings[(lvlNum - 1) % dogGreetings.length]);
 }
 
 function syncUploadVisibilityForCurrentLevel() {
@@ -1348,7 +1316,7 @@ function syncUploadVisibilityForCurrentLevel() {
   } else {
     subBox.classList.add("hidden");
     lockedNote.classList.remove("hidden");
-    lockedNote.textContent = `🔒 Complete & blast Level ${questState.currentLevel} above to open the Upload box!`;
+    lockedNote.textContent = `Complete Level ${questState.currentLevel} above to open the Upload box.`;
   }
 }
 
@@ -1377,23 +1345,17 @@ function renderQuestMapAndLevel() {
         const isActive = questState.levelOpened && n === questState.currentLevel;
 
         let stateClass = "locked";
-        let statusIcon = "🔒";
+        let statusIcon = `L${n}`;
         if (isUploaded) {
           stateClass = "completed";
-          statusIcon = "✔";
+          statusIcon = "Done";
         } else if (isActive) {
           stateClass = "active";
           statusIcon = `L${n}`;
-        } else if (isUnlocked) {
-          stateClass = "";
+        } else if (!isUnlocked) {
+          stateClass = "locked";
           statusIcon = `L${n}`;
         }
-
-        const showDogHere = isActive || (!questState.levelOpened && n === 1);
-        const jumpCls = questState.justJumpedToLevel === n ? "jumper-dog-btn jump-anim" : "jumper-dog-btn";
-        const dogHtml = showDogHere
-          ? `<button type="button" id="bubbleDog-${n}" class="${jumpCls}" title="Click dog to talk!" onclick="handleBubbleDogClick(event, ${n})">🐶</button>`
-          : "";
 
         const connectorCls =
           idx < levels.length - 1
@@ -1403,7 +1365,6 @@ function renderQuestMapAndLevel() {
 
         return `
           <div class="quest-node-wrap">
-            ${dogHtml}
             <button
               type="button"
               class="quest-bubble-btn ${stateClass}"
@@ -1419,8 +1380,6 @@ function renderQuestMapAndLevel() {
       })
       .join("");
   }
-
-  questState.justJumpedToLevel = null;
 
   if (!questState.levelOpened) {
     detailCard?.classList.add("hidden");
@@ -1443,8 +1402,8 @@ function renderQuestMapAndLevel() {
   if (completeBtn) {
     const alreadyDone = questState.completedLevels.includes(questState.currentLevel);
     completeBtn.textContent = alreadyDone
-      ? `💥 Level ${questState.currentLevel} Blasted!`
-      : `💥 Complete Level ${questState.currentLevel} & Blast!`;
+      ? `Level ${questState.currentLevel} Completed`
+      : `Mark Level ${questState.currentLevel} Completed`;
   }
 
   syncUploadVisibilityForCurrentLevel();
@@ -1460,16 +1419,14 @@ window.tryJumpToLevel = function (targetLvl) {
   if (targetLvl > questState.unlockedLevel) {
     if (lockMsg) {
       lockMsg.style.color = "#9a3412";
-      lockMsg.textContent = `🔒 Finish & upload Level ${targetLvl - 1} first before opening Level ${targetLvl}!`;
+      lockMsg.textContent = `Finish and upload Level ${targetLvl - 1} before opening Level ${targetLvl}.`;
     }
     return;
   }
   if (lockMsg) lockMsg.textContent = "";
   questState.levelOpened = true;
   questState.currentLevel = targetLvl;
-  questState.justJumpedToLevel = targetLvl;
   document.getElementById("levelPushBanner")?.classList.add("hidden");
-  showBuddyOnceOnOpen(targetLvl);
   renderQuestMapAndLevel();
 };
 
@@ -1485,19 +1442,9 @@ function handleCompleteLevelBlast() {
     questState.completedLevels.push(cur);
   }
 
-  const panelEl = document.getElementById("expandedAssignmentDetailCard");
-  if (panelEl) {
-    panelEl.classList.remove("blaster-effect");
-    void panelEl.offsetWidth;
-    panelEl.classList.add("blaster-effect");
-  }
-
   const pushBanner = document.getElementById("levelPushBanner");
   if (pushBanner) {
     pushBanner.classList.remove("hidden");
-    pushBanner.classList.remove("blaster-effect");
-    void pushBanner.offsetWidth;
-    pushBanner.classList.add("blaster-effect");
     pushBanner.innerHTML = `<span>${lvlObj.pushText}</span>`;
   }
 
@@ -1562,10 +1509,10 @@ function renderHostWeekList(code) {
         <div class="host-week-item ${isOpen ? "open" : ""}">
           <div class="host-week-header" onclick="toggleHostWeekAccordion('${code}', ${idx})">
             <div>
-              <strong style="font-size:15px; color:#0f172a;">📅 ${w.weekLabel}</strong>
+              <strong style="font-size:15px; color:#0f172a;">${w.weekLabel}</strong>
               <p class="muted" style="margin-top:3px;">${w.summary}</p>
             </div>
-            <span class="btn btn-outline">${isOpen ? "Hide Levels ↑" : "View Levels ↓"}</span>
+            <span class="btn btn-outline">${isOpen ? "Hide Levels" : "View Levels"}</span>
           </div>
           ${levelsHtml}
         </div>
@@ -1648,8 +1595,6 @@ function renderAssignmentsForCourse(code) {
   questState.unlockedLevel = 1;
   questState.completedLevels = [];
   questState.uploadedLevels = [];
-  questState.justJumpedToLevel = 1;
-  spokenOnceKeys.clear();
 
   document.getElementById("dogChatBox")?.classList.add("hidden");
   document.getElementById("levelPushBanner")?.classList.add("hidden");
@@ -1738,7 +1683,7 @@ function handleAssignmentSubmit() {
 
   const allThreeUploaded = [1, 2, 3].every((n) => questState.uploadedLevels.includes(n));
   const progressLabel = allThreeUploaded
-    ? `🌟 Good Programmer (Levels 1–3 Uploaded)`
+    ? "All 3 Levels Uploaded"
     : `Level ${curLvl} Uploaded`;
 
   const submissions = getStoredSubmissions();
@@ -1751,7 +1696,7 @@ function handleAssignmentSubmit() {
     task: progressLabel,
     notes: notesText || "Notebook photo attached",
     imageDataUrl: appState.uploadedImageDataUrl,
-    hostResponse: allThreeUploaded ? "🌟 Good Programmer! All 3 Levels Completed" : "Pending Host Review",
+    hostResponse: allThreeUploaded ? "All 3 Levels Completed" : "Pending Host Review",
     submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
   });
 
@@ -1765,11 +1710,11 @@ function handleAssignmentSubmit() {
   msgEl.style.color = "#15803d";
   if (allThreeUploaded) {
     document.getElementById("goodProgrammerBanner")?.classList.remove("hidden");
-    msgEl.textContent = "🌟 Good Programmer! All 3 levels completed & uploaded!";
+    msgEl.textContent = "All 3 levels completed and uploaded.";
   } else if (curLvl < 3) {
-    msgEl.textContent = `Level ${curLvl} uploaded! Level ${curLvl + 1} is now unlocked on the map.`;
+    msgEl.textContent = `Level ${curLvl} uploaded. Level ${curLvl + 1} is now unlocked.`;
   } else {
-    msgEl.textContent = "Uploaded! Sent to Host.";
+    msgEl.textContent = "Uploaded and sent to Host.";
   }
 
   renderSubmissionsTable();
@@ -1849,7 +1794,7 @@ function startCompactSessionRecording() {
 
   const recBtn = document.getElementById("recordSessionBtn");
   if (recBtn) {
-    recBtn.textContent = "■ Recording...";
+    recBtn.textContent = "Recording...";
     recBtn.classList.add("ctrl-on");
   }
   updateRecordingReminderBanner();
@@ -1974,7 +1919,7 @@ function renderRecordingsTable() {
           <td>
             ${
               isActive
-                ? `<a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" style="color:#0d47a1; font-weight:600;">▶ Open Recorded Session</a>`
+                ? `<a href="${r.driveUrl}" target="_blank" rel="noopener noreferrer" style="color:#0d47a1; font-weight:600;">Open Recorded Session</a>`
                 : `<span style="color:#94a3b8;">Link Expired</span>`
             }
           </td>
@@ -2053,7 +1998,7 @@ function attachHostStream(stream, isScreen = false) {
   }
 
   document.getElementById("spotlightBadge").textContent =
-    `● ${isScreen ? "SCREEN SHARE" : "HOST SPOTLIGHT"} • ${bMeta.batchId}`;
+    `${isScreen ? "SCREEN SHARE" : "HOST SPOTLIGHT"} • ${bMeta.batchId}`;
 }
 
 function connectStudentPeer(roomSlug) {
@@ -2161,7 +2106,7 @@ function startIstClock() {
       second: "2-digit",
       hour12: true
     }).format(now);
-    el.textContent = `📅 ${dateStr} • ⏰ ${timeStr} IST`;
+    el.textContent = `${dateStr} • ${timeStr} IST`;
   };
   tick();
   setInterval(tick, 1000);
@@ -2188,9 +2133,17 @@ window.addEventListener("beforeunload", () => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".batch-card[onclick*=\"openCourseQuickPreview('\"]").forEach((card) => {
+    if (card.querySelector(".card-sticker-svg")) return;
+    const match = card.getAttribute("onclick")?.match(/openCourseQuickPreview\('([A-Z]+)'\)/);
+    if (match && match[1]) {
+      card.insertAdjacentHTML("beforeend", getCardIllustrationSvg(match[1]));
+    }
+  });
+
   startIstClock();
-  setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
-  setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
+  setMediaButtonColor("toggleMicBtn", false, "Mic On", "Mic Off");
+  setMediaButtonColor("toggleCameraBtn", false, "Camera On", "Camera Off");
 
   document.querySelectorAll("[data-open-legal]").forEach((btn) => {
     btn.addEventListener("click", () => openLegalSection(btn.dataset.openLegal));
@@ -2291,7 +2244,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".dog-reply-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       const key = chip.dataset.reply;
-      openDogChat(dogReplies[key] || dogGreetings[0]);
+      openGuideNote(guideNotes[key] || guideNotes.assign);
     });
   });
   document.getElementById("completeCurrentLevelBtn")?.addEventListener("click", handleCompleteLevelBlast);
@@ -2311,13 +2264,13 @@ document.addEventListener("DOMContentLoaded", () => {
       appState.cameraEnabled = true;
       appState.micEnabled = true;
       attachHostStream(stream, false);
-      setMediaButtonColor("toggleCameraBtn", true, "📷 Camera On", "📷 Camera Off");
-      setMediaButtonColor("toggleMicBtn", true, "🎤 Mic On", "🎤 Mic Off");
+      setMediaButtonColor("toggleCameraBtn", true, "Camera On", "Camera Off");
+      setMediaButtonColor("toggleMicBtn", true, "Mic On", "Mic Off");
       updateRecordingReminderBanner();
     } else {
       appState.localStream?.getVideoTracks().forEach((t) => (t.enabled = false));
       appState.cameraEnabled = false;
-      setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
+      setMediaButtonColor("toggleCameraBtn", false, "Camera On", "Camera Off");
     }
   });
 
@@ -2326,13 +2279,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       appState.localStream = stream;
       appState.micEnabled = true;
-      setMediaButtonColor("toggleMicBtn", true, "🎤 Mic On", "🎤 Mic Off");
+      setMediaButtonColor("toggleMicBtn", true, "Mic On", "Mic Off");
       return;
     }
     const tracks = appState.localStream.getAudioTracks();
     appState.micEnabled = !appState.micEnabled;
     tracks.forEach((t) => (t.enabled = appState.micEnabled));
-    setMediaButtonColor("toggleMicBtn", appState.micEnabled, "🎤 Mic On", "🎤 Mic Off");
+    setMediaButtonColor("toggleMicBtn", appState.micEnabled, "Mic On", "Mic Off");
   });
 
   document.getElementById("shareScreenBtn")?.addEventListener("click", async () => {
@@ -2354,7 +2307,7 @@ document.addEventListener("DOMContentLoaded", () => {
       appState.recordingEndMs = Date.now();
       const recBtn = document.getElementById("recordSessionBtn");
       if (recBtn) {
-        recBtn.textContent = "● Record Session";
+        recBtn.textContent = "Record Session";
         recBtn.classList.remove("ctrl-on");
       }
       updateRecordingReminderBanner();
@@ -2393,11 +2346,11 @@ document.addEventListener("DOMContentLoaded", () => {
     appState.cameraEnabled = false;
     appState.micEnabled = false;
     appState.recordingActive = false;
-    setMediaButtonColor("toggleCameraBtn", false, "📷 Camera On", "📷 Camera Off");
-    setMediaButtonColor("toggleMicBtn", false, "🎤 Mic On", "🎤 Mic Off");
+    setMediaButtonColor("toggleCameraBtn", false, "Camera On", "Camera Off");
+    setMediaButtonColor("toggleMicBtn", false, "Mic On", "Mic Off");
     const recBtn = document.getElementById("recordSessionBtn");
     if (recBtn) {
-      recBtn.textContent = "● Record Session";
+      recBtn.textContent = "Record Session";
       recBtn.classList.remove("ctrl-on");
     }
     updateRecordingReminderBanner();

@@ -13,7 +13,7 @@
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="brand">
-      <button type="button" id="globalBackBtn" class="btn btn-outline" title="Back">←</button>
+      <button type="button" id="globalBackBtn" class="btn btn-outline" title="Back">&larr;</button>
       <div id="brandHomeBtn" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
         <div style="width:48px; height:48px; border-radius:11px; background:#ffffff; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           <img
@@ -37,11 +37,52 @@
     </nav>
 
     <div class="nav-right">
-      <span id="portalStatusPill" class="badge-secure">🔒 Private Access Portal</span>
+      <span id="portalStatusPill" class="badge-secure">Private Access Portal</span>
       <button type="button" id="topLoginBtn" class="btn btn-primary">Portal Login</button>
       <button type="button" id="exitPortalBtn" class="btn btn-danger hidden">Exit Portal</button>
     </div>
   </header>
+
+  <!-- OUTER PLAYFUL BORDER DOODLES -->
+  <div class="doodle-border-layer" aria-hidden="true">
+    <svg class="doodle-item doodle-top-left" viewBox="0 0 64 64" fill="none">
+      <rect x="16" y="20" width="32" height="28" rx="8" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+      <line x1="32" y1="8" x2="32" y2="20" stroke="#475569" stroke-width="2.5"/>
+      <circle cx="32" cy="7" r="4" fill="#fb923c" stroke="#475569" stroke-width="2"/>
+      <circle cx="25" cy="32" r="3.5" fill="#0f172a"/>
+      <circle cx="39" cy="32" r="3.5" fill="#0f172a"/>
+      <path d="M25 41 Q32 45 39 41" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="doodle-item doodle-mid-left" viewBox="0 0 64 64" fill="none">
+      <path d="M22 20 L10 32 L22 44" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 20 L54 32 L42 44" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="36" y1="16" x2="28" y2="48" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="doodle-item doodle-bot-left" viewBox="0 0 64 64" fill="none">
+      <path d="M14 22 H24 A5 5 0 0 1 34 22 H44 V32 A5 5 0 0 0 44 42 V52 H34 A5 5 0 0 1 24 52 H14 V42 A5 5 0 0 0 14 32 Z" fill="#86efac" stroke="#166534" stroke-width="2.3"/>
+    </svg>
+
+    <svg class="doodle-item doodle-top-right" viewBox="0 0 64 64" fill="none">
+      <path d="M32 8 C42 18 44 32 40 42 H24 C20 32 22 18 32 8 Z" fill="#fde047" stroke="#475569" stroke-width="2.4"/>
+      <circle cx="32" cy="26" r="5" fill="#93c5fd" stroke="#475569" stroke-width="2"/>
+      <path d="M24 42 L17 50 L24 50 Z" fill="#fb7185" stroke="#475569" stroke-width="2"/>
+      <path d="M40 42 L47 50 L40 50 Z" fill="#fb7185" stroke="#475569" stroke-width="2"/>
+    </svg>
+
+    <svg class="doodle-item doodle-mid-right" viewBox="0 0 64 64" fill="none">
+      <polygon points="32,8 39,23 55,25 43,36 46,52 32,44 18,52 21,36 9,25 25,23" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+    </svg>
+
+    <svg class="doodle-item doodle-bot-right" viewBox="0 0 64 64" fill="none">
+      <rect x="10" y="22" width="44" height="22" rx="11" fill="#ddd6fe" stroke="#4c1d95" stroke-width="2.4"/>
+      <line x1="21" y1="33" x2="29" y2="33" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="25" y1="29" x2="25" y2="37" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="40" cy="30" r="2.5" fill="#fb7185"/>
+      <circle cx="45" cy="35" r="2.5" fill="#0284c7"/>
+    </svg>
+  </div>
 
   <main class="container">
 
@@ -62,7 +103,7 @@
             session again.
           </p>
           <button type="button" id="heroLoginBtn" class="hero-login-cta">
-            Student / Host Login →
+            Student / Host Login &rarr;
           </button>
         </div>
       </div>
@@ -88,7 +129,7 @@
           </div>
           <div class="batch-meta-chips">
             <span class="meta-chip">6 Weeks</span>
-            <span class="meta-chip interactive-hint">Click for Details ↗</span>
+            <span class="meta-chip interactive-hint">Click for Details</span>
           </div>
           <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
             <path d="M18 76 C14 58, 28 48, 38 56 C48 64, 34 78, 48 82 C58 85, 62 72, 54 66" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
@@ -116,7 +157,7 @@
           </div>
           <div class="batch-meta-chips">
             <span class="meta-chip">6 Weeks</span>
-            <span class="meta-chip interactive-hint">Click for Details ↗</span>
+            <span class="meta-chip interactive-hint">Click for Details</span>
           </div>
           <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
             <polygon points="74,20 92,34 74,48 56,34" fill="#fde047" stroke="#1e1b4b" stroke-width="2.2"/>
@@ -143,7 +184,7 @@
           </div>
           <div class="batch-meta-chips">
             <span class="meta-chip">6 Weeks</span>
-            <span class="meta-chip interactive-hint">Click for Details ↗</span>
+            <span class="meta-chip interactive-hint">Click for Details</span>
           </div>
           <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
             <circle cx="80" cy="40" r="13" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
@@ -171,7 +212,7 @@
           </div>
           <div class="batch-meta-chips">
             <span class="meta-chip">4 Weeks</span>
-            <span class="meta-chip interactive-hint">Click for Details ↗</span>
+            <span class="meta-chip interactive-hint">Click for Details</span>
           </div>
           <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
             <rect x="34" y="28" width="38" height="14" rx="5" fill="#60a5fa" stroke="#ffffff" stroke-width="2"/>
@@ -199,7 +240,7 @@
           </div>
           <div class="batch-meta-chips">
             <span class="meta-chip">4 Weeks</span>
-            <span class="meta-chip interactive-hint">Click for Details ↗</span>
+            <span class="meta-chip interactive-hint">Click for Details</span>
           </div>
           <svg class="card-sticker-svg" width="88" height="88" viewBox="0 0 110 110" fill="none">
             <rect x="46" y="42" width="44" height="44" rx="8" fill="#fef3c7" stroke="#4c1d95" stroke-width="2.4"/>
@@ -349,8 +390,8 @@
         <p class="hint" style="margin-bottom:16px;">Choose Student Login or Host Login below</p>
 
         <div class="role-tabs">
-          <button type="button" id="chooseStudentBtn" class="role-tab active">🎓 Student Login</button>
-          <button type="button" id="chooseHostBtn" class="role-tab">👑 Host Login</button>
+          <button type="button" id="chooseStudentBtn" class="role-tab active">Student Login</button>
+          <button type="button" id="chooseHostBtn" class="role-tab">Host Login</button>
         </div>
 
         <div id="studentLoginPanel">
@@ -387,7 +428,7 @@
           <button type="button" class="dash-tab host-only-tab hidden" data-wstab="recordingTab">Recording Details</button>
         </div>
 
-        <span id="studentProfileChip" class="badge-secure hidden">👤 Student</span>
+        <span id="studentProfileChip" class="badge-secure hidden">Student</span>
       </div>
 
       <!-- TAB 1: ENROLLED COURSES -->
@@ -409,18 +450,18 @@
         <div class="card">
           <div class="section-head">
             <strong id="liveRoomTitle" style="font-size:16px;">Active Classroom: Python Explorers</strong>
-            <span id="liveClockBadge" class="badge-secure">📅 -- --- ---- • ⏰ --:--:-- -- IST</span>
+            <span id="liveClockBadge" class="badge-secure">-- --- ---- • --:--:-- -- IST</span>
           </div>
 
           <div id="hostRecordingReminder" class="recording-reminder hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <span id="recordingReminderText">⚠️ Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.</span>
-            <button type="button" id="bannerStartRecBtn" class="btn btn-primary">● Start Recording Now</button>
+            <span id="recordingReminderText">Reminder: Recording has not started yet. Click 'Start Recording Now' before beginning the class.</span>
+            <button type="button" id="bannerStartRecBtn" class="btn btn-primary">Start Recording Now</button>
           </div>
 
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:16px;">
             <label for="liveCourseDropdown" id="liveCourseSelectLabel" style="margin:0;">Enrolled Course:</label>
             <select id="liveCourseDropdown" style="width:auto; margin:0;"></select>
-            <button type="button" id="openSelectedLiveBtn" class="btn btn-primary">▶ Open Live Class</button>
+            <button type="button" id="openSelectedLiveBtn" class="btn btn-primary">Open Live Class</button>
 
             <label for="liveLabDropdown" style="margin:0 0 0 6px;">Lab:</label>
             <select id="liveLabDropdown" style="width:auto; margin:0;">
@@ -428,7 +469,7 @@
               <option value="scratch">Scratch Simulator</option>
             </select>
             <button type="button" id="liveLabBtn" class="btn btn-outline">Lab</button>
-            <button type="button" id="toggleParticipantsBtn" class="btn btn-outline">👥 Participants</button>
+            <button type="button" id="toggleParticipantsBtn" class="btn btn-outline">Participants</button>
 
             <span id="activeCourseLinkBadge" style="font-size:12px; font-weight:600; color:var(--primary);"></span>
           </div>
@@ -436,10 +477,10 @@
           <div id="classroomShell" class="classroom-shell">
             <div class="spotlight-stage" id="liveVideoStageBox">
               <div class="stage-top">
-                <span id="spotlightBadge" class="live-pill">● LIVE CLASS • READY</span>
+                <span id="spotlightBadge" class="live-pill">LIVE CLASS • READY</span>
                 <div style="display:flex; align-items:center; gap:10px;">
                   <span id="liveCourseCodeTag" style="font-size:12px; color:#cbd5e1;">Room</span>
-                  <button type="button" id="fullscreenVideoBtn" class="ctrl-btn ctrl-neutral" style="padding:6px 12px;">⛶ Full Screen</button>
+                  <button type="button" id="fullscreenVideoBtn" class="ctrl-btn ctrl-neutral" style="padding:6px 12px;">Full Screen</button>
                 </div>
               </div>
 
@@ -455,18 +496,18 @@
               </div>
 
               <div class="meet-controls">
-                <button type="button" id="toggleMicBtn" class="ctrl-btn ctrl-off">🎤 Mic Off</button>
-                <button type="button" id="toggleCameraBtn" class="ctrl-btn ctrl-off">📷 Camera Off</button>
-                <button type="button" id="shareScreenBtn" class="ctrl-btn ctrl-neutral">🖥️ Share Screen</button>
-                <button type="button" id="recordSessionBtn" class="ctrl-btn ctrl-neutral host-only-ctrl">● Record Session</button>
-                <button type="button" id="endLiveClassBtn" class="ctrl-btn ctrl-neutral">⏹ End Live Class</button>
+                <button type="button" id="toggleMicBtn" class="ctrl-btn ctrl-off">Mic Off</button>
+                <button type="button" id="toggleCameraBtn" class="ctrl-btn ctrl-off">Camera Off</button>
+                <button type="button" id="shareScreenBtn" class="ctrl-btn ctrl-neutral">Share Screen</button>
+                <button type="button" id="recordSessionBtn" class="ctrl-btn ctrl-neutral host-only-ctrl">Record Session</button>
+                <button type="button" id="endLiveClassBtn" class="ctrl-btn ctrl-neutral">End Live Class</button>
               </div>
             </div>
 
             <aside id="participantsDrawer" class="side-drawer hidden">
               <div class="modal-head">
                 <h4>Batch Participants</h4>
-                <button type="button" id="closeDrawerBtn" class="icon-btn">✕</button>
+                <button type="button" id="closeDrawerBtn" class="icon-btn">&times;</button>
               </div>
               <div id="participantsListContainer" style="overflow-y:auto; flex:1;"></div>
             </aside>
@@ -474,7 +515,7 @@
             <div id="liveSplitLabPane" class="card hidden">
               <div class="modal-head">
                 <strong id="splitLabTitle">Live Lab</strong>
-                <button type="button" id="closeSplitLabBtn" class="btn btn-outline">✕ Close Lab</button>
+                <button type="button" id="closeSplitLabBtn" class="btn btn-outline">Close Lab</button>
               </div>
 
               <div id="splitNoAccessBox" class="error-banner hidden">You have no access to this</div>
@@ -483,7 +524,7 @@
                 <textarea id="splitPythonInput" class="code-editor" rows="7">print("Python Lab in Live Class")
 for i in range(1, 4):
     print("Run:", i)</textarea>
-                <button type="button" id="runSplitPythonBtn" class="btn btn-success">▶ Run Python</button>
+                <button type="button" id="runSplitPythonBtn" class="btn btn-success">Run Python</button>
                 <pre id="splitPythonOutput" class="console-out">Output will appear here...</pre>
               </div>
 
@@ -521,21 +562,21 @@ for i in range(1, 4):
                   </div>
 
                   <p id="assignmentSelectHint" class="muted" style="margin-top:6px;">
-                    Finish &amp; upload each level before the next level unlocks!
+                    Finish &amp; upload each level before the next level unlocks.
                   </p>
 
                   <div id="questBubblesPath" class="quest-path-track"></div>
 
                   <div id="dogChatBox" class="dog-chat-box hidden">
                     <div class="dog-chat-header">
-                      <span>🐶 Buddy Talk</span>
-                      <button type="button" id="closeDogChatBtn" class="icon-btn" style="font-size:13px;">✕</button>
+                      <span>Mentor Guide</span>
+                      <button type="button" id="closeDogChatBtn" class="icon-btn" style="font-size:13px;">&times;</button>
                     </div>
-                    <p id="dogChatLine" class="dog-chat-line">Do your assignment!</p>
+                    <p id="dogChatLine" class="dog-chat-line">Complete your assignment.</p>
                     <div class="dog-chat-replies">
-                      <button type="button" class="dog-reply-chip" data-reply="assign">Do assignment</button>
-                      <button type="button" class="dog-reply-chip" data-reply="code">Try new code</button>
-                      <button type="button" class="dog-reply-chip" data-reply="motivate">Motivate me</button>
+                      <button type="button" class="dog-reply-chip" data-reply="assign">Assignment Tip</button>
+                      <button type="button" class="dog-reply-chip" data-reply="code">Lab Tip</button>
+                      <button type="button" class="dog-reply-chip" data-reply="motivate">Study Note</button>
                     </div>
                   </div>
 
@@ -549,25 +590,25 @@ for i in range(1, 4):
                   </div>
 
                   <div class="assignment-question-box">
-                    <span class="assignment-question-label">📌 Assignment Question</span>
+                    <span class="assignment-question-label">Assignment Question</span>
                     <p id="expandedAssignQuestion" class="assignment-question-text"></p>
                   </div>
 
                   <div id="levelActionRow" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" id="completeCurrentLevelBtn" class="btn btn-success">💥 Complete Level &amp; Blast!</button>
+                    <button type="button" id="completeCurrentLevelBtn" class="btn btn-success">Mark Level Completed</button>
                   </div>
 
                   <div id="levelPushBanner" class="quest-push-box hidden"></div>
 
                   <div id="goodProgrammerBanner" class="good-programmer-card hidden">
-                    <strong style="font-size:15px; color:#15803d;">🌟 Good Programmer! All 3 Levels Completed &amp; Uploaded!</strong>
+                    <strong style="font-size:15px; color:#15803d;">All 3 Levels Completed &amp; Uploaded</strong>
                     <p style="margin-top:4px; font-size:13px; color:#334155;">
-                      Super work finishing all 3 levels and uploading your submission. You are a true Good Programmer!
+                      You have completed and uploaded all 3 levels for this course.
                     </p>
                   </div>
 
                   <div id="levelUploadLockedNote" class="upload-locked-note">
-                    🔒 Complete &amp; blast this level above to open the Upload box!
+                    Complete this level above to open the Upload box.
                   </div>
 
                   <div id="studentSubmissionBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
@@ -629,7 +670,7 @@ for i in range(1, 4):
                 <textarea id="besidePythonInput" class="code-editor" rows="7">print("Hello, future coder!")
 for step in range(1, 4):
     print("Step:", step)</textarea>
-                <button type="button" id="runBesidePythonBtn" class="btn btn-success">▶ Run Python</button>
+                <button type="button" id="runBesidePythonBtn" class="btn btn-success">Run Python</button>
                 <pre id="besidePythonOutput" class="console-out">Output will appear here...</pre>
               </div>
 
@@ -665,7 +706,7 @@ for step in range(1, 4):
             <textarea id="pythonCodeInput" class="code-editor" rows="8">print("Hello SkillConnect!")
 for i in range(1, 4):
     print("Step:", i)</textarea>
-            <button type="button" id="runPythonBtn" class="btn btn-success">▶ Run in Simulator / Compiler</button>
+            <button type="button" id="runPythonBtn" class="btn btn-success">Run in Simulator / Compiler</button>
             <pre id="pythonOutput" class="console-out">Ready to run Python Compiler...</pre>
           </div>
 
@@ -777,7 +818,7 @@ for i in range(1, 4):
               <h2>Privacy Policy</h2>
               <p class="legal-meta">Effective Date: December 24, 2026 • SkillConnect (an initiative of SunEx Technologies)</p>
             </div>
-            <button type="button" class="btn btn-outline legal-back-home">← Back to Portal</button>
+            <button type="button" class="btn btn-outline legal-back-home">&larr; Back to Portal</button>
           </div>
           <div class="legal-section">
             <h3>1. Information We Collect</h3>
@@ -809,7 +850,7 @@ for i in range(1, 4):
               <h2>Terms &amp; Conditions</h2>
               <p class="legal-meta">Effective Date: December 24, 2026 • SkillConnect (an initiative of SunEx Technologies)</p>
             </div>
-            <button type="button" class="btn btn-outline legal-back-home">← Back to Portal</button>
+            <button type="button" class="btn btn-outline legal-back-home">&larr; Back to Portal</button>
           </div>
           <div class="legal-section">
             <h3>1. Course Access &amp; Login Security</h3>
@@ -832,7 +873,7 @@ for i in range(1, 4):
               <h2>Refund &amp; Cancellation Policy</h2>
               <p class="legal-meta">Effective Date: December 24, 2026 • SkillConnect (an initiative of SunEx Technologies)</p>
             </div>
-            <button type="button" class="btn btn-outline legal-back-home">← Back to Portal</button>
+            <button type="button" class="btn btn-outline legal-back-home">&larr; Back to Portal</button>
           </div>
           <div class="legal-section">
             <h3>1. Before Batch Commencement</h3>
@@ -855,7 +896,7 @@ for i in range(1, 4):
               <h2>Course &amp; Portal Disclaimer</h2>
               <p class="legal-meta">Effective Date: December 24, 2026 • SkillConnect (an initiative of SunEx Technologies)</p>
             </div>
-            <button type="button" class="btn btn-outline legal-back-home">← Back to Portal</button>
+            <button type="button" class="btn btn-outline legal-back-home">&larr; Back to Portal</button>
           </div>
           <div class="legal-section">
             <h3>1. Educational Purpose Only</h3>
@@ -875,19 +916,19 @@ for i in range(1, 4):
 
   </main>
 
-  <!-- INTERACTIVE COURSE QUICK PREVIEW MODAL -->
+  <!-- COURSE QUICK PREVIEW MODAL -->
   <div id="courseQuickModal" class="quick-modal-backdrop hidden" onclick="closeCourseQuickPreview(event)">
     <div class="quick-modal-card" onclick="event.stopPropagation()">
       <div class="modal-head" style="margin-bottom:10px;">
         <span id="quickModalBadge" class="batch-pill">PE • Python Track</span>
-        <button type="button" class="icon-btn" onclick="closeCourseQuickPreview()">✕</button>
+        <button type="button" class="icon-btn" onclick="closeCourseQuickPreview()">&times;</button>
       </div>
       <h3 id="quickModalTitle" style="font-size:21px; margin-bottom:8px;">Python Explorers</h3>
       <p id="quickModalMeta" class="muted" style="margin-bottom:14px;">6 Weeks • 26 Hrs • Browser Lab Ready</p>
       <ul id="quickModalOutcomes" class="quick-modal-list"></ul>
       <div id="quickModalLabNote" class="quick-lab-note"></div>
       <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" id="quickModalEnrollBtn">Login to Join Batch →</button>
+        <button type="button" class="btn btn-primary" id="quickModalEnrollBtn">Login to Join Batch &rarr;</button>
         <button type="button" class="btn btn-outline" onclick="closeCourseQuickPreview()">Close</button>
       </div>
     </div>
